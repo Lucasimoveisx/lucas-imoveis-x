@@ -4229,7 +4229,7 @@
 
     // ===== MÓDULO 3A: SUPABASE (banco e login) E CLOUDFLARE (imagens) =====
     // Preencha na implantação (são valores públicos). Em branco, o site funciona só com o armazenamento local do navegador.
-    const LX_CONFIG = { supabaseUrl: 'https://wthydfsrxmhupchpwdlh.supabase.co', supabaseAnonKey: 'sb_publishable_gXDt-lyUvCmv3ra7FLYA1Q_WjjA1gXv', siteUrl: '' };
+    const LX_CONFIG = { supabaseUrl: 'https://wthydfsrxmhupchpwdlh.supabase.co', supabaseAnonKey: 'sb_publishable_gXDt-lyUvCmv3ra7FLYA1Q_WjjA1gXv', siteUrl: 'https://lucas-imoveis-x.vercel.app' };
     const SB = { on: !!(LX_CONFIG.supabaseUrl && LX_CONFIG.supabaseAnonKey), synced: {}, busy: false, again: false };
     const LOGIN_INPUT = 'w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none';
     const slugify = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);

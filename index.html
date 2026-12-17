@@ -592,25 +592,29 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="panel-slate rounded-2xl p-5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Documentação &amp; Conferência</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Venda</div>
                 <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  Verificação prévia de matrícula, ônus, certidões e regularidade para evitar atrasos ou insegurança jurídica na compra e venda.
+                  Captação, avaliação de mercado, divulgação, visitas, negociação e conferência da documentação até a escritura e o registro. Para quem vende, estratégia de preço e apresentação; para quem compra, leitura honesta de bairro, condomínio e custos totais.
                 </p>
               </div>
               <div class="panel-slate rounded-2xl p-5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Taxas &amp; Parcerias Claras</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Locação</div>
                 <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  ITBI, escritura, registro e custos de financiamento quando aplicável — além de condução transparente quando há parceiros envolvidos.
+                  Intermediação de locação residencial e comercial em Jundiaí e Itupeva, com análise de garantia, contrato claro e vistoria de entrada detalhada, para locador e locatário começarem sem ruído.
                 </p>
               </div>
             </div>
               <div class="panel-slate rounded-2xl p-5 sm:col-span-2">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Financiamento Bancário</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de Locações</div>
                 <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  Trabalhamos com todos os bancos. Temos uma assessoria completa que cuida de todas as etapas do financiamento, de ponta a ponta, para você comprar com segurança e sem dor de cabeça.
+                  Gestão do contrato mês a mês: controle de vencimentos, demonstrativos, acompanhamento de encargos e manutenção classificada e direcionada a quem a lei aponta. Processo, documento e palavra, sem o proprietário precisar correr atrás.
                 </p>
-                <button type="button" onclick="openContactSheet({ origem: 'Financiamento', assunto: 'Quero falar sobre financiamento' })" class="mt-3 text-xs font-semibold text-[#e3b074] hover:underline cursor-pointer">Falar sobre financiamento &rarr;</button>
+                <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">
+                  Lucas de Almeida, corretor de imóveis CRECI-SP 284997-F, com formação de perito judicial pelo CRECI-SP (turma Ed. 249).
+                </p>
+                <button type="button" onclick="openContactSheet({ origem: 'Serviços', assunto: 'Quero falar sobre venda, locação ou administração' })" class="mt-3 text-xs font-semibold text-[#e3b074] hover:underline cursor-pointer">Falar sobre os serviços &rarr;</button>
               </div>
+            </div>
           </div>
 
           <!-- Coluna Direita: Estimador de Custos Extras -->
@@ -653,28 +657,29 @@
                   class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-xs sm:text-sm text-[#f7f6f2] focus:outline-none"
                 >
                   <option value="avista">Recursos próprios / À vista</option>
-                  <option value="financiado">Financiamento imobiliário</option>
+                  <option value="privado">Financiamento em banco privado</option>
+                  <option value="caixa">Financiamento na Caixa (SBPE)</option>
                 </select>
               </div>
 
               <div class="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 text-xs sm:text-sm">
                 <div class="flex justify-between">
-                  <span class="text-[#9aa5b6]">ITBI estimado (ref. 2,5%):</span>
-                  <span id="outItbi" class="font-semibold text-[#f7f6f2]">R$ 30.000</span>
+                  <span class="text-[#9aa5b6]">Documentação (média de 5% do valor):</span>
+                  <span id="outItbi" class="font-semibold text-[#f7f6f2]">R$ 60.000</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-[#9aa5b6]">Escritura e registro (ref. 1,8%):</span>
-                  <span id="outRegistry" class="font-semibold text-[#f7f6f2]">R$ 21.600</span>
-                </div>
-                <div class="flex justify-between">
-                  <span id="outExtraLabel" class="text-[#9aa5b6]">Vistoria, mudança e trâmites:</span>
-                  <span id="outExtraValue" class="font-semibold text-[#f7f6f2]">R$ 9.600</span>
+                  <span id="outExtraLabel" class="text-[#9aa5b6]">Despesas do financiamento:</span>
+                  <span id="outExtraValue" class="font-semibold text-[#f7f6f2]">R$ 0</span>
                 </div>
                 <div class="pt-2.5 border-t border-white/10 flex justify-between items-baseline">
                   <span class="font-semibold text-[#f7f6f2]">Reserva extra estimada:</span>
-                  <span id="outTotalExtra" class="text-lg font-bold text-[#e3b074]">R$ 61.200</span>
+                  <span id="outTotalExtra" class="text-lg font-bold text-[#e3b074]">R$ 60.000</span>
                 </div>
               </div>
+
+              <p class="text-[11px] font-light text-[#9aa5b6] leading-relaxed">
+                Em Jundiaí, o ITBI é de 2,5% em regra (Prefeitura de Jundiaí); no financiamento residencial SFH/SFI em 60 parcelas ou mais, são 1,5% sobre até R$ 120 mil do valor financiado e 2,5% sobre o restante. Somando escritura, registro e certidões pela tabela paulista, a reserva média de documentação fica em torno de 5% do valor do imóvel. A avaliação do banco é à parte: nos bancos privados, em torno de R$ 2 mil; na Caixa, pelo SBPE residencial, entre R$ 841 e R$ 954, e nas linhas com FGTS, 1,5% do valor financiado. Valores estimativos, sujeitos a confirmação na Prefeitura, no cartório e no banco.
+              </p>
 
               <button
                 type="button"
@@ -1878,16 +1883,15 @@
       const val = Number(document.getElementById('costPriceSlider').value);
       const mode = document.getElementById('costFinancingSelect').value;
 
-      const itbi = Math.round(val * 0.025);
-      const registry = Math.round(val * 0.018);
-      const extra = mode === 'financiado' ? Math.round(val * 0.014 + 3500) : Math.round(val * 0.008);
-      const total = itbi + registry + extra;
+      const docs = Math.round(val * 0.05);
+      const extra = mode === 'privado' ? 2000 : mode === 'caixa' ? 900 : 0;
+      const total = docs + extra;
 
       document.getElementById('costPriceReadout').textContent = formatCurrency(val);
-      document.getElementById('outItbi').textContent = formatCurrency(itbi);
-      document.getElementById('outRegistry').textContent = formatCurrency(registry);
+      document.getElementById('outItbi').textContent = formatCurrency(docs);
       document.getElementById('outExtraLabel').textContent =
-        mode === 'financiado' ? 'Custas bancárias, avaliação e trâmites:' : 'Vistoria, mudança e trâmites:';
+        mode === 'privado' ? 'Avaliação e despesas do banco privado (aprox.):' :
+        mode === 'caixa' ? 'Avaliação Caixa SBPE (aprox.):' : 'Despesas do financiamento:';
       document.getElementById('outExtraValue').textContent = formatCurrency(extra);
       document.getElementById('outTotalExtra').textContent = formatCurrency(total);
     }

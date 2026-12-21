@@ -12,6 +12,7 @@
   <meta property="og:image:alt" content="Lucas de Almeida, corretor de imóveis em Jundiaí e Itupeva" />
   <meta name="twitter:image" content="https://lucas-imoveis-x.vercel.app/og-image.jpg" />
   <meta name="theme-color" content="#070a10" />
+  <meta name="color-scheme" content="dark" />
   <meta name="geo.region" content="BR-SP" /><meta name="geo.placename" content="Jundiaí" />
   <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content="Lucas Imóveis X" />
   <meta property="og:title" content="Lucas Imóveis X | Imóveis em Jundiaí e Itupeva" /><meta property="og:description" content="Casas, apartamentos, terrenos e condomínios em Jundiaí e Itupeva. Compre, venda, alugue ou administre com Lucas de Almeida, corretor de imóveis pessoa física, e seu time." />
@@ -2070,7 +2071,7 @@
       if (isGalpao) {
         // Migração segura do cadastro antigo: corrige somente campos conhecidos/ausentes,
         // sem expor endereço, proprietário ou telefone e sem apagar fotos/descrição editadas.
-        p.type = 'Galpão'; p.finalidade = p.finalidade || 'Locação'; p.categoria = p.categoria || 'Comercial';
+        p.type = 'Galpão'; p.finalidade = 'Locação'; p.categoria = 'Comercial'; p.zone = 'Comercial'; p.purpose = 'Alugar';
         if (!p.lotArea) p.lotArea = 1825;
         if (!p.builtArea) p.builtArea = 1500;
         if (p.iptu == null || p.iptu === '') p.iptu = 1417;
@@ -2209,7 +2210,7 @@
           pfField('condominio', 'Condomínio (nome)', pfIn('condominio'), 'interno') +
           pfField('torre', 'Torre ou bloco', pfIn('torre'), 'interno') +
           pfField('unidade', 'Número da unidade', pfIn('unidade'), 'interno') +
-          pfField('setor', 'Setor no guia', pfSel('setor', ['Centro', 'Bairros Residenciais', 'Condomínios', 'Áreas Afastadas']))) +
+          pfField('setor', 'Setor no guia', pfSel('setor', ['Centro', 'Bairros Residenciais', 'Condomínios', 'Comercial', 'Áreas Afastadas']))) +
         pfSec('3 · Metragens e características',
           pfField('terreno', 'Metragem do terreno (m²)', pfIn('terreno', 'number'), 'informe ao menos uma metragem') +
           pfField('construida', 'Área construída (m²)', pfIn('construida', 'number')) +
@@ -2393,7 +2394,7 @@
       const item = Object.assign({}, prev || {}, d, {
         id: prev ? prev.id : `IMV-${Math.max(100, ...nums) + 1}`,
         purpose: d.condoName ? 'Condominios' : 'Comprar',
-        zone: d.zone || (d.condoName ? 'Condomínios' : 'Bairros Residenciais'),
+        zone: d.zone || (/galpão|comercial/i.test(d.type) ? 'Comercial' : d.condoName ? 'Condomínios' : 'Bairros Residenciais'),
         price: shown, area: `${areaVal} m²`, roomsCount: d.dorms,
         roomsLabel: d.dorms ? `${d.dorms} dorm${d.dorms > 1 ? 's' : ''}${d.suites ? ` (${d.suites} suíte${d.suites > 1 ? 's' : ''})` : ''}` : (d.bathrooms ? `${d.bathrooms} banheiro${d.bathrooms > 1 ? 's' : ''}` : (terr ? 'Construção sob medida' : '—')),
         parking: parkLabel(d, prev),

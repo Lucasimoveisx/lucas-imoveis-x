@@ -20,6 +20,7 @@
        quente (#c48b47 / #d49652 / #e3b074) e branco/off-white (#f7f6f2).
        ========================================================================= */
     :root {
+      color-scheme: dark;
       --bg-twilight: #070a10;
       --bg-slate-glass: rgba(13, 17, 23, 0.84);
       --bg-slate-card: #0e131c;
@@ -206,9 +207,15 @@
     .guide-index-card:hover{transform:translateY(-3px);border-color:rgba(196,139,71,.55)}
     .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
     @media(min-width:640px){.fact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    .fact-tile{border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.28);border-radius:1rem;padding:.85rem;min-width:0}
-    .fact-tile span{display:block;color:#9aa5b6;font-size:.72rem;letter-spacing:.04em}
-    .fact-tile strong{display:block;color:#f7f6f2;font-size:.92rem;margin-top:.18rem;overflow-wrap:anywhere}
+    .fact-tile{border:1px solid rgba(227,176,116,.28);background:#151d2a;border-radius:1rem;padding:.85rem;min-width:0}
+    .fact-tile span{display:block;color:#c7d0dd;font-size:.72rem;font-weight:600;letter-spacing:.04em}
+    .fact-tile strong{display:block;color:#ffffff;font-size:.92rem;margin-top:.18rem;overflow-wrap:anywhere}
+    .theme-light .fact-tile{border-color:rgba(146,95,36,.28);background:#f7f2e9}
+    .theme-light .fact-tile span{color:#596579}
+    .theme-light .fact-tile strong{color:#17130f}
+    .theme-light .idx{color:#1a1612}
+    .theme-light .idx em,.theme-light .ftab,.theme-light .gb{color:#596579}
+    .theme-light .idx:hover,.theme-light .ftab:hover,.theme-light .ftab.on,.theme-light .gb:hover,.theme-light .gb.on{color:#925f24}
     .dash-section{border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.30);border-radius:1.25rem;padding:1rem}
     .dash-kicker{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#e3b074;font-weight:700}
     @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -1,0 +1,16 @@
+{
+  "name": "lucas-imoveis-x-site",
+  "version": "1.0.0",
+  "description": "Site e CRM de Lucas de Almeida em Jundiaí e Itupeva.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/site.css -o assets/site.css --minify",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "jspdf": "^2.5.1",
+    "tailwindcss": "^3.4.17"
+  },
+  "private": true
+}

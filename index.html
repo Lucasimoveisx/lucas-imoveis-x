@@ -25,6 +25,29 @@
   <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/images/hero-aerial-sunset.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <style id="secoes-form-css">
+    body[data-view="calculadora"] .home-only,body[data-view="regiao"] .home-only{display:none!important}
+    body:not([data-view="calculadora"]) #calculadora{display:none!important}
+    body:not([data-view="regiao"]) #regiao{display:none!important}
+    body[data-view="calculadora"] #calculadora,body[data-view="regiao"] #regiao{animation:viewIn .6s ease both}
+    .hp-field{position:fixed!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;border:0!important}
+    .hp-field label,.hp-field input{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+    #orderForm,#contactModalForm{position:relative}
+    #orderForm label,#contactModalForm label{line-height:1.35}
+    #orderForm input,#orderForm select,#orderForm textarea,#contactModalForm input,#contactModalForm select,#contactModalForm textarea{box-sizing:border-box;max-width:100%;min-height:48px}
+    #orderForm select,#contactModalForm select{padding-right:2.75rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+    #orderForm input[type="checkbox"],#contactModalForm input[type="checkbox"]{width:20px!important;height:20px!important;min-height:20px;flex:0 0 20px;margin-top:1px}
+    .theme-light #orderForm input,.theme-light #orderForm select,.theme-light #orderForm textarea{color:#1a1612;background:rgba(26,22,18,.05)}
+    .theme-light #orderForm input::placeholder,.theme-light #orderForm textarea::placeholder{color:#6b7280;opacity:1}
+    @media (max-width:639px){
+      #orderForm input,#orderForm select,#orderForm textarea,#contactModalForm input,#contactModalForm select,#contactModalForm textarea{font-size:16px!important;line-height:1.35}
+      #orderForm label,#contactModalForm label{font-size:.85rem}
+      #orderForm button[type="submit"],#contactModalForm button[type="submit"]{min-height:52px;font-size:16px}
+    }
+    .region-source{font-size:.72rem;line-height:1.55;color:#9aa5b6}
+    .region-source a{color:#e3b074;text-decoration:underline;text-underline-offset:2px}
+    .theme-light .region-source{color:#5d6675}.theme-light .region-source a{color:#925f24}
+  </style>
 </head>
 <body>
   <!-- =====================================================================
@@ -48,7 +71,7 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="openContactSheet({ origem: 'Topo • Fale Conosco', assunto: 'Atendimento em Jundiaí e Itupeva' })"
@@ -64,7 +87,7 @@
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#cidades" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Jundiaí e Itupeva</a><a href="#bastidores" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -349,8 +372,8 @@
           <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
             <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade</span>
             <h3 class="font-editorial text-4xl font-semibold mt-1">Jundiaí</h3>
-            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Jundiaí nasceu no século XVII, aos pés da Serra do Japi, e foi elevada a vila em 14 de dezembro de 1655. A chegada dos imigrantes italianos, a partir de 1886, trouxe a tradição da uva e do vinho: foi aqui que surgiu a uva niágara rosada, em 1933, e a cidade ficou conhecida como a Terra da Uva.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é um polo de serviços e indústria que mantém a natureza por perto. A Serra do Japi é Reserva da Biosfera da Mata Atlântica reconhecida pela UNESCO, e São Paulo fica a cerca de 57 km, pelas rodovias Anhanguera e dos Bandeirantes ou pela Linha 7-Rubi da CPTM.</p>
-            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="443" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">443 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="1655" data-plain="1" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">1655</div><div class="text-xs text-[#9aa5b6] mt-1">ano de fundação</div></div><div><div data-n="57" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">57 km</div><div class="text-xs text-[#9aa5b6] mt-1">de São Paulo</div></div></div>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Jundiaí nasceu no século XVII, aos pés da Serra do Japi, e foi elevada a vila em 14 de dezembro de 1656. A chegada dos imigrantes italianos, a partir de 1886, trouxe a tradição da uva e do vinho: foi aqui que surgiu a uva niágara rosada, em 1933, e a cidade ficou conhecida como a Terra da Uva.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é um polo de serviços e indústria que mantém a natureza por perto. A Serra do Japi, tombada pelo CONDEPHAAT em 1983, guarda Mata Atlântica por perto, e a cidade é cortada pelas rodovias Anhanguera e dos Bandeirantes, entre São Paulo e Campinas.</p>
+            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="443" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">443 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="1656" data-plain="1" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">1656</div><div class="text-xs text-[#9aa5b6] mt-1">ano de fundação</div></div><div><div data-n="57" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">57 km</div><div class="text-xs text-[#9aa5b6] mt-1">de São Paulo</div></div></div>
             <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Centro histórico, Teatro Polytheama e roteiros do vinho</li><li>&bull; Bairros de perfis distintos, do Anhangabaú, junto à Anhanguera, ao Eloy Chaves, aos pés da Serra</li><li>&bull; Apartamentos, casas e condomínios em várias faixas de preço</li></ul>
             <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Jundiaí%2C+SP" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill">Ver no Google Maps</a>
@@ -360,7 +383,7 @@
           <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
             <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade vizinha</span>
             <h3 class="font-editorial text-4xl font-semibold mt-1">Itupeva</h3>
-            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Itupeva nasceu ligada a Jundiaí. Em terras de grandes fazendas de café, foi bairro e, a partir de 1953, distrito jundiaiense, até se emancipar na década de 1960.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é procurada por quem quer mais espaço e áreas verdes, com condomínios, chácaras e casas amplas, a cerca de 17 km de Jundiaí e perto de Vinhedo e Louveira.</p>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Itupeva nasceu ligada a Jundiaí. Em terras de grandes fazendas de café, foi bairro e, a partir de 1953, distrito jundiaiense, até se emancipar após plebiscito em 1963, com instalação oficial em 21 de março de 1965.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é procurada por quem quer mais espaço e áreas verdes, com condomínios, chácaras e casas amplas, a cerca de 17 km de Jundiaí e perto de Vinhedo e Louveira.</p>
             <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="70.6" data-dec="1" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">70,6 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="201" data-suf=" km²" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">201 km²</div><div class="text-xs text-[#9aa5b6] mt-1">de área</div></div><div><div data-n="17" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">17 km</div><div class="text-xs text-[#9aa5b6] mt-1">de Jundiaí</div></div></div>
             <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Rotina mais tranquila, com natureza por perto</li><li>&bull; Condomínios, chácaras e casas com mais espaço</li><li>&bull; Vizinha de Vinhedo e Louveira, entre 13 e 17 km</li></ul>
             <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
@@ -369,7 +392,7 @@
             </div>
           </div>
         </div>
-        <p class="text-xs text-[#9aa5b6] mt-5">Fontes: IBGE (Censo 2022) e Prefeitura de Jundiaí. Distâncias aproximadas por estrada.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3"><a href="#regiao" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Conhecer a região em detalhes</a><p class="text-xs text-[#9aa5b6]">História, mercado, reconhecimentos e valorização, com fontes.</p></div>
       </div>
     </section>
 
@@ -389,16 +412,16 @@
             Bastidores da Compra: documentação &amp; custos
           </h2>
           <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
-            Entenda o que pesa além do valor do imóvel e simule os custos extras antes de fechar negócio. Para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
+            Entenda o que pesa além do valor do imóvel antes de fechar negócio. A conta detalhada fica na <a href="#calculadora" class="text-[#e3b074] underline">calculadora de custos</a>; para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Coluna Esquerda: Zonas/Bairros + Bastidores -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-6" style="grid-column:1/-1;min-width:0">
             
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
               <div class="panel-slate rounded-2xl p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Venda</div>
                 <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
@@ -411,8 +434,7 @@
                   Intermediação de locação residencial e comercial em Jundiaí e Itupeva, com análise de garantia, contrato claro e vistoria de entrada detalhada, para locador e locatário começarem sem ruído.
                 </p>
               </div>
-            </div>
-              <div class="panel-slate rounded-2xl p-5 sm:col-span-2">
+              <div class="panel-slate rounded-2xl p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de Locações</div>
                 <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
                   Gestão do contrato mês a mês: controle de vencimentos, demonstrativos, acompanhamento de encargos e manutenção classificada e direcionada a quem a lei aponta. Processo, documento e palavra, sem o proprietário precisar correr atrás.
@@ -423,80 +445,9 @@
                 <button type="button" onclick="openContactSheet({ origem: 'Serviços', assunto: 'Quero falar sobre venda, locação ou administração' })" class="mt-3 text-xs font-semibold text-[#e3b074] hover:underline cursor-pointer">Falar sobre os serviços &rarr;</button>
               </div>
             </div>
-          </div>
-
-          <!-- Coluna Direita: Estimador de Custos Extras -->
-          <div class="lg:col-span-5 panel-slate rounded-3xl p-6 sm:p-7">
-            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">
-              Simulador de Bastidores
-            </span>
-            <h3 class="font-editorial text-3xl font-semibold text-[#f7f6f2] mt-1">
-              Custos além do valor do imóvel
-            </h3>
-            <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-1.5 mb-5">
-              Estimativa orientativa para planejar sua reserva financeira com tranquilidade.
-            </p>
-
-            <div class="space-y-4">
-              <div>
-                <div class="flex justify-between text-xs font-medium mb-1.5">
-                  <label for="costPriceSlider" class="text-[#f7f6f2]/90">Valor de referência do imóvel</label>
-                  <span id="costPriceReadout" class="text-[#e3b074] font-semibold">R$ 1.200.000</span>
-                </div>
-                <input
-                  id="costPriceSlider"
-                  type="range"
-                  min="150000"
-                  max="3500000"
-                  step="10000"
-                  value="1200000"
-                  oninput="recalcExtraCosts()"
-                  class="w-full accent-[#c48b47] cursor-pointer"
-                />
-              </div>
-
-              <div>
-                <label for="costFinancingSelect" class="block text-xs font-medium text-[#f7f6f2]/90 mb-1.5">
-                  Modalidade de pagamento
-                </label>
-                <select
-                  id="costFinancingSelect"
-                  onchange="recalcExtraCosts()"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-xs sm:text-sm text-[#f7f6f2] focus:outline-none"
-                >
-                  <option value="avista">Recursos próprios / À vista</option>
-                  <option value="financiamento">Financiamento (despesas aproximadas)</option>
-                </select>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 text-xs sm:text-sm">
-                <div class="flex justify-between">
-                  <span class="text-[#9aa5b6]">Documentação (aproximadamente 5% do valor):</span>
-                  <span id="outItbi" class="font-semibold text-[#f7f6f2]">R$ 60.000</span>
-                </div>
-                <div id="outExtraRow" class="flex justify-between hidden">
-                  <span id="outExtraLabel" class="text-[#9aa5b6]">Despesas do financiamento:</span>
-                  <span id="outExtraValue" class="font-semibold text-[#f7f6f2]">R$ 0</span>
-                </div>
-                <div class="pt-2.5 border-t border-white/10 flex justify-between items-baseline">
-                  <span class="font-semibold text-[#f7f6f2]">Reserva extra estimada:</span>
-                  <span id="outTotalExtra" class="text-lg font-bold text-[#e3b074]">R$ 60.000</span>
-                </div>
-              </div>
-
-              <p class="text-[11px] font-light text-[#9aa5b6] leading-relaxed">
-                Em Jundiaí, o ITBI é de 2,5% em regra (Prefeitura de Jundiaí); no financiamento residencial SFH/SFI em 60 parcelas ou mais, são 1,5% sobre até R$ 120 mil do valor financiado e 2,5% sobre o restante. Somando escritura, registro e certidões pela tabela paulista, a reserva média de documentação fica em torno de 5% do valor do imóvel. As despesas do financiamento são à parte e ficam, aproximadamente, em torno de R$ 2 mil, podendo variar conforme a instituição e o produto contratado. Valores estimativos e aproximados, sujeitos a confirmação no banco, no cartório e na Prefeitura.
-              </p>
-
-              <button
-                type="button"
-                onclick="askAboutCostEstimate()"
-                class="w-full py-3 px-5 rounded-full text-xs sm:text-sm font-semibold btn-amber-pill cursor-pointer"
-              >
-                Tirar dúvidas sobre custos e etapas
-              </button>
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -569,6 +520,178 @@
     <!-- =====================================================================
          5. COMÉRCIOS DO DIA (CARROSSEL CONTÍNUO COMPACTO NO FIM DA PÁGINA)
          ===================================================================== -->
+
+    <section id="calculadora" style="background-color:#070a10">
+      <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
+        <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
+        <div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PLANEJAMENTO DA COMPRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+        <p class="text-sm sm:text-base font-light text-[#9aa5b6] max-w-2xl leading-relaxed mb-8">Uma estimativa simples para separar a reserva da documentação e das despesas do financiamento. Não é proposta de banco nem promessa de aprovação: os valores finais dependem da instituição, do cartório e da Prefeitura.</p>
+        <div class="max-w-2xl">
+          <!-- Calculadora de custos extras -->
+          <div class="panel-slate rounded-3xl p-6 sm:p-8">
+            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">
+              Calculadora
+            </span>
+            <h2 id="calculatorHeading" data-page-heading="calculadora" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] mt-1">Custos além do valor do imóvel</h2>
+            <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-1.5 mb-5">
+              Estimativa orientativa para planejar sua reserva financeira com tranquilidade.
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1.5">
+                  <label for="costPriceSlider" class="text-[#f7f6f2]/90">Valor de referência do imóvel</label>
+                  <span id="costPriceReadout" class="text-[#e3b074] font-semibold">R$ 1.200.000</span>
+                </div>
+                <input
+                  id="costPriceSlider"
+                  type="range"
+                  min="150000"
+                  max="3500000"
+                  step="10000"
+                  value="1200000"
+                  oninput="recalcExtraCosts()"
+                  class="w-full accent-[#c48b47] cursor-pointer"
+                />
+              </div>
+
+              <div>
+                <label for="costFinancingSelect" class="block text-xs font-medium text-[#f7f6f2]/90 mb-1.5">
+                  Modalidade de pagamento
+                </label>
+                <select
+                  id="costFinancingSelect"
+                  onchange="recalcExtraCosts()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-xs sm:text-sm text-[#f7f6f2] focus:outline-none"
+                >
+                  <option value="avista">Recursos próprios / À vista</option>
+                  <option value="financiamento">Financiamento (despesas aproximadas)</option>
+                </select>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="text-[#9aa5b6]">Documentação (aproximadamente 5% do valor):</span>
+                  <span id="outItbi" class="font-semibold text-[#f7f6f2]">R$ 60.000</span>
+                </div>
+                <div id="outExtraRow" class="flex justify-between hidden">
+                  <span id="outExtraLabel" class="text-[#9aa5b6]">Despesas do financiamento:</span>
+                  <span id="outExtraValue" class="font-semibold text-[#f7f6f2]">R$ 0</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/10 flex justify-between items-baseline">
+                  <span class="font-semibold text-[#f7f6f2]">Reserva extra estimada:</span>
+                  <span id="outTotalExtra" class="text-lg font-bold text-[#e3b074]">R$ 60.000</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] font-light text-[#9aa5b6] leading-relaxed">
+                Em Jundiaí, o ITBI é de 2,5% em regra (Prefeitura de Jundiaí); no financiamento residencial SFH/SFI em 60 parcelas ou mais, são 1,5% sobre até R$ 120 mil do valor financiado e 2,5% sobre o restante. Somando escritura, registro e certidões pela tabela paulista, a reserva média de documentação fica em torno de 5% do valor do imóvel. As despesas do financiamento são à parte e ficam, aproximadamente, em torno de R$ 2 mil, podendo variar conforme a instituição e o produto contratado. Valores estimativos e aproximados, sujeitos a confirmação no banco, no cartório e na Prefeitura.
+              </p>
+
+              <button
+                type="button"
+                onclick="askAboutCostEstimate()"
+                class="w-full py-3 px-5 rounded-full text-xs sm:text-sm font-semibold btn-amber-pill cursor-pointer"
+              >
+                Tirar dúvidas sobre custos e etapas
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 max-w-4xl">
+          <div class="panel-slate rounded-2xl p-5"><div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Documentação</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Reserva orientativa de aproximadamente 5% do valor do imóvel.</p></div>
+          <div class="panel-slate rounded-2xl p-5"><div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Financiamento</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Despesas aproximadas de R$ 2.000 quando há financiamento, variando por instituição e produto.</p></div>
+          <div class="panel-slate rounded-2xl p-5"><div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Confirmação</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Banco, cartório e Prefeitura confirmam os valores do seu caso concreto.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="regiao" style="background-color:#070a10">
+      <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
+        <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
+        <div id="regiaoConteudo"><div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">JUNDIAÍ &bull; ITUPEVA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+<h1 id="regionHeading" data-page-heading="regiao" class="font-editorial text-5xl sm:text-7xl font-semibold leading-[1.02]">A região em detalhes</h1>
+<p class="mt-5 text-base sm:text-lg font-light text-[#9aa5b6] max-w-3xl leading-relaxed">Entre a Serra do Japi e a Terra da Uva, Jundiaí e Itupeva têm histórias ligadas e ritmos diferentes de morar. Aqui estão os fatos, os reconhecimentos e os dados de mercado que dá para conferir — com fonte e data, sem promessa de valorização.</p>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+  <div class="panel-slate rounded-2xl p-5"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">443.221</div><p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed">habitantes em Jundiaí no Censo 2022 do IBGE</p></div>
+  <div class="panel-slate rounded-2xl p-5"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">70.616</div><p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed">habitantes em Itupeva no Censo 2022 do IBGE</p></div>
+  <div class="panel-slate rounded-2xl p-5"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">2ª no Brasil</div><p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed">Jundiaí em qualidade de vida no IPS Brasil 2026</p></div>
+  <div class="panel-slate rounded-2xl p-5"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">10ª no Brasil</div><p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed">Itupeva em qualidade de vida no IPS Brasil 2025</p></div>
+</div>
+<p class="region-source mt-3">Fontes: <a href="https://www.ibge.gov.br/cidades-e-estados/sp/jundiai.html" target="_blank" rel="noopener">IBGE — Jundiaí</a> · <a href="https://www.ibge.gov.br/cidades-e-estados/sp/itupeva.html" target="_blank" rel="noopener">IBGE — Itupeva</a> · <a href="https://jundiai.sp.gov.br/noticias/2026/05/20/jundiai-e-a-2a-melhor-cidade-do-brasil-em-qualidade-de-vida-e-lidera-ranking-nacional-de-bem-estar/" target="_blank" rel="noopener">Prefeitura de Jundiaí, IPS 2026</a> · <a href="https://www.itupeva.sp.gov.br/noticias/itupeva-esta-entre-as-10-melhores-cidades-do-brasil-em-qualidade-de-vida-segundo-o-indice-de-progresso-social-2025" target="_blank" rel="noopener">Prefeitura de Itupeva, IPS 2025</a>.</p>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+  <article class="panel-slate rounded-3xl p-6 sm:p-8">
+    <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">História local</span>
+    <h2 class="font-editorial text-4xl font-semibold mt-1">Jundiaí: ferrovia, indústria e uva</h2>
+    <div class="space-y-4 mt-4 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
+      <p>Jundiaí foi elevada a vila em <strong class="text-[#f7f6f2]">14 de dezembro de 1656</strong> e a cidade em <strong class="text-[#f7f6f2]">28 de março de 1865</strong>. A virada econômica veio com o café e a ferrovia: a <strong class="text-[#f7f6f2]">Santos–Jundiaí foi inaugurada em 1867</strong> e a cidade se tornou entroncamento de trens, comércio e indústria. A Rodovia Anhanguera, inaugurada em 1948, reforçou esse papel entre São Paulo e Campinas.</p>
+      <p>Com os imigrantes italianos, a partir do Núcleo Colonial Barão de Jundiaí, criado em 1886 na atual Colônia, a uva ganhou força. A <strong class="text-[#f7f6f2]">Niagara Rosada surgiu em 1933</strong>, por mutação espontânea, a <strong class="text-[#f7f6f2]">Festa da Uva foi criada em 1934</strong> e, em 4 de abril de 2023, o INPI reconheceu a <strong class="text-[#f7f6f2]">Indicação Geográfica “Jundiahy”</strong> para essa uva. A área reconhecida inclui Jundiaí e Itupeva.</p>
+      <p>Ao lado da cidade está a <strong class="text-[#f7f6f2]">Serra do Japi</strong>, tombada pelo CONDEPHAAT em 1983. O polígono tombado tem 191,7 km², dos quais 91,4 km² ficam em Jundiaí. É natureza de verdade perto da rotina urbana — e também uma área com regras fortes de proteção, o que precisa entrar na leitura de qualquer imóvel no entorno.</p>
+    </div>
+    <p class="region-source mt-5">Fontes: <a href="https://jundiai.sp.gov.br/a-cidade/historia/" target="_blank" rel="noopener">Prefeitura de Jundiaí — História</a> · <a href="https://www.gov.br/inpi/pt-br/central-de-conteudo/noticias/inpi-reconhece-jundiahy-como-ig-para-uva-niagara-rosada" target="_blank" rel="noopener">INPI, 04/04/2023</a> · <a href="https://jundiai.sp.gov.br/planejamento-e-meio-ambiente/tombamento-das-serras/" target="_blank" rel="noopener">Prefeitura de Jundiaí — Tombamento das Serras</a>.</p>
+  </article>
+
+  <article class="panel-slate rounded-3xl p-6 sm:p-8">
+    <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">História local</span>
+    <h2 class="font-editorial text-4xl font-semibold mt-1">Itupeva: da fazenda à cidade própria</h2>
+    <div class="space-y-4 mt-4 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
+      <p>Itupeva nasceu ligada a Jundiaí, em terras de grandes fazendas de café. O centro urbano cresceu junto à estação da Estrada de Ferro Sorocabana, inaugurada em 1873. O nome vem do tupi e remete a uma pequena queda d’água no Rio Jundiaí.</p>
+      <p>Foi bairro e, em <strong class="text-[#f7f6f2]">1953</strong>, virou distrito de Jundiaí. A emancipação foi aprovada em <strong class="text-[#f7f6f2]">plebiscito de 1963, com mais de 90% dos votos</strong>, e o município foi instalado oficialmente em <strong class="text-[#f7f6f2]">21 de março de 1965</strong>, tendo Luiz Poli como primeiro prefeito.</p>
+      <p>Hoje Itupeva integra o <strong class="text-[#f7f6f2]">Distrito Turístico Serra Azul</strong>, lançado em 2021 com Jundiaí, Louveira e Vinhedo, e também faz parte da área da uva Niagara Rosada reconhecida pelo INPI. Para morar, o apelo costuma ser mais espaço, condomínios, chácaras e casas amplas, sem sair do eixo Jundiaí–Campinas.</p>
+    </div>
+    <p class="region-source mt-5">Fontes: <a href="https://www.itupeva.sp.gov.br/itupeva/historico" target="_blank" rel="noopener">Prefeitura de Itupeva — Histórico</a> · <a href="https://cidades.ibge.gov.br/brasil/sp/itupeva/historico" target="_blank" rel="noopener">IBGE Cidades — Itupeva</a> · <a href="https://jundiai.sp.gov.br/noticias/2021/12/25/retrospectiva-2021-distrito-turistico-serra-azul-e-lancado-e-jundiai-e-bicampeao-no-top-destinos-turisticos/" target="_blank" rel="noopener">Prefeitura de Jundiaí — Distrito Turístico Serra Azul, 2021</a>.</p>
+  </article>
+</div>
+
+<section class="mt-12">
+  <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">Reconhecimentos</span>
+  <h2 class="font-editorial text-4xl sm:text-5xl font-semibold mt-1">Prêmios e rankings, com ano</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+    <div class="panel-slate rounded-2xl p-6"><h3 class="font-editorial text-2xl font-semibold">Jundiaí</h3><ul class="mt-3 space-y-2.5 text-sm font-light text-[#9aa5b6] leading-relaxed"><li><strong class="text-[#f7f6f2]">2ª do Brasil em qualidade de vida</strong> no IPS Brasil 2026, com 71,79 pontos.</li><li><strong class="text-[#f7f6f2]">33ª entre as cidades mais inteligentes</strong> do Brasil em 2026, saltando da 185ª posição de 2025.</li><li><strong class="text-[#f7f6f2]">2º lugar nacional no IDSC</strong> entre municípios de 100 mil a 500 mil habitantes, conquista citada pela Prefeitura em 2026.</li><li><strong class="text-[#f7f6f2]">IDHM 0,822 em 2010</strong>, faixa muito alta. É o dado do Atlas/PNUD daquele ano, não um retrato de 2026.</li></ul></div>
+    <div class="panel-slate rounded-2xl p-6"><h3 class="font-editorial text-2xl font-semibold">Itupeva</h3><ul class="mt-3 space-y-2.5 text-sm font-light text-[#9aa5b6] leading-relaxed"><li><strong class="text-[#f7f6f2]">10ª do Brasil em qualidade de vida</strong> no IPS Brasil 2025, com 69,90 pontos, entre 5.570 municípios.</li><li><strong class="text-[#f7f6f2]">10ª colocação estadual</strong> no ranking de Municípios de Interesse Turístico divulgado em 2025, subindo 22 posições.</li><li><strong class="text-[#f7f6f2]">IDHM 0,762 em 2010</strong>, faixa alta, também pelo Atlas/PNUD daquele ano.</li><li>Não encontramos posição oficial de Itupeva no IPS 2026 nesta pesquisa. Sem fonte, não afirmamos.</li></ul></div>
+  </div>
+  <p class="region-source mt-4">Fontes: <a href="https://jundiai.sp.gov.br/noticias/2026/11/17/com-tecnologia-aplicada-aos-servicos-publicos-jundiai-salta-da-185a-para-a-33a-posicao-entre-as-cidades-mais-inteligentes-do-brasil/" target="_blank" rel="noopener">Prefeitura de Jundiaí, 17/11/2026</a> · <a href="https://itupeva.sp.gov.br/portaldoemprego/noticias/itupeva-avanca-22-posicoes-e-conquista-10-lugar-no-ranking-estadual-de-municipios-de-interesse-turistico" target="_blank" rel="noopener">Prefeitura de Itupeva, 01/12/2025</a> · <a href="https://www.ibge.gov.br/cidades-e-estados/sp/jundiai.html" target="_blank" rel="noopener">IBGE — Jundiaí</a> · <a href="https://www.ibge.gov.br/cidades-e-estados/sp/itupeva.html" target="_blank" rel="noopener">IBGE — Itupeva</a>.</p>
+</section>
+
+<section class="mt-12">
+  <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">População e economia</span>
+  <h2 class="font-editorial text-4xl sm:text-5xl font-semibold mt-1">Duas cidades em crescimento, em escalas diferentes</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
+    <div class="panel-slate rounded-2xl p-6"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">+57,4%</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Crescimento populacional de Itupeva entre os censos de 2010 e 2022, cálculo a partir dos números do IBGE, partindo de uma base menor.</p></div>
+    <div class="panel-slate rounded-2xl p-6"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">+19,7%</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Crescimento populacional de Jundiaí entre os censos de 2010 e 2022, também calculado a partir dos números do IBGE.</p></div>
+    <div class="panel-slate rounded-2xl p-6"><div class="font-editorial text-3xl font-semibold text-[#e3b074]">7 cidades</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">A Região Metropolitana de Jundiaí foi criada pela Lei Complementar estadual 1.362/2021, com Cabreúva, Campo Limpo Paulista, Itupeva, Jarinu, Jundiaí, Louveira e Várzea Paulista.</p></div>
+  </div>
+  <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-6 max-w-3xl">O IBGE estima 465.277 habitantes em Jundiaí e 75.776 em Itupeva em 2026. Estimativa é projeção, não contagem. O PIB per capita de 2023 foi de R$ 147.597,65 em Jundiaí e R$ 149.105,87 em Itupeva; esse número divide a produção do município pela população e <strong class="text-[#f7f6f2]">não é a renda do morador</strong>, principalmente em cidades com indústria e logística fortes.</p>
+  <p class="region-source mt-3">Fontes: <a href="https://www.ibge.gov.br/cidades-e-estados/sp/jundiai.html" target="_blank" rel="noopener">IBGE — Jundiaí</a> · <a href="https://www.ibge.gov.br/cidades-e-estados/sp/itupeva.html" target="_blank" rel="noopener">IBGE — Itupeva</a> · <a href="https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2021/lei.complementar-1362-30.11.2021.html" target="_blank" rel="noopener">Alesp — Lei Complementar 1.362/2021</a>.</p>
+</section>
+
+<section class="mt-12">
+  <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">Mercado imobiliário</span>
+  <h2 class="font-editorial text-4xl sm:text-5xl font-semibold mt-1">O que os dados dizem — e o que não dizem</h2>
+  <div class="space-y-5 mt-6 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed max-w-4xl">
+    <p>Em Jundiaí, o levantamento Secovi-SP/Brain de imóveis residenciais novos registrou <strong class="text-[#f7f6f2]">2.336 unidades lançadas em 2025</strong>. Nos nove primeiros meses de 2026, foram <strong class="text-[#f7f6f2]">716 unidades lançadas</strong>, contra 2.070 no mesmo período de 2025: queda de cerca de 65%. As vendas também retraíram, em ritmo menor. Ou seja: mercado relevante para o interior, mas 2026 foi ano de freio nos lançamentos.</p>
+    <p>O preço médio do metro quadrado de lançamento vertical em Jundiaí subiu <strong class="text-[#f7f6f2]">13,1% no 3º trimestre de 2025</strong> em relação ao mesmo trimestre de 2024, segundo Brain/Secovi-SP. Isso é média de produto novo, cujo mix muda de um ano para outro. <strong class="text-[#f7f6f2]">Não é valorização garantida</strong> de casa usada, apartamento usado ou terreno.</p>
+    <p>Como referência de preço pedido, um levantamento de anúncios coletados em outubro de 2026 encontrou mediana de <strong class="text-[#f7f6f2]">R$ 8.033/m² para apartamento à venda em Jundiaí</strong> e <strong class="text-[#f7f6f2]">R$ 47,50/m²/mês para apartamento alugando</strong>. É preço de anúncio, não preço fechado em escritura, e mistura bairros e padrões muito diferentes.</p>
+    <p>Para Itupeva, não encontramos índice oficial ou setorial equivalente nem um preço único confiável do metro quadrado. As medianas de portais misturam casa, terreno, chácara e galpão e divergem entre si. Por isso, aqui não publicamos um “m² de Itupeva” inventado: a referência séria é comparar imóveis parecidos, no mesmo condomínio ou bairro, caso a caso.</p>
+    <p>O FipeZAP também não publica preço local de Jundiaí ou Itupeva no recorte verificado de 36 cidades. Na média dessas cidades, o preço anunciado de venda subiu 5,17% em 12 meses até novembro de 2026 e o de locação, 8,64%. É contexto nacional, não preço da nossa região.</p>
+  </div>
+  <p class="region-source mt-4">Fontes: <a href="https://secovi.com.br/inteligencia-urbana-infraestrutura-e-planejamento-orientam-debate-sobre-o-futuro-imobiliario-de-jundiai/" target="_blank" rel="noopener">Secovi-SP — mercado de Jundiaí, 2026</a> · <a href="https://secovi.com.br/wp-content/uploads/2026/05/estudo-mercado-imobiliario-jundiai-2025-4t.pdf" target="_blank" rel="noopener">Secovi-SP/Brain — Jundiaí, 4T2025</a> · <a href="https://secovi.com.br/encontro-do-mercado-reune-setor-imobiliario-e-reforca-a-pujanca-da-cidade/" target="_blank" rel="noopener">Secovi-SP — preço do m², 3T2025</a> · <a href="https://acorridadosbairros.com.br/informe/2026-10/corrida-dos-bairros-jundiai-2026-10.pdf" target="_blank" rel="noopener">Levantamento de anúncios de Jundiaí, out/2026</a>.</p>
+</section>
+
+<section class="panel-slate rounded-3xl p-6 sm:p-8 mt-12">
+  <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">Leitura prática</span>
+  <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-1">Sem promessa de valorização. Com informação conferida.</h2>
+  <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-3 max-w-3xl">História, ranking e média de cidade ajudam a entender a região, mas nenhum deles avalia o seu imóvel. Na hora de comprar, vender ou alugar, o que decide é bairro, padrão, documentação, custos mensais e preço real de imóveis comparáveis. É essa leitura, caso a caso, que Lucas e seu time fazem com você.</p>
+  <div class="flex flex-wrap gap-3 mt-6"><a href="#boutique" class="inline-block px-6 py-3 rounded-full text-sm font-semibold btn-amber-pill">Ver imóveis disponíveis</a><a href="#calculadora" class="inline-block px-6 py-3 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Calcular custos da compra</a></div>
+</section>
+<p class="region-source mt-6">Pesquisa feita em 28/12/2026. Rankings e dados de mercado mudam; confira ano e período junto de cada número. Valorização passada não garante retorno futuro.</p>
+</div>
+      </div>
+    </section>
+
     <section id="privacidade" style="background-color:#070a10">
       <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-28 pb-20">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
@@ -716,16 +839,16 @@
           <p class="text-sm font-light text-[#9aa5b6] mt-2">Conte rapidamente o que você precisa e retornaremos pelo WhatsApp.</p>
         </div>
         <form id="orderForm" class="panel-slate rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div class="hp-field" aria-hidden="true"><label>Não preencha<input id="orderWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="orderWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
           <div class="sm:col-span-2">
             <label for="orderType" class="block text-xs mb-1">Eu quero</label>
             <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
-              <option value="Encomenda">Encomendar um imóvel (estou procurando)</option>
-              <option value="Venda">Vender meu imóvel com Lucas e seu time</option>
+              <option value="Encomenda">Encomendar um imóvel</option>
+              <option value="Venda">Vender meu imóvel</option>
             </select>
           </div>
           <div><label for="orderName" class="block text-xs mb-1">Seu nome</label><input id="orderName" type="text" autocomplete="name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
-          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
           <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura (tipo, região, valor)</label>
             <textarea id="orderDetails" rows="2" required placeholder="Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
           <div class="sm:col-span-2"><label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="orderConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" class="underline text-[#e3b074]">Política de Privacidade</a>.</span></label></div>
@@ -946,7 +1069,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#cidades" class="hover:text-[#e3b074]">Jundiaí e Itupeva</a><a href="#boutique" class="hover:text-[#e3b074]">Imóveis</a><a href="#bastidores" class="hover:text-[#e3b074]">Custos</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
       <div class="flex items-center gap-4">
         <button
           type="button"
@@ -1103,14 +1226,14 @@
       <p id="contactModalContext" class="text-xs text-[#9aa5b6] mt-1 mb-4"></p>
 
       <form id="contactModalForm" class="space-y-3.5">
-        <div class="hp-field" aria-hidden="true"><label>Não preencha<input id="contactWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
         <div>
           <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome</label>
           <input id="contactName" type="text" autocomplete="name" required placeholder="Seu nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
         </div>
         <div>
           <label for="contactPhone" class="block text-xs text-[#f7f6f2]/85 mb-1">WhatsApp ou telefone</label>
-          <input id="contactPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
+          <input id="contactPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
         </div>
         <div>
           <label for="contactMessage" class="block text-xs text-[#f7f6f2]/85 mb-1">Mensagem</label>
@@ -1464,10 +1587,22 @@
       });
     }
 
+
+    // Alterna a ordem entre secoes vizinhas para o visitante nao ver o mesmo
+    // imovel repetido em sequencia: gira a lista e intercala pares/impares.
+    // Com poucos imoveis, o conjunto pode se repetir, mas nunca na mesma ordem.
+    function alternateOrder(list, offset = 0) {
+      const arr = [...list];
+      if (arr.length < 3) return arr;
+      const start = ((offset % arr.length) + arr.length) % arr.length;
+      const rotated = [...arr.slice(start), ...arr.slice(0, start)];
+      return [...rotated.filter((_, i) => i % 2 === 0), ...rotated.filter((_, i) => i % 2 === 1)];
+    }
+
     function renderCarousel() {
       const vis = propertiesList.filter(isPublic);
-      let slides = vis.filter((p) => (p.inCarousel !== undefined ? p.inCarousel : p.featured)).sort(byPriority).slice(0, 5);
-      if (!slides.length) slides = vis.slice(0, 5);
+      let slides = alternateOrder(vis.filter((p) => (p.inCarousel !== undefined ? p.inCarousel : p.featured)).sort(byPriority).slice(0, 5), 0);
+      if (!slides.length) slides = alternateOrder(vis.slice(0, 5), 0);
       if (currentSlide >= slides.length) currentSlide = 0;
       if (!slides.length) { document.getElementById('carouselSlideContainer').innerHTML = emptyBox('Novos imóveis chegando em breve', 'Fale com a gente e receba as oportunidades em primeira mão.'); return; }
       currentSlide = ((currentSlide % slides.length) + slides.length) % slides.length;
@@ -1550,7 +1685,7 @@
     }
 
     function renderFeaturedRaw() { if (!document.getElementById('featuredPropertiesGrid')) return;
-      const featured = propertiesList.filter((p) => p.featured && isPublic(p)).slice(0, 8);
+      const featured = alternateOrder(propertiesList.filter((p) => p.featured && isPublic(p)).sort(byPriority).slice(0, 8), 1);
       if (!featured.length) { document.getElementById('featuredPropertiesGrid').innerHTML = emptyBox('Novos destaques em breve', 'Fale com a gente e receba as melhores oportunidades em primeira mão.'); return; }
       document.getElementById('featuredPropertiesGrid').innerHTML = featured
         .map(
@@ -1786,7 +1921,7 @@
       const priceText = document.getElementById('costPriceReadout').textContent;
       const totalText = document.getElementById('outTotalExtra').textContent;
       openContactSheet({
-        origem: 'Bastidores & Custos',
+        origem: 'Calculadora de custos',
         assunto: `Simulação para imóvel de ${priceText} • Reserva extra estimada em ${totalText}`
       });
     }
@@ -2064,7 +2199,7 @@
     function route() {
       const h = curHash();
       if (h.startsWith('imovel-')) { document.body.dataset.view = 'imovel'; setPageHeading('imovel'); document.getElementById('siteBar').classList.add('solid'); renderImovelPage(h.slice(7)); window.scrollTo(0, 0); return; }
-      const view = h === 'guia' || h.startsWith('guia-') ? 'guia' : h === 'boutique' || h.startsWith('boutique-') ? 'boutique' : h === 'privacidade' ? 'privacidade' : 'home';
+      const view = h === 'guia' || h.startsWith('guia-') ? 'guia' : h === 'boutique' || h.startsWith('boutique-') ? 'boutique' : h === 'privacidade' ? 'privacidade' : (h === 'calculadora' || h === 'bastidores' || h === 'custos') ? 'calculadora' : h === 'regiao' ? 'regiao' : 'home';
       const prev = document.body.dataset.view;
       document.body.dataset.view = view;
       setPageHeading(view);
@@ -2073,7 +2208,7 @@
       if (view === 'boutique') renderBoutique();
       requestAnimationFrame(() => { if (window.__revealInView) window.__revealInView(); });
       if (view !== prev) requestAnimationFrame(() => Object.keys(LOOP_DIR).forEach((id) => { if ((LOOP_VIEW[id] || 'home') === view) setupLoop(id); }));
-      const el = h && document.getElementById(h);
+      const el = h && document.getElementById((h === 'bastidores' || h === 'custos') ? 'calculadora' : h);
       if (view !== 'home' && (!el || h === view)) window.scrollTo(0, 0);
       else if (el) setTimeout(() => el.scrollIntoView(), 30);
       else if (view === 'home') window.scrollTo(0, 0);
@@ -2734,7 +2869,9 @@
     // ===== IMÓVEIS (página em lista; id interno 'boutique') =====
     function noveltyList() {
       const v = propertiesList.filter(isPublic);
-      return [...v.filter((p) => p.novidade), ...v.filter((p) => !p.novidade)].slice(0, 8);
+      const base = [...v.filter((p) => p.novidade), ...v.filter((p) => !p.novidade)].slice(0, 8);
+      // Comeca no meio da lista e intercala: nao repete a abertura dos Destaques.
+      return alternateOrder(base, Math.max(1, Math.floor(base.length / 2)));
     }
     function renderFeatured() { renderFeaturedRaw(); const r = document.getElementById('featuredPropertiesGrid'); if (!r) return; if (r.querySelector('article')) setupLoop('featuredPropertiesGrid', true); else r._setW = 0; }
     function renderCatalog() {

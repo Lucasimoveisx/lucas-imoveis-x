@@ -124,7 +124,6 @@
                 class="w-full bg-transparent text-sm font-normal text-[#f7f6f2] focus:outline-none cursor-pointer"
               >
                 <option value="Comprar" class="bg-[#0d1117] text-[#f7f6f2]">Comprar</option>
-                <option value="Vender" class="bg-[#0d1117] text-[#f7f6f2]">Vender</option>
                 <option value="Alugar" class="bg-[#0d1117] text-[#f7f6f2]">Alugar</option>
                 <option value="Condominios" class="bg-[#0d1117] text-[#f7f6f2]">Condomínios</option>
                 <option value="Lancamentos" class="bg-[#0d1117] text-[#f7f6f2]">Lançamentos</option>
@@ -220,6 +219,7 @@
               <label for="filterMaxPrice" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Orçamento máximo</label>
               <select id="filterMaxPrice" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none">
                 <option value="999999999">Sem teto</option>
+                <option value="500000">Até R$ 500 mil</option>
                 <option value="850000">Até R$ 850 mil</option>
                 <option value="1600000">Até R$ 1,6 milhão</option>
                 <option value="3500000">Até R$ 3,5 milhões</option>
@@ -458,9 +458,9 @@
                 <input
                   id="costPriceSlider"
                   type="range"
-                  min="400000"
+                  min="150000"
                   max="3500000"
-                  step="50000"
+                  step="10000"
                   value="1200000"
                   oninput="recalcExtraCosts()"
                   class="w-full accent-[#c48b47] cursor-pointer"
@@ -486,7 +486,7 @@
                   <span class="text-[#9aa5b6]">Documentação (aproximadamente 5% do valor):</span>
                   <span id="outItbi" class="font-semibold text-[#f7f6f2]">R$ 60.000</span>
                 </div>
-                <div class="flex justify-between">
+                <div id="outExtraRow" class="flex justify-between hidden">
                   <span id="outExtraLabel" class="text-[#9aa5b6]">Despesas do financiamento:</span>
                   <span id="outExtraValue" class="font-semibold text-[#f7f6f2]">R$ 0</span>
                 </div>
@@ -604,6 +604,8 @@
       </div>
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8">
         <div class="panel-slate rounded-3xl p-4 sm:p-5">
+          <button type="button" id="bqFiltersToggle" aria-expanded="false" aria-controls="bqFiltersBody" onclick="toggleBqFilters()" class="bq-filters-btn">Filtros &#9662;</button>
+          <div id="bqFiltersBody">
           <div class="flex flex-wrap items-center gap-2 mb-4"><button type="button" data-city-pill="ALL" class="city-pill px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">
               Todas as cidades
             </button>
@@ -624,6 +626,7 @@
             <div class="sm:col-span-2 lg:col-span-5"><label for="bq_price" class="sr-only">Orçamento máximo</label><select id="bq_price" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
           </div>
           <div class="flex flex-wrap items-center gap-3 mt-4"><button id="bqFavBtn" type="button" onclick="toggleFavOnly()" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer"></button><button id="bqFavSend" type="button" onclick="sendFavsWa()" class="hidden px-4 py-2 rounded-full text-xs text-[#e3b074] border border-[#c48b47]/50 hover:border-[#c48b47] cursor-pointer">Enviar meus favoritos pelo WhatsApp</button></div>
+          </div>
           <p id="bqCounter" class="text-xs font-medium text-[#e3b074] mt-4" aria-live="polite"></p>
         </div>
       </div>
@@ -725,6 +728,7 @@
           <p class="text-sm font-light text-[#9aa5b6] mt-2">Conte rapidamente o que você precisa e retornaremos pelo WhatsApp.</p>
         </div>
         <form id="orderForm" class="panel-slate rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="hp-field" aria-hidden="true"><label>Não preencha<input id="orderWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="sm:col-span-2">
             <label for="orderType" class="block text-xs mb-1">Eu quero</label>
             <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
@@ -780,6 +784,13 @@
         </div>
 
         <div id="opsMenu" class="mb-8"><div class="text-xs font-medium tracking-[0.24em] uppercase text-[#e3b074] mb-3">O que você quer abrir?</div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><button type="button" onclick="opsOpen('properties')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Carteira de imóveis</b><span id="opsTile_properties" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('owners')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Proprietários</b><span id="opsTile_owners" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('docs')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Documentos e declarações</b><span id="opsTile_docs" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('commerces')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configuração do Guia (comércios)</b><span id="opsTile_commerces" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('visits')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Agenda e roteiro de visitas</b><span id="opsTile_visits" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('settings')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configurações do site e do corretor</b><span id="opsTile_settings" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('funnel')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Clientes e funil</b><span id="opsTile_funnel" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('proposals')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Propostas comerciais</b><span id="opsTile_proposals" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('dashboard')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Dashboard de desempenho</b><span id="opsTile_dashboard" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('xml')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Integração XML</b><span id="opsTile_xml" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button></div></div>
+        <div class="mb-6">
+          <label class="sr-only" for="globalSearch">Buscar no painel</label>
+          <input id="globalSearch" type="search" placeholder="Buscar imóvel, proprietário, cliente, comércio ou documento…" oninput="globalSearch(this.value)" class="w-full px-4 py-3 rounded-2xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
+          <div id="globalSearchResults" class="hidden mt-2 rounded-2xl border border-white/10 bg-[#0d1117] overflow-hidden"></div>
+          <p id="roleNote" class="text-[11px] text-[#9aa5b6] mt-2"></p>
+        </div>
+        <div id="opsReminders"></div>
         <div id="opsBack" class="hidden mb-6 flex items-center gap-3"><button type="button" onclick="opsOpen('')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">&larr; Voltar ao menu</button><span id="opsBackTitle" class="text-sm font-semibold text-[#f7f6f2]"></span></div>
         <div id="opsKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div class="panel-slate rounded-2xl p-5">
@@ -852,6 +863,8 @@
             <h3 class="text-base font-bold text-[#f7f6f2]">Proprietários</h3>
             <button type="button" onclick="openOwnerForm()" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">+ Novo proprietário</button>
           </div>
+          <div id="ownerAlerts"></div>
+          <div class="grid grid-cols-2 gap-2 max-w-md mb-4"><input id="owQ" type="search" placeholder="Buscar proprietário" aria-label="Buscar proprietário" oninput="renderOwners()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none"><select id="owStageFilter" aria-label="Etapa de captação" onchange="renderOwners()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none"><option value="">Todas as etapas</option></select></div>
           <div id="opsOwnersList" class="space-y-3"></div>
         </div>
 
@@ -871,10 +884,13 @@
             <div id="settingsFields" class="contents"></div>
             <div class="sm:col-span-2 flex flex-wrap gap-2 pt-1">
               <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar configurações</button>
-              <button type="button" onclick="exportBackup()" class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Exportar backup (JSON)</button>
+              <button type="button" onclick="exportBackupFull()" class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Exportar backup completo (JSON)</button>
+              <label class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Importar / restaurar backup<input type="file" accept="application/json,.json" class="hidden" onchange="importBackupFile(this.files[0]);this.value=''"></label>
+              <button type="button" onclick="exportReserveSnapshot()" class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Gerar cópia de reserva do catálogo</button>
               <button type="button" onclick="wipeLocal()" class="px-4 py-2 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer">Apagar dados locais</button>
             </div>
           </form>
+          <div id="trashBox" class="mt-5 pt-4 border-t border-white/10"></div>
           <div id="demoBox" class="mt-5 pt-4 border-t border-white/10"></div>
           <div id="storageBox" class="mt-5 pt-4 border-t border-white/10"></div>
           <div id="tplBox" class="mt-5 pt-4 border-t border-white/10"></div>
@@ -897,6 +913,13 @@
           <div id="dashBody"></div>
         </div>
 
+        <nav id="crmBottomNav" aria-label="Navegação do painel">
+          <button type="button" onclick="opsOpen('')">Menu</button>
+          <button type="button" onclick="opsOpen('properties')">Imóveis</button>
+          <button type="button" onclick="opsOpen('funnel')">Clientes</button>
+          <button type="button" onclick="opsOpen('owners')">Captação</button>
+          <button type="button" onclick="opsOpen('visits')">Agenda</button>
+        </nav>
         <div id="opsXmlPanel" class="panel-slate rounded-2xl p-5 sm:p-6">
           <h3 class="text-sm font-bold text-[#f7f6f2] mb-1">Feed XML para portais</h3>
           <p class="text-xs text-[#9aa5b6] mb-3">Exporta os imóveis públicos em arquivo XML. A publicação em cada portal ainda depende da conta e do formato aceito por ele.</p>
@@ -931,10 +954,11 @@
           <p class="text-xs font-light text-[#9aa5b6] mt-0.5">
             Jundiaí e Itupeva &bull; Imóveis, leitura de bairros, bastidores e rotina local.
           </p>
+          <p class="text-xs font-light text-[#9aa5b6] mt-0.5">Lucas de Almeida &bull; Corretor de imóveis pessoa física &bull; CRECI-SP 284997-F</p>
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#cidades" class="hover:text-[#e3b074]">Jundiaí e Itupeva</a><a href="#boutique" class="hover:text-[#e3b074]">Boutique</a><a href="#bastidores" class="hover:text-[#e3b074]">Custos</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a></nav>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#cidades" class="hover:text-[#e3b074]">Jundiaí e Itupeva</a><a href="#boutique" class="hover:text-[#e3b074]">Boutique</a><a href="#bastidores" class="hover:text-[#e3b074]">Custos</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
       <div class="flex items-center gap-4">
         <button
           type="button"
@@ -967,6 +991,12 @@
         <div class="sm:col-span-2"><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_mail">E-mail</label><input id="ow_mail" type="email" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></div>
         <div class="sm:col-span-2"><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_addr">Endereço</label><input id="ow_addr" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></div>
         <div class="sm:col-span-2"><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_notes">Observações privadas</label><textarea id="ow_notes" rows="2" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
+        <div class="sm:col-span-2 pt-2 border-t border-white/10"><b class="text-xs uppercase tracking-[0.16em] text-[#e3b074]">Funil de captação</b></div>
+        <div><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_origin">Origem do contato</label><select id="ow_origin" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"><option value="">Não informada</option></select></div>
+        <div><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_stage">Etapa da captação</label><select id="ow_stage" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+        <div><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_return">Próximo retorno</label><input id="ow_return" type="date" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></div>
+        <div><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_auth">Validade da autorização</label><input id="ow_auth" type="date" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></div>
+        <div><label class="block text-xs text-[#9aa5b6] mb-1" for="ow_last">Último contato</label><input id="ow_last" type="date" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></div>
         <div class="sm:col-span-2 flex justify-end gap-2"><button type="button" onclick="closeOwnerForm()" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar</button></div>
       </form>
     </div>
@@ -985,7 +1015,7 @@
       <div class="flex items-center justify-between p-5 border-b border-white/10"><h3 id="clientModalTitle" class="font-editorial text-2xl font-semibold">Novo cliente</h3><button type="button" onclick="closeBox('clientModal')" aria-label="Fechar" class="w-9 h-9 rounded-full border border-white/20 cursor-pointer">&#10005;</button></div>
       <form id="clForm" class="p-5 sm:p-6" onsubmit="event.preventDefault();saveClient()">
         <div id="clientModalFields"></div>
-        <div class="sticky bottom-0 -mx-5 sm:-mx-6 mt-6 px-5 sm:px-6 py-3 flex items-center justify-end gap-2 border-t border-white/10 bg-[#0d1117] rounded-b-3xl"><button type="button" onclick="closeBox('clientModal')" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar</button></div>
+        <div class="sticky bottom-0 -mx-5 sm:-mx-6 mt-6 px-5 sm:px-6 py-3 flex items-center justify-end gap-2 border-t border-white/10 bg-[#0d1117] rounded-b-3xl"><button type="button" id="clDeleteBtn" onclick="deleteClient(clEditing)" class="hidden px-4 py-2 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer mr-auto">Excluir cliente</button><button type="button" onclick="closeBox('clientModal')" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar</button></div>
       </form>
     </div>
   </div>
@@ -1085,6 +1115,7 @@
       <p id="contactModalContext" class="text-xs text-[#9aa5b6] mt-1 mb-4"></p>
 
       <form id="contactModalForm" class="space-y-3.5">
+        <div class="hp-field" aria-hidden="true"><label>Não preencha<input id="contactWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div>
           <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome</label>
           <input id="contactName" type="text" autocomplete="name" required placeholder="Seu nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
@@ -1345,6 +1376,24 @@
       });
     }
 
+    // Escape de tudo que vem do banco antes de entrar no HTML (anti-XSS).
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Texto sem acento/caixa para busca ("jundiai" acha "Jundiaí").
+    const normTxt = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    // Id seguro para onclick inline (so letras, numeros, hifen e sublinhado).
+    const jsId = (v) => String(v ?? '').replace(/[^A-Za-z0-9_-]/g, '');
+    // URL de foto/video/logo vinda do banco: so https, data:image, blob local ou caminho do proprio site.
+    function safeUrl(u) {
+      const v = String(u ?? '').trim();
+      if (!v || /["'<>\s]/.test(v)) return '';
+      if (/^https:\/\//i.test(v)) return v;
+      if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(v)) return v;
+      if (/^blob:/i.test(v)) return v;
+      if (/^(\/|\.\/)?assets\//.test(v) || /^\/[A-Za-z0-9._~/-]+$/.test(v)) return v;
+      return '';
+    }
+    const safeHttps = (u) => (/^https:\/\//i.test(String(u ?? '').trim()) ? String(u).trim() : '');
+
     function showToast(text) {
       const el = document.getElementById('toastBanner');
       el.textContent = text;
@@ -1367,7 +1416,30 @@
 
     function setHeroPurpose(purpose) {
       document.getElementById('searchPurpose').value = purpose;
-      renderCatalog();
+      syncPriceOptions(); renderCatalog();
+    }
+    // Teto de preco separado: venda em milhoes, locacao em valor mensal.
+    const PRICE_CAPS = {
+      venda: [['999999999', 'Sem teto'], ['500000', 'Até R$ 500 mil'], ['850000', 'Até R$ 850 mil'], ['1600000', 'Até R$ 1,6 milhão'], ['3500000', 'Até R$ 3,5 milhões']],
+      aluguel: [['999999999', 'Sem teto'], ['2000', 'Até R$ 2 mil/mês'], ['3500', 'Até R$ 3,5 mil/mês'], ['5000', 'Até R$ 5 mil/mês'], ['10000', 'Até R$ 10 mil/mês'], ['60000', 'Até R$ 60 mil/mês']]
+    };
+    function syncPriceOptions() {
+      const purpose = document.getElementById('searchPurpose').value;
+      const caps = PRICE_CAPS[purpose === 'Alugar' ? 'aluguel' : 'venda'];
+      ['filterMaxPrice', 'bq_price'].forEach((id) => {
+        const el = document.getElementById(id); if (!el) return;
+        const cur = el.value;
+        el.innerHTML = caps.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        el.value = caps.some(([v]) => v === cur) ? cur : '999999999';
+      });
+    }
+    const isSale = (p) => p.finalidade === 'Venda' || p.finalidade === 'Venda e locação' || (!p.finalidade && p.purpose !== 'Alugar');
+    const isRentable = (p) => p.finalidade === 'Locação' || p.finalidade === 'Venda e locação' || p.purpose === 'Alugar';
+    function toggleBqFilters() {
+      const b = document.getElementById('bqFiltersBody'), t = document.getElementById('bqFiltersToggle');
+      const open = b.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.innerHTML = open ? 'Filtros &#9652;' : 'Filtros &#9662;';
     }
 
     function toggleMoreFiltersDrawer() {
@@ -1379,7 +1451,7 @@
     // =========================================================================
     function getFilteredProperties() {
       const purpose = document.getElementById('searchPurpose').value;
-      const locationText = document.getElementById('searchLocation').value.trim().toLowerCase();
+      const locationText = normTxt(document.getElementById('searchLocation').value);
       const drawerCity = document.getElementById('filterCity').value;
       const drawerType = document.getElementById('filterType').value;
       const minRooms = Number(document.getElementById('filterRooms').value);
@@ -1388,16 +1460,18 @@
       return propertiesList.filter(isPublic).filter((item) => {
         const pillCityOk = activeCity === 'ALL' || item.city === activeCity;
         const drawerCityOk = drawerCity === 'ALL' || item.city === drawerCity;
-        const purposeOk = purpose === 'Comprar' || purpose === 'Vender' || item.purpose === purpose;
+        // Comprar/Condominios/Lancamentos: so venda. Alugar: so locacao.
+        const purposeOk =
+          purpose === 'Alugar' ? isRentable(item)
+          : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || ''))
+          : purpose === 'Lancamentos' ? isSale(item) && (item.launch || item.purpose === 'Lancamentos')
+          : isSale(item);
         const typeOk = drawerType === 'ALL' || item.type === drawerType;
-        const roomsOk = item.roomsCount >= minRooms;
-        const priceOk = item.price <= maxPrice;
-        const textOk =
-          !locationText ||
-          item.city.toLowerCase().includes(locationText) ||
-          item.neighborhood.toLowerCase().includes(locationText) ||
-          item.zone.toLowerCase().includes(locationText) ||
-          item.title.toLowerCase().includes(locationText);
+        const roomsOk = (item.roomsCount || item.dorms || 0) >= minRooms;
+        const relevantPrice = purpose === 'Alugar' ? (item.rent || item.price || 0) : (item.price || 0);
+        const priceOk = relevantPrice <= maxPrice;
+        const hay = normTxt([item.city, item.neighborhood, item.zone, item.title, item.type, item.id].join(' '));
+        const textOk = !locationText || locationText.split(/\s+/).every((w) => hay.includes(w));
         return pillCityOk && drawerCityOk && purposeOk && typeOk && roomsOk && priceOk && textOk;
       });
     }
@@ -1428,7 +1502,7 @@
         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-[#0e131c]">
           <div>
             <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">
-              ${esc(item.type)} &bull; ${item.zone}
+              ${esc(item.type)} &bull; ${esc(item.zone)}
             </span>
             <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] mt-1.5 leading-tight">
               ${esc(item.title)}
@@ -1443,14 +1517,14 @@
             <div class="fact-grid mt-5 pt-4 border-t border-white/10">${factsHtml(item)}</div></div><div class="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onclick="openPropertyModal('${item.id}')"
+              onclick="openPropertyModal('${jsId(item.id)}')"
               class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold btn-amber-pill cursor-pointer"
             >
               Ver detalhes
             </button>
             <button
               type="button"
-              onclick="contactProp('${item.id}','Carrossel')"
+              onclick="contactProp('${jsId(item.id)}','Carrossel')"
               class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-normal text-[#f7f6f2] border border-white/25 hover:border-[#c48b47] transition cursor-pointer"
             >
               Fale Conosco
@@ -1518,14 +1592,14 @@
           <div class="px-5 pb-5 pt-1 flex items-center gap-2.5">
             <button
               type="button"
-              onclick="openPropertyModal('${p.id}')"
+              onclick="openPropertyModal('${jsId(p.id)}')"
               class="flex-1 py-2.5 px-4 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer"
             >
               Explorar imóvel
             </button>
             <button
               type="button"
-              onclick="contactProp('${p.id}','Destaque')"
+              onclick="contactProp('${jsId(p.id)}','Destaque')"
               class="py-2.5 px-3.5 rounded-full text-xs font-normal text-[#f7f6f2] border border-white/20 hover:border-[#c48b47] transition cursor-pointer"
             >
               Contato
@@ -1591,14 +1665,14 @@
           <div class="px-5 pb-5 flex items-center gap-2">
             <button
               type="button"
-              onclick="openPropertyModal('${p.id}')"
+              onclick="openPropertyModal('${jsId(p.id)}')"
               class="flex-1 py-2.5 px-3.5 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer"
             >
               Ver ficha
             </button>
             <button
               type="button"
-              onclick="contactProp('${p.id}','Catálogo')"
+              onclick="contactProp('${jsId(p.id)}','Catálogo')"
               class="py-2.5 px-3.5 rounded-full text-xs font-normal text-[#f7f6f2] border border-white/20 hover:border-[#c48b47] transition cursor-pointer"
             >
               Falar
@@ -1620,7 +1694,7 @@
           ${photoStrip(p)}${shareBtn(p, 'top-3 left-3')}
           <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 35%, rgba(7,10,16,0.9) 100%);"></div>
           <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-[#f7f6f2]">
-            <span>${esc(p.city)} &bull; ${esc(p.neighborhood)} &bull; ${p.zone}</span>
+            <span>${esc(p.city)} &bull; ${esc(p.neighborhood)} &bull; ${esc(p.zone)}</span>
             <span class="px-3 py-1 rounded-full bg-[#c48b47] text-[#12100d] font-semibold">${esc(p.type)}</span>
           </div>
         </div>
@@ -1652,20 +1726,20 @@
 
         <div class="mt-5 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35">
           <div class="text-xs font-semibold uppercase tracking-wider text-[#e3b074]">Leitura honesta do processo</div>
-          <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/90 mt-1">${p.realityNote}</p>
+          <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/90 mt-1">${esc(p.realityNote)}</p>
         </div>
 
         <div class="mt-5">
           <div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Por perto na rotina</div>
           <div class="flex flex-wrap gap-2">
-            ${p.nearby.map((n) => `<span class="px-3 py-1.5 rounded-full text-xs bg-black/40 border border-white/15 text-[#f7f6f2]/85">${n}</span>`).join('')}
+            ${(p.nearby || []).map((n) => `<span class="px-3 py-1.5 rounded-full text-xs bg-black/40 border border-white/15 text-[#f7f6f2]/85">${esc(n)}</span>`).join('')}
           </div>
         </div>
 
         <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
           <button
             type="button"
-            onclick="closeModal('propertyModal'); contactProp('${p.id}','Ficha')"
+            onclick="closeModal('propertyModal'); contactProp('${jsId(p.id)}','Ficha')"
             class="flex-1 py-3 px-5 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer"
           >
             Conversar sobre este imóvel
@@ -1685,7 +1759,7 @@
       document.getElementById('filterCity').value = 'ALL';
       document.getElementById('filterType').value = 'ALL';
       document.getElementById('filterRooms').value = '0';
-      document.getElementById('filterMaxPrice').value = '999999999';
+      syncPriceOptions(); document.getElementById('filterMaxPrice').value = '999999999';
 
       document.querySelectorAll('.city-pill').forEach((btn, idx) => {
         btn.className =
@@ -1716,6 +1790,7 @@
       document.getElementById('outExtraLabel').textContent =
         mode === 'financiamento' ? 'Avaliação e despesas do financiamento (aprox.):' : 'Despesas do financiamento:';
       document.getElementById('outExtraValue').textContent = formatCurrency(extra);
+      document.getElementById('outExtraRow').classList.toggle('hidden', mode !== 'financiamento');
       document.getElementById('outTotalExtra').textContent = formatCurrency(total);
     }
 
@@ -1740,6 +1815,7 @@
       document.getElementById('contactModalContext').textContent =
         `Origem: ${contactContextMeta.origem}${contactContextMeta.assunto ? ' — ' + contactContextMeta.assunto : ''}`;
       document.getElementById('contactMessage').value = contactContextMeta.assunto;
+      window.__contactOpenedAt = Date.now();
       openModal('contactModal');
     }
 
@@ -1758,6 +1834,7 @@
       opsView = '';
       isLoggedIn = false;
       document.getElementById('internalWorkspace').classList.add('hidden');
+      syncCrmNav();
       showToast('Acesso restrito encerrado.');
     }
 
@@ -1820,7 +1897,7 @@
       showToast('Busca aplicada à boutique.');
     });
 
-    document.getElementById('searchPurpose').addEventListener('change', renderCatalog);
+    document.getElementById('searchPurpose').addEventListener('change', () => { syncPriceOptions(); renderCatalog(); });
     document.getElementById('searchLocation').addEventListener('input', renderCatalog);
 
     document.querySelectorAll('.city-pill').forEach((btn) => {
@@ -1834,26 +1911,30 @@
       });
     });
 
+    // Anti-spam basico: campo isca (honeypot) preenchido ou envio rapido demais nao grava no servidor.
+    const leadSpam = (hpId, openedAt) => {
+      const hp = document.getElementById(hpId);
+      return (hp && hp.value.trim() !== '') || (openedAt && Date.now() - openedAt < 2500);
+    };
+    function registerLead({ name, phone, message, origin, subject }) {
+      if (isLoggedIn) {
+        crmLeads.unshift(normClient({ id: `LD-${String(Math.max(0, ...crmLeads.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0)) + 1).padStart(2, '0')}`, name, phone, whats: phone, origin, stageId: 1, stage: 'Novo lead', notes: message, commissionEst: contactContextMeta.commissionEst || 52000, history: [{ at: nowIso(), text: 'Lead cadastrado manualmente' }] }));
+        persist(); renderWorkspace();
+      }
+    }
     document.getElementById('contactModalForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('contactName').value.trim();
       const phone = document.getElementById('contactPhone').value.trim();
       const message = document.getElementById('contactMessage').value.trim();
-
-      crmLeads.unshift({
-        id: `LD-${String(crmLeads.length + 1).padStart(2, '0')}`,
-        name,
-        phone,
-        origin: contactContextMeta.origem,
-        stage: 'Entrada',
-        notes: message || 'Contato enviado pelo portal.',
-        commissionEst: contactContextMeta.commissionEst || 52000
-      });
-
-      if (isLoggedIn) renderWorkspace();
+      const origin = contactContextMeta.origem, subject = contactContextMeta.assunto || '';
+      if (!leadSpam('contactWebsite', window.__contactOpenedAt)) {
+        sbSendLead({ name, phone, message, origin, subject, consent: true });
+        registerLead({ name, phone, message: message || 'Contato enviado pelo site.', origin, subject });
+      }
       closeModal('contactModal');
       e.target.reset();
-      window.open(siteWaUrl(`Olá! Sou ${name}. Meu contato: ${phone}.\n${message || 'Gostaria de atendimento.'}\n(${contactContextMeta.origem})`), '_blank', 'noopener');
+      window.open(siteWaUrl(`Olá! Sou ${name}. Meu contato: ${phone}.\n${message || 'Gostaria de atendimento.'}\n(${origin})`), '_blank', 'noopener');
       showToast('Abrindo o WhatsApp para você enviar a mensagem.');
     });
 
@@ -1894,7 +1975,7 @@
       closeModal('loginModal');
       const ws = document.getElementById('internalWorkspace');
       ws.classList.remove('hidden');
-      renderWorkspace();
+      renderWorkspace(); syncCrmNav();
       ws.scrollIntoView({ behavior: 'smooth' });
       showToast('Acesso restrito liberado.');
     });
@@ -1934,10 +2015,10 @@
       const link = 'text-[#e3b074] hover:underline';
       grid.innerHTML = Object.entries(groups).map(([cat, items]) => `
         <div class="mb-9 break-inside-avoid">
-          <h3 class="font-editorial text-2xl font-semibold text-[#e3b074] border-b border-[#c48b47]/50 pb-2">${cat} <span class="text-xs font-sans font-normal text-[#9aa5b6]">${items.length}</span></h3>
+          <h3 class="font-editorial text-2xl font-semibold text-[#e3b074] border-b border-[#c48b47]/50 pb-2">${esc(cat)} <span class="text-xs font-sans font-normal text-[#9aa5b6]">${items.length}</span></h3>
           ${items.map((c) => `
           <div class="py-3.5 border-b border-dotted border-white/20">
-            <div class="flex items-center gap-2.5">${c.logo ? `<img src="${c.logo}" alt="Logo ${esc(c.name)}" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover shrink-0">` : ''}
+            <div class="flex items-center gap-2.5">${safeUrl(c.logo) ? `<img src="${esc(safeUrl(c.logo))}" alt="Logo ${esc(c.name)}" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover shrink-0">` : ''}
               <span class="text-xs tabular-nums text-[#c48b47]">${String(++gn).padStart(2, '0')}</span>
               <span class="font-editorial text-xl font-semibold text-[#f7f6f2]">${esc(c.name)}</span><i class="flex-1 border-b border-dotted border-white/25"></i>
               <span class="text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">${esc(c.city)}</span></div>
@@ -1960,7 +2041,7 @@
       const html = list.map((c) => {
         const bg = c.featPhoto || c.logo, link = 'px-4 py-2 rounded-full text-xs font-semibold';
         return `<article class="relative rounded-3xl overflow-hidden border border-[#c48b47]/40 h-[340px] sm:h-[400px] text-left" style="background:linear-gradient(135deg,#1c1510,#0b1019)">
-          ${bg ? `<img src="${bg}" alt="${esc(c.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">` : `<div class="absolute inset-0 flex items-center justify-center font-editorial text-[10rem] text-[#c48b47]/25" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
+          ${safeUrl(bg) ? `<img src="${esc(safeUrl(bg))}" alt="${esc(c.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">` : `<div class="absolute inset-0 flex items-center justify-center font-editorial text-[10rem] text-[#c48b47]/25" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
           <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(5,8,14,.05) 22%,rgba(5,8,14,.93) 100%)"></div>
           <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] tracking-[0.2em] uppercase" style="background:rgba(0,0,0,.62);border:1px solid rgba(196,139,71,.55);color:#e3b074">Destaque</span>
           <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
@@ -2002,6 +2083,7 @@
       if (prev === 'imovel') resetSeo();
       document.getElementById('siteBar').classList.toggle('solid', view !== 'home' || window.scrollY > 40);
       if (view === 'boutique') renderBoutique();
+      requestAnimationFrame(() => { if (window.__revealInView) window.__revealInView(); });
       if (view !== prev) requestAnimationFrame(() => Object.keys(LOOP_DIR).forEach((id) => { if ((LOOP_VIEW[id] || 'home') === view) setupLoop(id); }));
       const el = h && document.getElementById(h);
       if (view !== 'home' && (!el || h === view)) window.scrollTo(0, 0);
@@ -2023,21 +2105,21 @@
       document.getElementById('orderDetailsLabel').textContent = venda ? 'Seu imóvel (tipo, bairro, valor desejado)' : 'O imóvel que você procura (tipo, região, valor)';
       document.getElementById('orderDetails').placeholder = venda ? 'Ex: apartamento 3 dormitórios no Anhangabaú, R$ 650 mil' : 'Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão';
     });
+    window.__orderOpenedAt = Date.now();
+    document.getElementById('orderForm').addEventListener('focusin', () => { if (!window.__orderTouchedAt) window.__orderTouchedAt = Date.now(); });
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const tipo = document.getElementById('orderType').value;
-      crmLeads.unshift({
-        id: `LD-${String(crmLeads.length + 1).padStart(2, '0')}`,
-        name: document.getElementById('orderName').value.trim(),
-        phone: document.getElementById('orderPhone').value.trim(),
-        origin: `Formulário • ${tipo}`,
-        stage: 'Entrada',
-        notes: document.getElementById('orderDetails').value.trim(),
-        commissionEst: 52000
-      });
-      if (isLoggedIn) renderWorkspace();
-      const waOrder = siteWaUrl(`Olá! Quero ${tipo === 'Venda' ? 'vender o meu imóvel' : 'encomendar um imóvel'}.\nNome: ${document.getElementById('orderName').value.trim()}\nWhatsApp: ${document.getElementById('orderPhone').value.trim()}\n${document.getElementById('orderDetails').value.trim()}`);
-      e.target.reset();
+      const name = document.getElementById('orderName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const details = document.getElementById('orderDetails').value.trim();
+      const origin = `Formulário • ${tipo}`;
+      if (!leadSpam('orderWebsite', window.__orderTouchedAt || window.__orderOpenedAt)) {
+        sbSendLead({ name, phone, message: details, origin, subject: tipo === 'Venda' ? 'Quer vender o imóvel' : 'Encomenda de imóvel', consent: true });
+        registerLead({ name, phone, message: details, origin, subject: tipo });
+      }
+      const waOrder = siteWaUrl(`Olá! Quero ${tipo === 'Venda' ? 'vender o meu imóvel' : 'encomendar um imóvel'}.\nNome: ${name}\nWhatsApp: ${phone}\n${details}`);
+      e.target.reset(); window.__orderTouchedAt = 0;
       window.open(waOrder, '_blank', 'noopener');
       showToast('Abrindo o WhatsApp para você enviar o pedido.');
     });
@@ -2054,7 +2136,6 @@
     const PF_INPUT = 'w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]';
     let pfPhotos = [], pfEditingId = null;
     const itens = (n) => (n === 1 ? 'Falta 1 item' : `Faltam ${n} itens`);
-    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function isPublic(p) { return (!p.status || p.status === 'Disponível' || p.status === 'Reservado' || p.status === 'Em negociação') && p.pub !== false && !p.hidden; }
     const byPriority = (a, b) => (b.priority || 0) - (a.priority || 0);
@@ -2104,7 +2185,8 @@
     function normalizeProperties(list) { return (list || []).map(normalizeProperty); }
     function ensureRealProperties(list) {
       const out = normalizeProperties(Array.isArray(list) ? list : []);
-      if (!out.some((x) => String(x.id || '').toUpperCase() === 'IMV-101')) out.unshift(JSON.parse(JSON.stringify(GALPAO)));
+      const galpaoNaLixeira = typeof trashItems !== 'undefined' && trashItems.some((t) => t.kind === 'property' && t.data && String(t.data.id || '').toUpperCase() === 'IMV-101');
+      if (!galpaoNaLixeira && !out.some((x) => String(x.id || '').toUpperCase() === 'IMV-101')) out.unshift(JSON.parse(JSON.stringify(GALPAO)));
       return normalizeProperties(out);
     }
     function mergePropertyLists(current, incoming, incomingWins = true) {
@@ -2257,7 +2339,7 @@
              ${pfField('pobs', 'Observações da permuta', pfIn('pobs'))}
            </div>`) +
         pfSec('9 · Proprietário (interno, não aparece no site)',
-          pfField('ownerIds', 'Proprietário(s) cadastrado(s)', `<select id="pf_ownerIds" multiple size="3" class="${PF_INPUT}">${owners.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select>`, owners.length ? 'segure Ctrl/Cmd para mais de um' : 'cadastre em Proprietários, no CRM', true) +
+          pfField('ownerIds', 'Proprietário(s) cadastrado(s)', owners.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${owners.map((o) => `<label class="flex items-center gap-2.5 rounded-xl border border-white/15 bg-black/35 px-3 py-3 text-sm text-[#f7f6f2] cursor-pointer"><input type="checkbox" class="pf-owner-check accent-[#c48b47] w-5 h-5 shrink-0" value="${esc(o.id)}"> ${esc(o.name)}</label>`).join('')}</div>` : '<p class="text-xs text-[#9aa5b6]">Nenhum proprietário cadastrado ainda.</p>', owners.length ? 'toque para selecionar' : 'cadastre em Proprietários, no CRM', true) +
           pfField('pnome', 'Nome *', pfIn('pnome')) +
           pfField('ptel', 'Telefone / WhatsApp *', pfIn('ptel', 'text', '(11) 99999-9999')) +
           pfField('pmail', 'E-mail', pfIn('pmail', 'email')) +
@@ -2285,7 +2367,7 @@
         parkCovered: pfN('vcob'), parkOpen: pfN('vdesc'), tower: pfV('torre'), unit: pfV('unidade'),
         matricula: { number: pfV('matnum'), cartorio: pfV('matcart'), files: [...pfMat] }, iptuReg: { number: pfV('iptunum'), files: [...pfIptu] },
         videos: pfVideos.map((v) => ({ ...v })),
-        ownerIds: [...document.getElementById('pf_ownerIds').selectedOptions].map((o) => o.value),
+        ownerIds: [...document.querySelectorAll('.pf-owner-check:checked')].map((o) => o.value),
         pub: pfV('pub'), inBoutique: pfV('boutique'), inCarousel: pfV('carrossel'), launch: pfV('lancamento'), exclusive: pfV('exclusivo'), hidden: pfV('ocultar'), priority: pfN('prioridade')
       };
     }
@@ -2373,7 +2455,7 @@
         (p.sun || []).forEach((v) => { const i = PF_SOL.indexOf(v); if (i >= 0) set('sol_' + i, true); });
         set('matnum', p.matricula && p.matricula.number); set('matcart', p.matricula && p.matricula.cartorio); set('iptunum', p.iptuReg && p.iptuReg.number);
         set('exclusivo', p.exclusive); set('lancamento', p.launch); set('ocultar', p.hidden); set('prioridade', p.priority);
-        [...document.getElementById('pf_ownerIds').options].forEach((o) => { o.selected = (p.ownerIds || []).includes(o.value); });
+        document.querySelectorAll('.pf-owner-check').forEach((o) => { o.checked = (p.ownerIds || []).includes(o.value); });
       }
       set('pub', p ? p.pub !== false : true); set('boutique', p ? p.inBoutique !== false : true); set('carrossel', p ? (p.inCarousel !== undefined ? p.inCarousel : !!p.featured) : false);
       renderPfVideos(); renderPfDocs();
@@ -2386,6 +2468,12 @@
 
     function savePropertyForm() {
       const d = collectForm(), pend = pendingItems(d);
+      if (isAlice()) {
+        const prevA = propertiesList.find((x) => x.id === pfEditingId);
+        if (prevA && (Number(prevA.price || 0) !== Number(d.price || 0) || Number(prevA.rent || 0) !== Number(d.rent || 0))) { roleBlock('price'); return; }
+        if (d.pub && (!prevA || prevA.pub === false || prevA.hidden)) { roleBlock('publish'); return; }
+        if (!prevA && d.pub) { showToast('Cadastro salvo como rascunho: a publicação é do Lucas.'); d.pub = false; }
+      }
       if (pend.length) { updateChecklist(); showToast(`${itens(pend.length)} para salvar.`); pfGo(pend[0][1]); return; }
       const rentOnly = d.finalidade === 'Locação', shown = rentOnly ? d.rent : d.price;
       const terr = /terreno/i.test(d.type), areaVal = terr ? (d.lotArea || d.builtArea) : (d.builtArea || d.lotArea);
@@ -2393,9 +2481,9 @@
       const nums = propertiesList.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0);
       const item = Object.assign({}, prev || {}, d, {
         id: prev ? prev.id : `IMV-${Math.max(100, ...nums) + 1}`,
-        purpose: d.condoName ? 'Condominios' : 'Comprar',
+        purpose: rentOnly ? 'Alugar' : d.condoName ? 'Condominios' : 'Comprar',
         zone: d.zone || (/galpão|comercial/i.test(d.type) ? 'Comercial' : d.condoName ? 'Condomínios' : 'Bairros Residenciais'),
-        price: shown, area: `${areaVal} m²`, roomsCount: d.dorms,
+        price: rentOnly ? d.rent : (d.price || shown), area: `${areaVal} m²`, roomsCount: d.dorms,
         roomsLabel: d.dorms ? `${d.dorms} dorm${d.dorms > 1 ? 's' : ''}${d.suites ? ` (${d.suites} suíte${d.suites > 1 ? 's' : ''})` : ''}` : (d.bathrooms ? `${d.bathrooms} banheiro${d.bathrooms > 1 ? 's' : ''}` : (terr ? 'Construção sob medida' : '—')),
         parking: parkLabel(d, prev),
         commissionEst: Math.round((shown * d.commissionPct) / 100),
@@ -2412,11 +2500,13 @@
 
     // ---- lista da carteira, situação e marcações ----
     function setPropertyStatus(id, v) {
+      if (roleBlock('publish')) { renderOpsProperties(); return; }
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
       p.status = v; if (v === 'Vendido') p.soldAt = new Date().toISOString(); syncBadge(p); refreshPublic(); renderWorkspace(); persist();
       showToast(`${id}: ${v}.${isPublic(p) ? '' : ' Removido do site.'}`);
     }
     function toggleFlag(id, k) {
+      if (roleBlock('publish')) return;
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
       p[k] = !p[k]; syncBadge(p); refreshPublic(); renderWorkspace(); persist();
     }
@@ -2424,7 +2514,7 @@
       const box = document.getElementById('opsPropertiesList'); if (!box) return;
       const f = document.getElementById('opsPropStatusFilter').value, st = (p) => p.status || 'Disponível';
       document.getElementById('opsPropCounters').innerHTML = PF_STATUS.map((s) => `<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10">${s}: <b class="text-[#f7f6f2]">${propertiesList.filter((p) => st(p) === s).length}</b></span>`).join('');
-      const flag = (p, k, l) => `<button type="button" onclick="toggleFlag('${p.id}','${k}')" class="px-2.5 py-1 rounded-full text-[11px] border cursor-pointer ${p[k] ? 'bg-[#c48b47] text-[#12100d] border-[#c48b47] font-semibold' : 'border-white/20 text-[#9aa5b6]'}">${l}</button>`;
+      const flag = (p, k, l) => `<button type="button" onclick="toggleFlag('${jsId(p.id)}','${k}')" class="px-2.5 py-1 rounded-full text-[11px] border cursor-pointer ${p[k] ? 'bg-[#c48b47] text-[#12100d] border-[#c48b47] font-semibold' : 'border-white/20 text-[#9aa5b6]'}">${l}</button>`;
       box.innerHTML = propertiesList.filter((p) => f === 'ALL' || st(p) === f).map((p) => {
         const a = p.address || {}, pend = pendingItems(p), off = !isPublic(p);
         const end = a.logradouro ? `${esc(a.logradouro)}, ${esc(a.numero)}${a.complemento ? ' - ' + esc(a.complemento) : ''}` : 'endereço completo não cadastrado';
@@ -2439,10 +2529,11 @@
           <div class="flex flex-col gap-2 lg:items-end">
             <div class="flex flex-wrap gap-1.5">${flag(p, 'featured', 'Destaque')}${flag(p, 'oportunidade', 'Oportunidade')}${flag(p, 'novidade', 'Novidade')}</div>
             <div class="flex flex-wrap items-center gap-2">
-              <select onchange="setPropertyStatus('${p.id}',this.value)" aria-label="Situação" class="px-3 py-1.5 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none">${PF_STATUS.map((s) => `<option ${st(p) === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
-              <button type="button" onclick="openPropertyForm('${p.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button>
-              <button type="button" onclick="openAuthDoc('${p.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Autorização de venda</button>
-              ${pend.length ? `<button type="button" onclick="openPropertyForm('${p.id}')" class="text-xs text-[#e3b074] underline cursor-pointer">${itens(pend.length)}</button>` : '<span class="text-xs text-emerald-300">Cadastro completo</span>'}
+              <select onchange="setPropertyStatus('${jsId(p.id)}',this.value)" aria-label="Situação" class="px-3 py-1.5 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none">${PF_STATUS.map((s) => `<option ${st(p) === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+              <button type="button" onclick="openPropertyForm('${jsId(p.id)}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button>
+              <button type="button" onclick="openAuthDoc('${jsId(p.id)}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Autorização de venda</button>
+              <button type="button" onclick="deleteProperty('${jsId(p.id)}')" class="px-3 py-1.5 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer">Excluir</button>
+              ${pend.length ? `<button type="button" onclick="openPropertyForm('${jsId(p.id)}')" class="text-xs text-[#e3b074] underline cursor-pointer">${itens(pend.length)}</button>` : '<span class="text-xs text-emerald-300">Cadastro completo</span>'}
             </div>
           </div>
         </div>`;
@@ -2455,11 +2546,12 @@
       return photoStripBase(p, lb, opts) + (p.videos && p.videos.length ? '<span class="absolute bottom-12 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">&#9654; Vídeo</span>' : '');
     }
     function photoStripBase(p, lb, opts = {}) {
-      const ph = p.photos && p.photos.length ? p.photos : [p.photo];
+      const ph = (p.photos && p.photos.length ? p.photos : [p.photo]).map(safeUrl).filter(Boolean);
+      if (!ph.length) ph.push('/assets/images/hero-aerial-sunset.webp');
       const loading = opts.eager ? 'eager' : 'lazy', priority = opts.eager ? ' fetchpriority="high"' : '';
-      if (ph.length < 2) return `<img src="${ph[0]}" alt="${esc(p.title)}" loading="${loading}"${priority} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover"${lb ? ` onclick="openLightbox('${p.id}',0)" style="cursor:zoom-in"` : ''} />`;
+      if (ph.length < 2) return `<img src="${ph[0]}" alt="${esc(p.title)}" loading="${loading}"${priority} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover"${lb ? ` onclick="openLightbox('${jsId(p.id)}',0)" style="cursor:zoom-in"` : ''} />`;
       const arrow = (d, pos, ch) => `<button type="button" aria-label="${d < 0 ? 'Foto anterior' : 'Próxima foto'}" onclick="pstripStep(this,${d})" class="absolute ${pos} top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-[#f7f6f2] hidden sm:flex items-center justify-center cursor-pointer" style="z-index:5">${ch}</button>`;
-      return `<div class="pstrip absolute inset-0 flex overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none">${ph.map((src, i) => `<img src="${src}" alt="${esc(p.title)} — foto ${i + 1}" loading="${i === 0 ? loading : 'lazy'}"${i === 0 ? priority : ''} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover shrink-0"${lb ? ` onclick="openLightbox('${p.id}',${i})"` : ''} style="scroll-snap-align:center${lb ? ';cursor:zoom-in' : ''}">`).join('')}</div>${arrow(-1, 'left-2', '&lsaquo;')}${arrow(1, 'right-2', '&rsaquo;')}<span class="ph-count absolute ${opts.countClass || 'bottom-12'} left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">1/${ph.length}</span>`;
+      return `<div class="pstrip absolute inset-0 flex overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none">${ph.map((src, i) => `<img src="${src}" alt="${esc(p.title)} — foto ${i + 1}" loading="${i === 0 ? loading : 'lazy'}"${i === 0 ? priority : ''} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover shrink-0"${lb ? ` onclick="openLightbox('${jsId(p.id)}',${i})"` : ''} style="scroll-snap-align:center${lb ? ';cursor:zoom-in' : ''}">`).join('')}</div>${arrow(-1, 'left-2', '&lsaquo;')}${arrow(1, 'right-2', '&rsaquo;')}<span class="ph-count absolute ${opts.countClass || 'bottom-12'} left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">1/${ph.length}</span>`;
     }
     function pstripStep(btn, d) { const st = btn.parentElement.querySelector('.pstrip'); st.scrollBy({ left: d * st.clientWidth, behavior: 'smooth' }); }
     document.addEventListener('scroll', (e) => {
@@ -2471,7 +2563,7 @@
 
     function shareBtn(p, pos) { return favBtn(p, pos.replace('right-3', 'right-14').replace('left-3', 'left-14')) + shareBtnOnly(p, pos); }
     function shareBtnOnly(p, pos) {
-      return `<button type="button" onclick="shareProperty('${p.id}')" aria-label="Compartilhar imóvel" class="absolute ${pos} w-9 h-9 rounded-full bg-black/60 border border-white/25 text-[#f7f6f2] flex items-center justify-center cursor-pointer hover:border-[#c48b47]" style="z-index:6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>`;
+      return `<button type="button" onclick="shareProperty('${jsId(p.id)}')" aria-label="Compartilhar imóvel" class="absolute ${pos} w-9 h-9 rounded-full bg-black/60 border border-white/25 text-[#f7f6f2] flex items-center justify-center cursor-pointer hover:border-[#c48b47]" style="z-index:6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>`;
     }
     async function shareProperty(id) {
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
@@ -2534,11 +2626,19 @@
         setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1300);
       }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
       const rvSel = 'main section h2, main section h3, main section .panel-slate, main section article, .chap, #guia .idx, #sobre-guia li';
+      window.__revealInView = () => document.querySelectorAll('.rv').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) { el.style.transition = 'none'; el.classList.remove('rv', 'in'); el.style.removeProperty('transition'); }
+      });
       const armReveal = () => {
         if (!rvObs) return;
         document.querySelectorAll(rvSel).forEach((el) => {
           if (el.dataset.rv || el.closest('.hscroll, #internalWorkspace, .pstrip, #boutiqueList')) return;
-          el.dataset.rv = '1'; el.classList.add('rv');
+          const r = el.getBoundingClientRect();
+          if (!r.width && !r.height) return; // secao escondida: armar quando ela abrir
+          el.dataset.rv = '1';
+          if (r.bottom > 0 && r.top < window.innerHeight * 0.96) return; // ja visivel: nao nasce invisivel
+          el.classList.add('rv');
           el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el), 5) * 0.08 + 's');
           rvObs.observe(el);
         });
@@ -2665,7 +2765,7 @@
     function bqPull() {
       BQ_MAP.forEach(([a, b]) => { const e = document.getElementById('bq_' + a), h = document.getElementById(b); if (e && h && e.value !== h.value) e.value = h.value; });
     }
-    function bqPush() { BQ_MAP.forEach(([a, b]) => { document.getElementById(b).value = document.getElementById('bq_' + a).value; }); renderCatalog(); }
+    function bqPush() { BQ_MAP.forEach(([a, b]) => { document.getElementById(b).value = document.getElementById('bq_' + a).value; }); syncPriceOptions(); document.getElementById('bq_price').value = document.getElementById('filterMaxPrice').value; renderCatalog(); }
     BQ_MAP.forEach(([a, b]) => {
       const e = document.getElementById('bq_' + a);
       if (e.tagName === 'SELECT') e.innerHTML = document.getElementById(b).innerHTML;
@@ -2688,13 +2788,13 @@
               <div class="text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">${esc(p.type)} &bull; ${esc(p.city)} &bull; ${esc(p.neighborhood)}</div>
               <h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2] mt-1 leading-snug">${esc(p.title)}</h3>
               <p class="text-sm font-light text-[#9aa5b6] mt-1.5 leading-relaxed line-clamp-2">${esc(p.description)}</p>
-              <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6] mt-3">${propertyFacts(p).slice(0,4).map(([l,v]) => `<span><b class="text-[#f7f6f2]">${esc(v)}</b> ${esc(l.toLowerCase())}</span>`).join("")}</div>
+              <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6] mt-3">${propertyFacts(p).slice(0,4).map(([l,v]) => `<span><b class="text-[#f7f6f2]">${esc(v)}</b>${normTxt(v).includes(normTxt(l).replace(/s$/, '')) ? '' : ' ' + esc(l.toLowerCase())}</span>`).join("")}</div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <span class="text-xl font-bold text-[#e3b074]">${displayPrice(p)}</span>
               <div class="flex gap-2">
-                <button type="button" onclick="openPropertyModal('${p.id}')" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Ver detalhes</button>
-                <button type="button" onclick="contactProp('${p.id}','Boutique')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Contato</button>
+                <button type="button" onclick="openPropertyModal('${jsId(p.id)}')" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Ver detalhes</button>
+                <button type="button" onclick="contactProp('${jsId(p.id)}','Boutique')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Contato</button>
               </div>
             </div>
           </div>
@@ -2730,7 +2830,7 @@
       clearTimeout(persistT);
       persistT = setTimeout(async () => {
         try {
-          await KV.set('properties', propertiesList.map(storable)); await KV.set('owners', owners); await KV.set('settings', settings); await KV.set('commerces', dailyCommerceList); await KV.set('visits', visits); await KV.set('clients', crmLeads); await KV.set('proposals', proposals);
+          await KV.set('properties', propertiesList.map(storable)); await KV.set('owners', owners); await KV.set('settings', settings); await KV.set('commerces', dailyCommerceList); await KV.set('visits', visits); await KV.set('clients', crmLeads); await KV.set('proposals', proposals); await KV.set('trash', trashItems);
           await KV.set('signedDocs', signedDocs.map((d) => ({ ...d, pdfUrl: undefined })));
           setStoreNote('Salvo neste navegador às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + (localStorage.getItem('lx_sb') ? '. Sincronizando com o banco...' : '. Sem sessão do banco neste navegador.'));
         } catch (e) { setStoreNote('Não foi possível salvar neste navegador: ' + (e && e.message ? e.message : 'erro desconhecido') + ' Tentando salvar direto no banco...'); }
@@ -2739,7 +2839,8 @@
     }
     async function loadStore() {
       try {
-        const [pr, ow, se, sd, cm, vi, cl, pp] = await Promise.all(['properties', 'owners', 'settings', 'signedDocs', 'commerces', 'visits', 'clients', 'proposals'].map((k) => KV.get(k)));
+        const [pr, ow, se, sd, cm, vi, cl, pp, tr] = await Promise.all(['properties', 'owners', 'settings', 'signedDocs', 'commerces', 'visits', 'clients', 'proposals', 'trash'].map((k) => KV.get(k)));
+        if (Array.isArray(tr)) trashItems = tr;
         if (cm && cm.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...cm); dailyCommerceList.forEach(normCommerce); }
         if (pr && pr.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, pr.map(reviveUrls)));
         else propertiesList.splice(0, propertiesList.length, ...ensureRealProperties(propertiesList));
@@ -2756,7 +2857,8 @@
       if (SB.on) sbLoadPublic();
     }
     async function wipeLocal() {
-      if (!await askConfirm('Apagar TODOS os dados salvos neste navegador (imóveis editados, proprietários, documentos gerados e configurações)? Isso não pode ser desfeito.')) return;
+      if (roleBlock('delete')) return;
+      if (!await askStrong('Apagar TODOS os dados salvos neste navegador (imóveis editados, proprietários, documentos gerados e configurações)? Isso não pode ser desfeito.', 'APAGAR', 'Apagar tudo')) return;
       try { await KV.clear(); } catch (e) { /* nada a limpar */ }
       location.reload();
     }
@@ -2786,8 +2888,8 @@
     function videoBlock(v) {
       const vert = v.orient === 'vertical', box = vert ? 'aspect-[9/16] max-w-[340px] mx-auto w-full' : 'aspect-video w-full';
       const body = v.kind === 'link'
-        ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" class="flex items-center justify-center ${box} rounded-2xl border border-white/15 bg-black/40 text-sm text-[#e3b074]">&#9654; Assistir ao vídeo (abre em nova aba)</a>`
-        : `<video controls playsinline preload="none" src="${v.url}" class="${box} rounded-2xl bg-black object-contain"></video>`;
+        ? (safeHttps(v.link) ? `<a href="${esc(safeHttps(v.link))}" target="_blank" rel="noopener" class="flex items-center justify-center ${box} rounded-2xl border border-white/15 bg-black/40 text-sm text-[#e3b074]">&#9654; Assistir ao vídeo (abre em nova aba)</a>` : '')
+        : (safeUrl(v.url) ? `<video controls playsinline preload="none" src="${esc(safeUrl(v.url))}" class="${box} rounded-2xl bg-black object-contain"></video>` : '');
       return `<div>${body}${v.title || v.desc ? `<div class="mt-2 text-xs"><b class="text-[#f7f6f2]">${esc(v.title)}</b>${v.desc ? `<div class="text-[#9aa5b6] font-light">${esc(v.desc)}</div>` : ''}</div>` : ''}</div>`;
     }
     function propExtrasHtml(p) {
@@ -2820,7 +2922,7 @@
     }
     function pfAddVideoLink() {
       const el = document.getElementById('pf_videolink'), u = el.value.trim();
-      if (!/^https?:\/\//i.test(u)) { showToast('Informe um link válido, começando com https://'); return; }
+      if (!/^https:\/\//i.test(u)) { showToast('Informe um link válido, começando com https://'); return; }
       if (pfVideos.length >= 4) { showToast('Limite de 4 vídeos por imóvel.'); return; }
       pfVideos.push({ id: 'V' + Date.now(), kind: 'link', name: u, title: 'Vídeo externo', desc: '', orient: 'horizontal', link: u, url: u, main: !pfVideos.length });
       el.value = ''; renderPfVideos();
@@ -2865,8 +2967,8 @@
       });
     }
     document.getElementById('pfForm').addEventListener('change', (e) => {
-      if (e.target.id !== 'pf_ownerIds') return;
-      const o = owners.find((x) => x.id === e.target.selectedOptions[0]?.value); if (!o) return;
+      if (!e.target.classList || !e.target.classList.contains('pf-owner-check') || !e.target.checked) return;
+      const o = owners.find((x) => x.id === e.target.value); if (!o) return;
       [['pnome', o.name], ['ptel', o.whats || o.phone], ['pmail', o.mail]].forEach(([k, v]) => { const el = document.getElementById('pf_' + k); if (el && !el.value && v) el.value = v; });
       updateChecklist();
     });
@@ -2876,18 +2978,28 @@
     function renderOwners() {
       queueMicrotask(opsApply);
       const box = document.getElementById('opsOwnersList'); if (!box) return;
-      box.innerHTML = owners.map((o) => {
+      const sf = document.getElementById('owStageFilter');
+      if (sf && sf.options.length < 2) sf.innerHTML = '<option value="">Todas as etapas</option>' + CAP_STAGES.map((x) => `<option>${x}</option>`).join('');
+      const q = normTxt((document.getElementById('owQ') || {}).value || ''), stageF = sf ? sf.value : '';
+      renderOwnerAlerts();
+      box.innerHTML = owners.filter((o) => (!q || normTxt([o.name, o.phone, o.whats, o.mail].join(' ')).includes(q)) && (!stageF || (o.capStage || CAP_STAGES[0]) === stageF)).map((o) => {
         const n = propertiesList.filter((p) => (p.ownerIds || []).includes(o.id)).length;
+        const alerts = ownerAlerts(o);
         return `<div class="rounded-2xl border border-white/10 bg-black/30 p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <div class="min-w-0"><div class="text-sm font-semibold text-[#f7f6f2] truncate">${esc(o.name)}</div>
-            <div class="text-xs text-[#9aa5b6]">${esc(fmtDoc(o.doc)) || 'sem CPF/CNPJ'} &bull; ${esc(o.whats || o.phone || 'sem telefone')} &bull; ${n} imóvel(is) vinculado(s)</div></div>
-          <div class="flex flex-wrap gap-2"><button type="button" onclick="openOwnerForm('${o.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button><button type="button" onclick="openAuthDoc('', '${o.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Autorização de venda</button><button type="button" onclick="deleteOwner('${o.id}')" class="px-3 py-1.5 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer">Excluir</button></div></div>`;
+          <div class="min-w-0"><div class="text-sm font-semibold text-[#f7f6f2] truncate">${esc(o.name)} <span class="text-[11px] font-normal text-[#e3b074]">${esc(o.capStage || CAP_STAGES[0])}</span></div>
+            <div class="text-xs text-[#9aa5b6]">${esc(fmtDoc(o.doc)) || 'sem CPF/CNPJ'} &bull; ${esc(o.whats || o.phone || 'sem telefone')} &bull; ${n} imóvel(is) vinculado(s)${o.capOrigin ? ' &bull; origem: ' + esc(o.capOrigin) : ''}${o.nextReturn ? ' &bull; retorno ' + brDay(o.nextReturn) : ''}${o.authUntil ? ' &bull; autorização até ' + brDay(o.authUntil) : ''}</div>
+            ${alerts.length ? `<div class="text-xs mt-0.5">${alerts.map(([t, cls]) => `<span class="${cls}">${esc(t)}</span>`).join(' &bull; ')}</div>` : ''}</div>
+          <div class="flex flex-wrap gap-2"><button type="button" onclick="openOwnerForm('${jsId(o.id)}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button><button type="button" onclick="openAuthDoc('', '${o.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Autorização de venda</button><button type="button" onclick="deleteOwner('${jsId(o.id)}')" class="px-3 py-1.5 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer">Excluir</button></div></div>`;
       }).join('') || '<p class="text-sm text-[#9aa5b6]">Nenhum proprietário cadastrado. Use “+ Novo proprietário”.</p>';
     }
     function openOwnerForm(id) {
       owEditing = id || null; const o = owners.find((x) => x.id === id) || {};
-      [['name', o.name], ['doc', o.doc], ['phone', o.phone], ['whats', o.whats], ['mail', o.mail], ['addr', o.address], ['notes', o.notes]].forEach(([k, v]) => { document.getElementById('ow_' + k).value = v || ''; });
+      [['name', o.name], ['doc', o.doc], ['phone', o.phone], ['whats', o.whats], ['mail', o.mail], ['addr', o.address], ['notes', o.notes], ['return', o.nextReturn], ['auth', o.authUntil], ['last', o.lastContact]].forEach(([k, v]) => { document.getElementById('ow_' + k).value = v || ''; });
       document.getElementById('ow_pref').value = o.pref || 'WhatsApp';
+      const og = document.getElementById('ow_origin'), st = document.getElementById('ow_stage');
+      if (og.options.length < 2) og.innerHTML = '<option value="">Não informada</option>' + CAP_ORIGINS.map((x) => `<option>${x}</option>`).join('');
+      if (!st.options.length) st.innerHTML = CAP_STAGES.map((x) => `<option>${x}</option>`).join('');
+      og.value = o.capOrigin || ''; st.value = o.capStage || CAP_STAGES[0];
       document.getElementById('ownerTitle').textContent = id ? 'Editar proprietário' : 'Novo proprietário';
       document.getElementById('ownerFormModal').classList.remove('hidden');
     }
@@ -2897,16 +3009,20 @@
       if (!g('name')) { showToast('Informe o nome do proprietário.'); return; }
       if (!g('phone') && !g('whats')) { showToast('Informe telefone ou WhatsApp.'); return; }
       if (g('doc') && !validDoc(g('doc'))) { showToast('CPF ou CNPJ inválido. Confira os números.'); return; }
-      const o = { id: owEditing || 'OW-' + Date.now().toString(36), name: g('name'), doc: g('doc'), phone: g('phone'), whats: g('whats'), mail: g('mail'), address: g('addr'), notes: g('notes'), pref: document.getElementById('ow_pref').value };
+      const prevOw = owners.find((x) => x.id === owEditing) || {};
+      const o = { ...prevOw, id: owEditing || 'OW-' + Date.now().toString(36), name: g('name'), doc: g('doc'), phone: g('phone'), whats: g('whats'), mail: g('mail'), address: g('addr'), notes: g('notes'), pref: document.getElementById('ow_pref').value,
+        capOrigin: document.getElementById('ow_origin').value, capStage: document.getElementById('ow_stage').value, nextReturn: g('return'), authUntil: g('auth'), lastContact: g('last') || prevOw.lastContact || ymd(new Date()) };
       const i = owners.findIndex((x) => x.id === o.id);
       if (i >= 0) owners[i] = o; else owners.push(o);
       closeOwnerForm(); renderOwners(); persist(); showToast('Proprietário salvo.');
     }
     async function deleteOwner(id) {
+      if (roleBlock('delete')) return;
       const o = owners.find((x) => x.id === id); if (!o) return;
-      if (!await askConfirm(`Excluir "${o.name}"? Os imóveis vinculados perdem o vínculo, mas continuam cadastrados.`)) return;
+      if (!await askStrong(`Excluir "${o.name}"? Os imóveis vinculados perdem o vínculo, mas continuam cadastrados. O proprietário vai para a lixeira.`, o.name)) return;
+      toTrash('owner', o, o.name);
       owners = owners.filter((x) => x.id !== id); propertiesList.forEach((p) => { p.ownerIds = (p.ownerIds || []).filter((x) => x !== id); });
-      renderOwners(); persist();
+      renderOwners(); renderTrash(); persist();
     }
 
     // ---- configurações do corretor ----
@@ -3148,7 +3264,7 @@
           <div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(d.id)} &bull; versão ${d.version}</div>
           <div class="text-sm font-semibold text-[#f7f6f2] truncate">${esc(d.label)} · ${esc(d.propertyTitle)}</div>
           <div class="text-xs text-[#9aa5b6]">${esc((d.ownerNames || []).join(', '))} &bull; ${fmtDT(d.createdAt)} &bull; ${d.signatures.length ? d.signatures.length + ' assinatura(s) manuscrita(s)' : 'sem assinaturas (para assinatura física)'} &bull; SHA-256 ${d.hash.slice(0, 12)}…</div>${docPendingHtml(d)}</div>
-        <div class="flex flex-wrap gap-2"><button type="button" onclick="docDownload('${d.id}')" class="${b}">Baixar</button><button type="button" onclick="docOpen('${d.id}')" class="${b}">Abrir / imprimir</button><button type="button" onclick="docShare('${d.id}')" class="${b}">Compartilhar</button><button type="button" onclick="docVerify('${d.id}')" class="${b}">Verificar integridade</button>${docSignBtn(d, b)}<button type="button" onclick="docNewVersion('${d.id}')" class="${b}">Nova versão</button></div></div></div>`).join('') || '<p class="text-sm text-[#9aa5b6]">Nenhum documento gerado ainda.</p>';
+        <div class="flex flex-wrap gap-2"><button type="button" onclick="docDownload('${jsId(d.id)}')" class="${b}">Baixar</button><button type="button" onclick="docOpen('${jsId(d.id)}')" class="${b}">Abrir / imprimir</button><button type="button" onclick="docShare('${jsId(d.id)}')" class="${b}">Compartilhar</button><button type="button" onclick="docVerify('${jsId(d.id)}')" class="${b}">Verificar integridade</button>${docSignBtn(d, b)}<button type="button" onclick="docNewVersion('${jsId(d.id)}')" class="${b}">Nova versão</button><button type="button" onclick="deleteDoc('${jsId(d.id)}')" class="px-3 py-1.5 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer">Excluir</button></div></div></div>`).join('') || '<p class="text-sm text-[#9aa5b6]">Nenhum documento gerado ainda.</p>';
     }
     const docById = (id) => signedDocs.find((x) => x.id === id);
     function docDownload(id) { const d = docById(id); if (!d) return; saveFile(d.id + '.pdf', d.pdf); }
@@ -3210,20 +3326,23 @@
             <div class="text-xs text-[#9aa5b6] mt-0.5">${couponOn(c) ? 'Cupom ' + esc(c.coupon.code) + ' &bull; ' : ''}${due ? `Plano ${formatCurrency(c.planValue)}/mês, vence dia ${c.planDay} <span class="${due.days <= 5 ? 'text-[#e3b074] font-semibold' : ''}">(${due.days === 0 ? 'hoje' : 'em ' + due.days + ' dia' + (due.days > 1 ? 's' : '')})</span>` : 'Plano interno não informado'}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="toggleCommerce('${c.id}')" aria-pressed="${c.active}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${tg}">${c.active ? 'Ativo' : 'Inativo'}</button>
-            <button type="button" onclick="openCommerceForm('${c.id}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button>
-            <button type="button" onclick="deleteCommerce('${c.id}')" class="px-3 py-1.5 rounded-full text-xs text-red-300 border border-red-400/30 hover:bg-red-500/10 cursor-pointer">Excluir</button>
+            <button type="button" onclick="toggleCommerce('${jsId(c.id)}')" aria-pressed="${c.active}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${tg}">${c.active ? 'Ativo' : 'Inativo'}</button>
+            <button type="button" onclick="openCommerceForm('${jsId(c.id)}')" class="px-3 py-1.5 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Editar</button>
+            <button type="button" onclick="deleteCommerce('${jsId(c.id)}')" class="px-3 py-1.5 rounded-full text-xs text-red-300 border border-red-400/30 hover:bg-red-500/10 cursor-pointer">Excluir</button>
           </div></div>`;
       }).join('') || '<p class="text-sm text-[#9aa5b6]">Nenhum estabelecimento cadastrado.</p>';
     }
     function toggleCommerce(id) {
+      if (roleBlock('publish')) return;
       const c = dailyCommerceList.find((x) => x.id === id); if (!c) return;
       c.active = !c.active; persist(); renderOpsCommerces(); renderDailyMarquee(); showToast(`${c.name}: ${c.active ? 'ativado, aparece no Guia' : 'desativado, saiu do Guia'}.`);
     }
     async function deleteCommerce(id) {
+      if (roleBlock('delete')) return;
       const i = dailyCommerceList.findIndex((x) => x.id === id); if (i < 0) return;
-      if (!await askConfirm(`Excluir "${dailyCommerceList[i].name}"? Para apenas tirar do Guia, use o botão Ativo/Inativo.`)) return;
-      dailyCommerceList.splice(i, 1); persist(); renderOpsCommerces(); renderDailyMarquee(); showToast('Estabelecimento excluído.');
+      if (!await askStrong(`Excluir "${dailyCommerceList[i].name}"? Para apenas tirar do Guia, use o botão Ativo/Inativo. Ele vai para a lixeira.`, dailyCommerceList[i].name)) return;
+      toTrash('commerce', dailyCommerceList[i], dailyCommerceList[i].name);
+      dailyCommerceList.splice(i, 1); persist(); renderOpsCommerces(); renderDailyMarquee(); renderTrash(); showToast('Estabelecimento excluído e movido para a lixeira.');
     }
     function cmShrinkLogo(file) {
       return new Promise((res) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
@@ -3285,6 +3404,7 @@
     }
     function closeCommerceForm() { document.getElementById('commerceFormModal').classList.add('hidden'); document.body.style.overflow = ''; }
     function cmSave() {
+      if (isAlice() && pfV('cm_active')) { const prevC = dailyCommerceList.find((x) => x.id === cmEditing); if (!prevC || !prevC.active) { roleBlock('publish'); return; } }
       const name = pfV('cm_name'), segment = pfV('cm_segment'), addr = pfV('cm_addr'), wa = pfV('cm_wa').replace(/\D/g, ''), day = Math.round(pfN('cm_pday'));
       if (!name || !segment || !addr) { showToast('Preencha nome, segmento e endereço completo.'); return; }
       if (wa.length < 10 || wa.length > 13) { showToast('Informe um WhatsApp válido, com DDD.'); return; }
@@ -3448,7 +3568,7 @@
         ? `<div class="mt-1.5"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#c48b47]/15 border border-[#c48b47]/50 text-[#e3b074]">Aguardando assinatura: ${esc(miss.join(', '))}</span></div>`
         : '<div class="mt-1.5"><span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Todas as assinaturas coletadas</span></div>';
     }
-    const docSignBtn = (d, b) => (!docSuperseded(d) && missingSigs(d.type, d.data).length ? `<button type="button" onclick="docCompleteSign('${d.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Colher assinatura</button>` : '');
+    const docSignBtn = (d, b) => (!docSuperseded(d) && missingSigs(d.type, d.data).length ? `<button type="button" onclick="docCompleteSign('${jsId(d.id)}')" class="px-3 py-1.5 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Colher assinatura</button>` : '');
     function docCompleteSign(id) {
       const d = docById(id); if (!d) return;
       const b = JSON.parse(JSON.stringify(d.data)); b.version = d.version + 1; b.previousId = d.id;
@@ -3623,7 +3743,7 @@
       v.status = st; if (st === 'Confirmada') v.clientConfirmed = true; persist(); renderVisits(); opsApply();
       showToast(st === 'Realizada' ? 'Visita realizada. Use “Relatório de visita” para colher as assinaturas.' : `${id}: ${st}.`);
     }
-    async function visitDelete(id) { if (!await askConfirm('Excluir esta visita?')) return; visits = visits.filter((x) => x.id !== id); persist(); renderVisits(); opsApply(); }
+    async function visitDelete(id) { if (roleBlock('delete')) return; if (!await askConfirm('Excluir esta visita?')) return; visits = visits.filter((x) => x.id !== id); persist(); renderVisits(); opsApply(); }
 
     // ---- WhatsApp, calendário e relatório ----
     function visitWa(id) {
@@ -3703,7 +3823,7 @@
     const HEART = '<svg width="16" height="16" viewBox="0 0 24 24" fill="FILL" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.7 3 5.5 6.2 5.5c1.9 0 3.2 1 3.8 2.2.6-1.2 1.9-2.2 3.8-2.2 3.2 0 5 3.2 3.7 6.3C19.5 16.4 12 21 12 21z"/></svg>';
     function favBtn(p, pos) {
       const on = isFav(p.id);
-      return `<button type="button" data-fav="${p.id}" onclick="toggleFav('${p.id}')" aria-pressed="${on}" aria-label="Favoritar imóvel" class="absolute ${pos} w-9 h-9 rounded-full bg-black/60 border border-white/25 text-[#f7f6f2] flex items-center justify-center cursor-pointer hover:border-[#c48b47] ${on ? 'fav-on' : ''}" style="z-index:6">${HEART.replace('FILL', on ? 'currentColor' : 'none')}</button>`;
+      return `<button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${on}" aria-label="Favoritar imóvel" class="absolute ${pos} w-9 h-9 rounded-full bg-black/60 border border-white/25 text-[#f7f6f2] flex items-center justify-center cursor-pointer hover:border-[#c48b47] ${on ? 'fav-on' : ''}" style="z-index:6">${HEART.replace('FILL', on ? 'currentColor' : 'none')}</button>`;
     }
     function toggleFav(id) {
       let f = favs(); const on = !f.includes(id); f = on ? [...f, id] : f.filter((x) => x !== id);
@@ -3734,7 +3854,7 @@
     }
     function openLightbox(id, i) {
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
-      LB.list = p.photos && p.photos.length ? p.photos : [p.photo]; LB.i = i || 0; lbEl().alt = p.title || '';
+      LB.list = (p.photos && p.photos.length ? p.photos : [p.photo]).map(safeUrl).filter(Boolean); LB.i = Math.min(i || 0, Math.max(0, LB.list.length - 1)); lbEl().alt = p.title || '';
       document.getElementById('lightbox').classList.remove('hidden'); document.body.style.overflow = 'hidden'; lbShow();
     }
     function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); document.body.style.overflow = ''; }
@@ -3854,8 +3974,8 @@
         <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight mt-2">${esc(p.title)}</h1>
         <div class="text-3xl font-bold text-[#e3b074] mt-2">${displayPrice(p)}</div>
         <div class="relative ph-host mt-6 rounded-3xl overflow-hidden bg-black/50 h-[260px] sm:h-[440px]">${photoStrip(p, true, { eager: true, countClass: 'bottom-3' })}${shareBtn(p, 'top-3 right-3')}</div>
-        ${ph.length > 1 ? `<div class="flex gap-2 overflow-x-auto mt-3 pb-1">${ph.map((src, i) => `<button type="button" onclick="openLightbox('${p.id}',${i})" aria-label="Ver foto ${i + 1} em tela cheia" class="shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 hover:border-[#c48b47] cursor-pointer"><img src="${src}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
-        <button type="button" onclick="openLightbox('${p.id}',0)" class="mt-3 text-xs text-[#e3b074] underline cursor-pointer">Ver ${ph.length === 1 ? 'a foto' : `as ${ph.length} fotos`} em tela cheia</button>
+        ${ph.length > 1 ? `<div class="flex gap-2 overflow-x-auto mt-3 pb-1">${ph.map((src, i) => `<button type="button" onclick="openLightbox('${jsId(p.id)}',${i})" aria-label="Ver foto ${i + 1} em tela cheia" class="shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 hover:border-[#c48b47] cursor-pointer"><img src="${esc(safeUrl(src))}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
+        <button type="button" onclick="openLightbox('${jsId(p.id)}',0)" class="mt-3 text-xs text-[#e3b074] underline cursor-pointer">Ver ${ph.length === 1 ? 'a foto' : `as ${ph.length} fotos`} em tela cheia</button>
         <p class="text-sm sm:text-base font-light text-[#9aa5b6] mt-6 leading-relaxed max-w-3xl">${esc(p.description)}</p>
         <div class="fact-grid mt-6">${factsHtml(p, true)}</div>
         ${isRent(p) ? `<div class="mt-4 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35 text-sm text-[#f7f6f2]/90"><b class="text-[#e3b074]">Custo mensal conhecido:</b> ${formatCurrency((p.rent || p.price || 0) + (p.condoKnown ? p.condo || 0 : 0) + (p.iptuKnown ? p.iptu || 0 : 0))}/mês <span class="text-[#9aa5b6]">(locação${p.condoKnown ? ' + condomínio' : ''}${p.iptuKnown ? ' + IPTU' : ''}${(!p.condoKnown || !p.iptuKnown) ? '; itens a confirmar não entram na soma' : ''})</span></div>` : ''}
@@ -3866,10 +3986,10 @@
         <div class="mt-8 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-4 gap-3">
           <a href="${siteWaUrl(waTpl('contato', vars))}" target="_blank" rel="noopener" class="${btn} btn-amber-pill">Quero saber mais</a>
           <a href="${siteWaUrl(waTpl('agendar', vars))}" target="_blank" rel="noopener" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Agendar visita</a>
-          <button type="button" onclick="shareProperty('${p.id}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
-          <button type="button" data-fav="${p.id}" onclick="toggleFav('${p.id}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
+          <button type="button" onclick="shareProperty('${jsId(p.id)}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
+          <button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
         </div>
-        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${x.id}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${(x.photos && x.photos[0]) || x.photo}" alt="${esc(x.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${formatCurrency(x.price)}</div></div></a>`).join('')}</div>` : ''}`;
+        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(x.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${formatCurrency(x.price)}</div></div></a>`).join('')}</div>` : ''}`;
       const d = shortText(`${p.type} em ${p.neighborhood}, ${p.city} por ${displayPrice(p)}. ${p.description || ''}`, 155);
       setSeo(`${p.title} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
       const ld = document.getElementById('ldListings');
@@ -3922,7 +4042,7 @@
     // ---- Kanban ----
     function kbCard(c) {
       const tc = c.temp === 'Quente' ? 'bg-red-500/20 text-red-200' : c.temp === 'Frio' ? 'bg-sky-500/20 text-sky-200' : 'bg-amber-500/20 text-amber-200';
-      return `<div class="kb-card rounded-xl border border-white/10 bg-[#0e131c] p-3 cursor-pointer select-none" data-id="${esc(c.id)}" ${FINE ? 'draggable="true"' : ''} onclick="openClientForm('${esc(c.id)}')">
+      return `<div class="kb-card rounded-xl border border-white/10 bg-[#0e131c] p-3 cursor-pointer select-none" data-id="${esc(c.id)}" ${FINE ? 'draggable="true"' : ''} onclick="openClientForm('${jsId(c.id)}')">
         <div class="flex items-start justify-between gap-2"><b class="text-sm text-[#f7f6f2] leading-snug">${esc(c.name)}</b><span class="px-2 py-0.5 rounded-full text-[11px] ${tc}">${c.temp}</span></div>
         ${c.potential ? `<div class="text-xs text-[#e3b074] mt-1">${formatCurrency(c.potential)}</div>` : ''}
         ${c.nextAction ? `<div class="text-xs text-[#9aa5b6] mt-1">${esc(c.nextAction)}</div>` : ''}
@@ -3932,8 +4052,8 @@
     function renderKanban() {
       const kb = document.getElementById('kbBoard'); if (!kb) return;
       crmLeads.forEach(normClient);
-      const q = (document.getElementById('kbQ').value || '').toLowerCase(), tf = document.getElementById('kbTemp').value;
-      const list = crmLeads.filter((c) => (!q || (c.name || '').toLowerCase().includes(q) || String(c.phone || '').includes(q)) && (!tf || c.temp === tf));
+      const q = normTxt(document.getElementById('kbQ').value || ''), tf = document.getElementById('kbTemp').value;
+      const list = crmLeads.filter((c) => (!q || normTxt(c.name).includes(q) || String(c.phone || '').includes(q)) && (!tf || c.temp === tf));
       kb.innerHTML = STAGES.map((n, i) => {
         const col = list.filter((c) => c.stageId === i + 1), sum = col.reduce((a, c) => a + (c.potential || 0), 0);
         return `<div class="kb-col shrink-0 w-[270px] rounded-2xl border border-white/10 bg-black/30 flex flex-col" data-stage="${i + 1}"><div class="p-3 border-b border-white/10"><b class="text-xs text-[#f7f6f2]">${i + 1}. ${n}</b><div class="text-[11px] text-[#9aa5b6] mt-0.5">${col.length} ${col.length === 1 ? 'cliente' : 'clientes'}${sum ? ' &bull; ' + formatCurrency(sum) : ''}</div></div><div class="p-2 space-y-2 min-h-[90px] flex-1">${col.map(kbCard).join('') || '<div class="text-[11px] text-[#9aa5b6] px-1 py-2">Nenhum cliente</div>'}</div></div>`;
@@ -4008,6 +4128,7 @@
         set('cl_goal', I.goal); set('cl_time', I.time); set('cl_hoods', (I.hoods || []).join(', ')); set('cl_pmin', I.min); set('cl_pmax', I.max); set('cl_dorm', I.dorms); set('cl_suit', I.suites); set('cl_park', I.vagas); set('cl_amin', I.amin); set('cl_amax', I.amax); set('cl_fin', I.fin); set('cl_constr', I.constr);
         PF_TYPES.forEach((o, i) => set('cl_t' + i, (I.types || []).includes(o))); ['Jundiaí', 'Itupeva'].forEach((o, i) => set('cl_c' + i, (I.cities || []).includes(o))); PF_VISTA.forEach((o, i) => set('cl_v' + i, (I.view || []).includes(o))); PF_SOL.forEach((o, i) => set('cl_s' + i, (I.sun || []).includes(o))); }
       document.getElementById('clientModalTitle').textContent = c ? `Editar ${c.name}` : 'Novo cliente';
+      document.getElementById('clDeleteBtn').classList.toggle('hidden', !c);
       renderClLinks(); renderClHist(c); renderClMatches(); openBox('clientModal');
     }
     function collectClient() {
@@ -4127,7 +4248,7 @@
       if (to && c.stageId < to && c.stageId < 11) moveClient(c.id, to);
     }
     function setPrStatus(id, st) { const x = proposals.find((y) => y.id === id); if (!x) return; x.history.push({ at: nowIso(), text: `Situação: ${x.status} → ${st}` }); x.status = st; prAutoStage(x); persist(); renderProposals(); opsApply(); }
-    async function prDelete(id) { if (!(await askConfirm('Excluir esta proposta?', 'Excluir'))) return; proposals = proposals.filter((x) => x.id !== id); persist(); renderProposals(); opsApply(); }
+    async function prDelete(id) { if (roleBlock('delete')) return; if (!(await askConfirm('Excluir esta proposta?', 'Excluir'))) return; proposals = proposals.filter((x) => x.id !== id); persist(); renderProposals(); opsApply(); }
     function prWa(id) {
       const x = proposals.find((y) => y.id === id), c = x && crmLeads.find((y) => y.id === x.clientId), p = x && propertiesList.find((y) => y.id === x.propertyId); if (!x) return;
       const txt = waTpl('proposta', { nome: ((c && c.name) || '').split(' ')[0], codigo: p ? p.id : '', titulo: p ? p.title : '' });
@@ -4176,20 +4297,208 @@
         ${card('Visitas agendadas', vis.filter((v) => v.status === 'Agendada' || v.status === 'Confirmada').length, 'no período')}${card('Visitas realizadas', vis.filter((v) => v.status === 'Realizada').length, 'no período')}${card('Propostas em andamento', proposals.filter((x) => PR_RUN.includes(x.status)).length, `${proposals.filter((x) => x.status === 'Aceita').length} aceitas`)}${card('Vendas concluídas', wonP.length, 'no período')}
         ${card('Comissão prevista', formatCurrency(sum(act.filter((c) => c.stageId >= 7), (c) => c.commissionEst)), 'propostas a contrato')}${card('Comissão recebida', formatCurrency(sum(wonP, (c) => c.commissionEst)), 'vendas concluídas no período')}</div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4"><div class="rounded-2xl border border-white/10 bg-black/30 p-4"><div class="text-sm font-semibold mb-3">Clientes por etapa</div>${STAGES.map((n, i) => { const k = cl.filter((c) => c.stageId === i + 1).length; return `<div class="flex items-center gap-2 text-xs mb-1.5"><span class="w-40 shrink-0 text-[#9aa5b6] truncate">${i + 1}. ${n}</span><div class="flex-1 h-2.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full rounded-full" style="width:${(k / maxC) * 100}%;background:#c48b47"></div></div><b class="w-5 text-right text-[#f7f6f2]">${k}</b></div>`; }).join('')}</div>
-        <div class="rounded-2xl border border-white/10 bg-black/30 p-4"><div class="text-sm font-semibold mb-3">Retornos pendentes</div>${pend.map((c) => `<div class="text-xs mb-2"><button type="button" onclick="opsOpen('funnel');openClientForm('${esc(c.id)}')" class="font-semibold text-[#f7f6f2] underline cursor-pointer">${esc(c.name)}</button> <span class="${c.returnDate < today ? 'text-red-300' : 'text-[#9aa5b6]'}">${brDay(c.returnDate)}</span>${c.nextAction ? `<div class="text-[#9aa5b6]">${esc(c.nextAction)}</div>` : ''}</div>`).join('') || '<div class="text-xs text-[#9aa5b6]">Nenhum retorno pendente.</div>'}
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4"><div class="text-sm font-semibold mb-3">Retornos pendentes</div>${pend.map((c) => `<div class="text-xs mb-2"><button type="button" onclick="opsOpen('funnel');openClientForm('${jsId(c.id)}')" class="font-semibold text-[#f7f6f2] underline cursor-pointer">${esc(c.name)}</button> <span class="${c.returnDate < today ? 'text-red-300' : 'text-[#9aa5b6]'}">${brDay(c.returnDate)}</span>${c.nextAction ? `<div class="text-[#9aa5b6]">${esc(c.nextAction)}</div>` : ''}</div>`).join('') || '<div class="text-xs text-[#9aa5b6]">Nenhum retorno pendente.</div>'}
           <div class="mt-4 pt-3 border-t border-white/10 text-xs text-[#9aa5b6]"><b class="text-[#f7f6f2]">Audiência do site</b><br>Visualizações e favoritos de visitantes ainda não são coletados neste painel; por isso não são estimados aqui. Use Search Console e analytics após conectar as contas para medir cliques e páginas.</div></div></div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
           <section class="dash-section"><div class="dash-kicker">Hoje e atrasados</div><div class="text-2xl font-bold text-[#e3b074] mt-2">${pend.length}</div><p class="text-xs text-[#9aa5b6] mt-1">retornos vencidos ou de hoje. Próxima ação e data ficam no cadastro do cliente.</p><button type="button" onclick="opsOpen('funnel')" class="mt-3 text-xs underline text-[#e3b074] cursor-pointer">Abrir follow-ups</button></section>
           <section class="dash-section"><div class="dash-kicker">Funis</div><p class="text-xs text-[#9aa5b6] mt-2 leading-relaxed">Compra: <b class="text-[#f7f6f2]">${act.filter((c) => (c.interest || {}).goal === 'Compra').length}</b> &bull; Locação: <b class="text-[#f7f6f2]">${act.filter((c) => (c.interest || {}).goal === 'Locação').length}</b> &bull; Captação/proprietários: <b class="text-[#f7f6f2]">${owners.length}</b></p><button type="button" onclick="opsOpen('funnel')" class="mt-3 text-xs underline text-[#e3b074] cursor-pointer">Ver clientes e match</button></section>
           <section class="dash-section"><div class="dash-kicker">Qualidade da carteira</div><div class="text-2xl font-bold text-[#e3b074] mt-2">${props.filter((p) => pendingItems(p).length).length}</div><p class="text-xs text-[#9aa5b6] mt-1">imóveis com cadastro incompleto para anúncio, portal ou SEO.</p><button type="button" onclick="opsOpen('properties')" class="mt-3 text-xs underline text-[#e3b074] cursor-pointer">Corrigir cadastros</button></section>
         </div>
+        <section class="dash-section mt-4"><div class="dash-kicker">Captação de proprietários</div><div class="text-xs text-[#9aa5b6] mt-2 space-y-1">${owners.map((o) => [o, ownerAlerts(o)]).filter(([, a]) => a.length).slice(0, 6).map(([o, a]) => `<div><button type="button" onclick="opsOpen('owners');openOwnerForm('${jsId(o.id)}')" class="underline text-[#f7f6f2] cursor-pointer">${esc(o.name)}</button> — ${a.map(([t, cls]) => `<span class="${cls}">${esc(t)}</span>`).join(' • ')}</div>`).join('') || 'Nenhuma autorização vencendo, retorno atrasado ou captação parada.'}</div><button type="button" onclick="opsOpen('owners')" class="mt-3 text-xs underline text-[#e3b074] cursor-pointer">Abrir funil de captação</button></section>
         <section class="dash-section mt-4"><div class="dash-kicker">Próximos passos operacionais</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs text-[#9aa5b6]"><div><b class="text-[#f7f6f2]">1. Follow-up</b><br>Limpar retornos vencidos e deixar próxima ação com data.</div><div><b class="text-[#f7f6f2]">2. Match</b><br>Abrir clientes quentes e enviar imóveis compatíveis pelo WhatsApp.</div><div><b class="text-[#f7f6f2]">3. Carteira</b><br>Completar fotos, metragens, IPTU e condomínio antes de exportar para portais.</div></div></section>`;
+    }
+
+
+    // ===== EXECUCAO 28/12/2026: PAPEIS, LIXEIRA, BACKUP RESTAURAVEL, CAPTACAO, BUSCA GLOBAL, LEMBRETES =====
+    // Papeis: coluna admins.role ('lucas' = tudo; 'alice' = capta/cadastra, nao publica preco nem exclui).
+    // Sem a coluna preenchida, o comportamento atual (acesso total) e mantido.
+    const isAlice = () => SB.role === 'alice' || SB.role === 'captacao';
+    const canDo = (action) => !isAlice() || !['delete', 'publish', 'price'].includes(action);
+    function roleBlock(action) {
+      if (canDo(action)) return false;
+      showToast('Seu acesso (captação) não permite ' + (action === 'delete' ? 'excluir' : action === 'price' ? 'alterar preço' : 'publicar') + '. Peça ao Lucas.');
+      return true;
+    }
+    function paintRoleNote() {
+      const e = document.getElementById('roleNote'); if (!e) return;
+      e.textContent = SB.email ? `Conectado como ${SB.email}${SB.role ? ' • papel: ' + SB.role : ' • papel não definido no banco'}` : '';
+    }
+
+    // Confirmacao forte: digitar codigo/nome exato.
+    function askStrong(msg, expected, okLabel = 'Excluir') {
+      return new Promise((res) => {
+        const o = document.createElement('div'); o.className = 'fixed inset-0 z-[200] flex items-center justify-center p-5'; o.style.background = 'rgba(3,5,9,.86)';
+        o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+        o.innerHTML = `<div class="max-w-sm w-full rounded-3xl border border-red-400/40 bg-[#0d1117] text-[#f7f6f2] p-6"><p class="text-sm leading-relaxed whitespace-pre-line">${esc(msg)}</p><label class="block text-xs text-[#9aa5b6] mt-4 mb-1">Digite <b class="text-[#f7f6f2]">${esc(expected)}</b> para confirmar</label><input type="text" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none"><div class="mt-5 flex justify-end gap-2"><button type="button" data-r="0" class="px-4 py-2.5 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="button" data-r="1" disabled class="px-5 py-2.5 rounded-full text-xs font-semibold bg-red-500/80 text-white cursor-pointer" style="opacity:.4">${esc(okLabel)}</button></div></div>`;
+        const input = o.querySelector('input'), btn = o.querySelector('button[data-r="1"]');
+        input.addEventListener('input', () => { const ok = normTxt(input.value) === normTxt(expected); btn.disabled = !ok; btn.style.opacity = ok ? '1' : '.4'; });
+        const kd = (e) => { if (e.key === 'Escape') done(false); };
+        const done = (v) => { o.remove(); document.removeEventListener('keydown', kd); res(v); };
+        o.addEventListener('click', (e) => { const b = e.target.closest('button[data-r]'); if (b && !b.disabled) done(b.dataset.r === '1'); else if (e.target === o) done(false); });
+        document.addEventListener('keydown', kd); document.body.appendChild(o); input.focus();
+      });
+    }
+
+    // Lixeira: excluir move para ca (sincroniza como colecao 'trash'); restaurar devolve; apagar de vez pede confirmacao forte.
+    let trashItems = [];
+    const TRASH_LABEL = { property: 'Imóvel', client: 'Cliente', owner: 'Proprietário', doc: 'Documento', commerce: 'Comércio' };
+    function toTrash(kind, item, label) {
+      trashItems.unshift({ id: 'TR-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind, label, deletedAt: nowIso(), deletedBy: SB.email || '', data: item });
+    }
+    function renderTrash() {
+      const box = document.getElementById('trashBox'); if (!box) return;
+      box.innerHTML = `<div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Lixeira (${trashItems.length})</div>` +
+        (trashItems.length ? `<div class="mt-3 space-y-2">${trashItems.map((t) => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-xs"><span class="min-w-0"><b class="text-[#f7f6f2]">${esc(TRASH_LABEL[t.kind] || t.kind)}:</b> ${esc(t.label)} <span class="text-[#9aa5b6]">• excluído em ${fmtDT(t.deletedAt)}${t.deletedBy ? ' por ' + esc(t.deletedBy) : ''}</span></span><span class="flex gap-2 shrink-0"><button type="button" onclick="restoreTrash('${jsId(t.id)}')" class="px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 cursor-pointer">Restaurar</button><button type="button" onclick="purgeTrash('${jsId(t.id)}')" class="px-3 py-2 rounded-full border border-red-400/40 text-red-300 cursor-pointer">Apagar de vez</button></span></div>`).join('')}</div>`
+          : '<p class="text-xs text-[#9aa5b6] mt-2">Nada na lixeira. Exclusões de imóvel, cliente, proprietário, documento e comércio vêm para cá e podem ser restauradas.</p>');
+    }
+    function restoreTrash(id) {
+      const i = trashItems.findIndex((t) => t.id === id); if (i < 0) return;
+      const t = trashItems[i], d = t.data;
+      if (t.kind === 'property' && !propertiesList.some((x) => x.id === d.id)) propertiesList.unshift(reviveUrls(d));
+      else if (t.kind === 'client' && !crmLeads.some((x) => x.id === d.id)) crmLeads.unshift(normClient(d));
+      else if (t.kind === 'owner' && !owners.some((x) => x.id === d.id)) owners.unshift(d);
+      else if (t.kind === 'commerce' && !dailyCommerceList.some((x) => x.id === d.id)) { dailyCommerceList.unshift(d); normCommerce(d, 0); }
+      else if (t.kind === 'doc' && !signedDocs.some((x) => x.id === d.id)) signedDocs.unshift({ ...d, pdfUrl: d.pdf ? URL.createObjectURL(d.pdf) : (d.pdfUrl || '') });
+      trashItems.splice(i, 1);
+      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); renderTrash();
+      showToast('Restaurado da lixeira.');
+    }
+    async function purgeTrash(id) {
+      if (roleBlock('delete')) return;
+      const t = trashItems.find((x) => x.id === id); if (!t) return;
+      if (!await askStrong(`Apagar de vez "${t.label}"?\nIsso não pode ser desfeito.`, 'APAGAR', 'Apagar de vez')) return;
+      trashItems = trashItems.filter((x) => x.id !== id);
+      persist(); renderTrash(); showToast('Apagado de vez.');
+    }
+    async function deleteProperty(id) {
+      if (roleBlock('delete')) return;
+      const p = propertiesList.find((x) => x.id === id); if (!p) return;
+      if (!await askStrong(`Excluir o imóvel ${p.id} — ${p.title}?\nEle sai do site e vai para a lixeira (dá para restaurar).`, p.id)) return;
+      toTrash('property', storable(p), `${p.id} — ${p.title}`);
+      propertiesList.splice(propertiesList.indexOf(p), 1);
+      persist(); refreshPublic(); renderWorkspace(); renderTrash();
+      showToast(`${p.id} excluído e movido para a lixeira.`);
+    }
+    async function deleteClient(id) {
+      if (roleBlock('delete')) return;
+      const c = crmLeads.find((x) => x.id === id); if (!c) return;
+      if (!await askStrong(`Excluir o cliente ${c.name}?\nEle vai para a lixeira (dá para restaurar).`, c.name)) return;
+      toTrash('client', c, c.name);
+      crmLeads = crmLeads.filter((x) => x.id !== id);
+      closeBox('clientModal'); persist(); renderKanban(); opsApply(); renderTrash();
+      showToast('Cliente excluído e movido para a lixeira.');
+    }
+    async function deleteDoc(id) {
+      if (roleBlock('delete')) return;
+      const d = signedDocs.find((x) => x.id === id); if (!d) return;
+      if (!await askStrong(`Excluir o documento ${d.id} (${d.label})?\nEle vai para a lixeira (dá para restaurar).`, d.id)) return;
+      toTrash('doc', d, `${d.id} — ${d.label}`);
+      signedDocs = signedDocs.filter((x) => x.id !== id);
+      persist(); renderDocs(); opsApply(); renderTrash();
+      showToast('Documento excluído e movido para a lixeira.');
+    }
+
+    // Backup restauravel completo (v2) + importacao do formato antigo (v1).
+    const blobToDataUrl = (b) => new Promise((res) => { if (!b) return res(''); const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(b); });
+    async function exportBackupFull() {
+      const docs = [];
+      for (const d of signedDocs) { const { pdf, pdfUrl, ...r } = d; docs.push({ ...r, pdfDataUrl: pdf ? await blobToDataUrl(pdf) : '' }); }
+      const data = {
+        formato: 'lucas-imoveis-x-backup', versao: 2, exportadoEm: new Date().toISOString(),
+        observacao: 'Backup completo e restaurável. Contém dados pessoais (CPF, telefones): guarde como documento sigiloso. Fotos em URL/data URL e PDFs gerados vão incluídos; vídeos-arquivo e anexos de matrícula/IPTU vão só com metadados (nome/tamanho).',
+        configuracoes: settings, proprietarios: owners, imoveis: propertiesList.map(storable), comercios: dailyCommerceList,
+        visitas: visits, clientes: crmLeads, propostas: proposals, documentosGerados: docs, lixeira: trashItems.map((t) => ({ ...t, data: t.kind === 'doc' ? { ...t.data, pdf: undefined, pdfUrl: undefined } : t.data }))
+      };
+      saveFile(`backup-lucas-imoveis-x-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      showToast('Backup completo exportado. Guarde como documento sigiloso.');
+    }
+    async function importBackupFile(file) {
+      if (!file) return;
+      if (roleBlock('delete')) return;
+      let data;
+      try { data = JSON.parse(await file.text()); } catch (e) { showToast('Arquivo inválido: não é um JSON de backup.'); return; }
+      const v2 = data.formato === 'lucas-imoveis-x-backup';
+      const props = v2 ? data.imoveis : data.imoveis, clients = data.clientes || [], owns = data.proprietarios || [];
+      if (!Array.isArray(props) && !Array.isArray(clients)) { showToast('Arquivo sem imóveis/clientes reconhecíveis.'); return; }
+      const resumo = `${(props || []).length} imóveis, ${clients.length} clientes, ${owns.length} proprietários, ${(data.documentosGerados || []).length} documentos`;
+      if (!await askStrong(`Restaurar este backup (${resumo})?\nEle SUBSTITUI os dados atuais deste painel e sincroniza com o banco. Exporte um backup antes, por segurança.`, 'RESTAURAR', 'Restaurar')) return;
+      if (Array.isArray(props)) propertiesList.splice(0, propertiesList.length, ...props.map(reviveUrls));
+      owners = owns; if (Array.isArray(data.comercios)) { dailyCommerceList.splice(0, dailyCommerceList.length, ...data.comercios); dailyCommerceList.forEach(normCommerce); }
+      visits = data.visitas || []; crmLeads.splice(0, crmLeads.length, ...clients.map(normClient)); proposals = data.propostas || [];
+      if (data.configuracoes) settings = { ...settings, ...data.configuracoes };
+      trashItems = Array.isArray(data.lixeira) ? data.lixeira : trashItems;
+      signedDocs = [];
+      for (const d of data.documentosGerados || []) {
+        let pdf = null;
+        if (d.pdfDataUrl) { try { pdf = await (await fetch(d.pdfDataUrl)).blob(); } catch (e) { pdf = null; } }
+        const { pdfDataUrl, ...r } = d;
+        signedDocs.push({ ...r, pdf, pdfUrl: pdf ? URL.createObjectURL(pdf) : '' });
+      }
+      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); renderTrash();
+      showToast('Backup restaurado.');
+    }
+
+    // Funil de captacao de proprietarios.
+    const CAP_STAGES = ['Novo contato', 'Conversa iniciada', 'Visita/avaliação', 'Proposta de captação', 'Autorização assinada', 'Captado', 'Perdido/sem interesse'];
+    const CAP_ORIGINS = ['Indicação', 'Placa', 'Portal/OLX', 'Instagram', 'Porta a porta', 'WhatsApp', 'Outro'];
+    const daysUntil = (ymdStr) => { if (!ymdStr) return null; const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((parseYmd(String(ymdStr).slice(0, 10)) - t) / 864e5); };
+    function ownerAlerts(o) {
+      const out = [], dv = daysUntil(o.authUntil), dr = daysUntil(o.nextReturn), dc = o.lastContact ? -daysUntil(o.lastContact) : null;
+      if (dv !== null && dv < 0) out.push(['Autorização vencida', 'text-red-300']);
+      else if (dv !== null && dv <= 30) out.push([`Autorização vence em ${dv} dia${dv === 1 ? '' : 's'}`, 'text-[#e3b074]']);
+      if (dr !== null && dr < 0) out.push(['Retorno atrasado', 'text-red-300']);
+      else if (dr === 0) out.push(['Retornar hoje', 'text-[#e3b074]']);
+      if (dc !== null && dc > 14 && !/captado|perdido/i.test(o.capStage || '')) out.push([`Parado há ${dc} dias`, 'text-[#e3b074]']);
+      return out;
+    }
+    function renderOwnerAlerts() {
+      const box = document.getElementById('ownerAlerts'); if (!box) return;
+      const rows = owners.map((o) => [o, ownerAlerts(o)]).filter(([, a]) => a.length);
+      box.innerHTML = rows.length ? `<div class="rounded-2xl border border-[#c48b47]/40 bg-[#c48b47]/10 px-4 py-3 mb-4 text-xs space-y-1"><b class="text-[#e3b074]">Captação pedindo atenção (${rows.length})</b>${rows.slice(0, 8).map(([o, a]) => `<div><button type="button" onclick="openOwnerForm('${jsId(o.id)}')" class="underline text-[#f7f6f2] cursor-pointer">${esc(o.name)}</button> <span class="text-[#9aa5b6]">${esc(o.capStage || 'sem etapa')}</span> — ${a.map(([t, cls]) => `<span class="${cls}">${esc(t)}</span>`).join(' • ')}</div>`).join('')}</div>` : '';
+    }
+
+    // Busca global no CRM + lembretes simples.
+    function globalSearch(q) {
+      const box = document.getElementById('globalSearchResults'); if (!box) return;
+      const needle = normTxt(q);
+      if (needle.length < 2) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+      const hit = (...fields) => normTxt(fields.join(' ')).includes(needle);
+      const rows = [];
+      propertiesList.filter((p) => hit(p.id, p.title, p.city, p.neighborhood, p.type, (p.owner || {}).name)).slice(0, 5)
+        .forEach((p) => rows.push(`<button type="button" onclick="opsOpen('properties');openPropertyForm('${jsId(p.id)}')" class="gs-row"><b>Imóvel ${esc(p.id)}</b> ${esc(p.title)} <span>${esc(p.neighborhood)}, ${esc(p.city)}</span></button>`));
+      owners.filter((o) => hit(o.name, o.phone, o.whats, o.mail, o.capStage)).slice(0, 5)
+        .forEach((o) => rows.push(`<button type="button" onclick="opsOpen('owners');openOwnerForm('${jsId(o.id)}')" class="gs-row"><b>Proprietário</b> ${esc(o.name)} <span>${esc(o.whats || o.phone || '')}</span></button>`));
+      crmLeads.filter((c) => hit(c.name, c.phone, c.email, c.stage)).slice(0, 5)
+        .forEach((c) => rows.push(`<button type="button" onclick="opsOpen('funnel');openClientForm('${jsId(c.id)}')" class="gs-row"><b>Cliente</b> ${esc(c.name)} <span>${esc(c.stage || '')}</span></button>`));
+      dailyCommerceList.filter((c) => hit(c.name, c.segment, c.city)).slice(0, 3)
+        .forEach((c) => rows.push(`<button type="button" onclick="opsOpen('commerces');openCommerceForm('${jsId(c.id)}')" class="gs-row"><b>Guia</b> ${esc(c.name)} <span>${esc(c.city)}</span></button>`));
+      signedDocs.filter((d) => hit(d.id, d.label, d.propertyTitle)).slice(0, 3)
+        .forEach((d) => rows.push(`<button type="button" onclick="opsOpen('docs')" class="gs-row"><b>Documento</b> ${esc(d.id)} <span>${esc(d.label)}</span></button>`));
+      box.innerHTML = rows.join('') || '<div class="px-4 py-3 text-xs text-[#9aa5b6]">Nada encontrado.</div>';
+      box.classList.remove('hidden');
+    }
+    function renderReminders() {
+      const box = document.getElementById('opsReminders'); if (!box || !isLoggedIn) return;
+      const today = ymd(new Date()), items = [];
+      crmLeads.forEach(normClient);
+      crmLeads.filter((c) => c.stageId < 11 && c.returnDate && c.returnDate <= today).slice(0, 5)
+        .forEach((c) => items.push(`<button type="button" onclick="opsOpen('funnel');openClientForm('${jsId(c.id)}')" class="underline cursor-pointer">Retornar ${esc(c.name)} (${brDay(c.returnDate)})</button>`));
+      owners.forEach((o) => ownerAlerts(o).slice(0, 1).forEach(([t]) => items.push(`<button type="button" onclick="opsOpen('owners');openOwnerForm('${jsId(o.id)}')" class="underline cursor-pointer">${esc(o.name)}: ${esc(t.toLowerCase())}</button>`)));
+      visits.filter((v) => v.date === today && v.status !== 'Cancelada' && v.status !== 'Realizada').slice(0, 3)
+        .forEach((v) => items.push(`<button type="button" onclick="opsOpen('visits')" class="underline cursor-pointer">Visita hoje ${esc(v.time || '')} — ${esc(v.clientName || v.name || '')}</button>`));
+      box.innerHTML = items.length ? `<div class="rounded-2xl border border-[#c48b47]/40 bg-[#c48b47]/10 px-4 py-3 mb-6 text-xs text-[#f7f6f2]/90"><b class="text-[#e3b074]">Lembretes de hoje (${items.length}):</b> ${items.slice(0, 8).join(' &bull; ')}</div>` : '';
+    }
+    function syncCrmNav() {
+      const nav = document.getElementById('crmBottomNav'); if (!nav) return;
+      nav.classList.toggle('crm-nav-on', isLoggedIn);
+      document.body.classList.toggle('crm-open', isLoggedIn);
+      paintRoleNote(); renderReminders(); renderTrash();
     }
 
     // ===== MÓDULO 3A: SUPABASE (banco e login) E CLOUDFLARE (imagens) =====
     // Preencha na implantação (são valores públicos). Em branco, o site funciona só com o armazenamento local do navegador.
     const LX_CONFIG = { supabaseUrl: 'https://wthydfsrxmhupchpwdlh.supabase.co', supabaseAnonKey: 'sb_publishable_gXDt-lyUvCmv3ra7FLYA1Q_WjjA1gXv', siteUrl: 'https://lucas-imoveis-x.vercel.app' };
-    const SB = { on: !!(LX_CONFIG.supabaseUrl && LX_CONFIG.supabaseAnonKey), synced: {}, busy: false, again: false };
+    const SB = { on: !!(LX_CONFIG.supabaseUrl && LX_CONFIG.supabaseAnonKey), synced: {}, busy: false, again: false, role: '', email: '' };
     const LOGIN_INPUT = 'w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none';
     const slugify = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d)\.(\d)/g, '$1$2').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
     const curHash = () => { const h = decodeURIComponent(location.hash.slice(1)), m = location.pathname.match(/\/imovel\/[^/]*?(IMV-\d+)\/?$/i); return !h && m ? 'imovel-' + m[1].toUpperCase() : h; };
@@ -4218,10 +4527,15 @@
       const r = await fetch(`${LX_CONFIG.supabaseUrl}/auth/v1/token?grant_type=password`, { method: 'POST', headers: sbHead(), body: JSON.stringify({ email, password: pass }) });
       if (!r.ok) throw new Error('E-mail ou senha incorretos.');
       const n = await r.json(); sbStore({ access_token: n.access_token, refresh_token: n.refresh_token, expires_at: n.expires_at || Math.floor(Date.now() / 1000) + n.expires_in, email });
-      const adm = await sbRest('admins?select=user_id');
+      const uid = (n.user && n.user.id) || '';
+      let adm = null;
+      try { adm = await sbRest(`admins?select=user_id,role&user_id=eq.${encodeURIComponent(uid)}`); }
+      catch (e) { adm = await sbRest(`admins?select=user_id&user_id=eq.${encodeURIComponent(uid)}`); }
       if (!Array.isArray(adm) || !adm.length) { sbStore(null); throw new Error('Este usuário não é administrador.'); }
+      SB.role = String(adm[0].role || '').toLowerCase(); SB.email = email;
+      try { const x = sbSess(); if (x) { x.role = SB.role; x.email = email; sbStore(x); } } catch (e) { /* sessao sem papel salvo */ }
     }
-    function sbLogout() { sbStore(null); SB.synced = {}; }
+    function sbLogout() { sbStore(null); SB.synced = {}; SB.role = ''; SB.email = ''; }
     async function sbForgot() {
       const email = (document.getElementById('loginEmail').value || '').trim(); if (!email) { showToast('Digite o seu e-mail.'); return; }
       try { await fetch(`${LX_CONFIG.supabaseUrl}/auth/v1/recover`, { method: 'POST', headers: sbHead(), body: JSON.stringify({ email }) }); } catch (e) { /* resposta igual por segurança */ }
@@ -4240,17 +4554,18 @@
       document.getElementById('loginSubmit').textContent = 'Entrar';
     }
     async function sbLoginFlow() {
+      const sess0 = sbSess(); if (sess0) { SB.role = String(sess0.role || '').toLowerCase(); SB.email = sess0.email || ''; }
       if (Date.now() < AUTH.lockUntil) { showToast(`Aguarde ${Math.ceil((AUTH.lockUntil - Date.now()) / 1000)} s para tentar de novo.`); return; }
       const email = document.getElementById('loginEmail').value.trim(), pass = document.getElementById('loginPass').value;
       try { if (pass || !sbSess()) await sbLogin(email, pass); await sbPull(); }
       catch (err) { AUTH.fails += 1; if (AUTH.fails >= 5) { AUTH.lockUntil = Date.now() + 30000; AUTH.fails = 0; } showToast(err.message || 'Não foi possível entrar.'); return; }
       AUTH.fails = 0; isLoggedIn = true; closeModal('loginModal');
       const ws = document.getElementById('internalWorkspace'); ws.classList.remove('hidden');
-      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); ws.scrollIntoView({ behavior: 'smooth' }); showToast('Acesso restrito liberado.'); sbPush();
+      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); syncCrmNav(); ws.scrollIntoView({ behavior: 'smooth' }); showToast('Acesso restrito liberado.'); sbPush();
     }
 
     // ---- dados ----
-    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals });
+    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems });
     const sbClean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof Blob !== 'undefined' && v instanceof Blob) || (typeof v === 'string' && v.startsWith('blob:')) ? undefined : v));
     async function sbPull() {
       const rows = await sbRest('app_docs?select=collection,id,data&deleted_at=is.null&limit=10000'); SB.synced = {};
@@ -4262,6 +4577,14 @@
         });
       });
       const st = (rows || []).find((r) => r.collection === 'settings'); if (st) settings = { ...settings, ...st.data };
+      try {
+        const web = await sbRest('site_leads?select=id,name,phone,message,origin,subject,created_at&order=created_at.desc&limit=200');
+        (web || []).forEach((w) => {
+          const wid = 'WEB-' + w.id;
+          if (crmLeads.some((c) => c.webLeadId === wid) || trashItems.some((t) => t.kind === 'client' && t.data && t.data.webLeadId === wid)) return;
+          crmLeads.unshift(normClient({ id: wid, webLeadId: wid, name: w.name || 'Lead do site', phone: w.phone || '', whats: w.phone || '', origin: w.origin || 'Site', stageId: 1, stage: 'Novo lead', notes: [w.subject, w.message].filter(Boolean).join(' — '), createdAt: w.created_at || nowIso(), history: [{ at: w.created_at || nowIso(), text: 'Lead recebido pelo formulário do site' }] }));
+        });
+      } catch (e) { /* tabela site_leads ainda nao criada: ver SUPABASE-PENDENTE-2026-12-28.sql */ }
       propertiesList.splice(0, propertiesList.length, ...ensureRealProperties(propertiesList));
       dailyCommerceList.forEach(normCommerce); crmLeads.forEach(normClient);
     }
@@ -4307,11 +4630,61 @@
       } catch (e) { setStoreNote('Não foi possível sincronizar: ' + (e && e.message ? e.message : 'erro desconhecido') + ' Os dados continuam salvos neste navegador.'); showToast('Falha ao sincronizar com o banco.'); }
       finally { SB.busy = false; if (SB.again) { SB.again = false; sbPush(); } }
     }
-    const sbPublicData = (p) => { const d = sbClean(p); ['owner', 'ownerIds', 'address', 'matricula', 'iptuReg', 'commissionEst', 'commissionPct', 'barter'].forEach((k) => delete d[k]); if (Array.isArray(d.videos)) d.videos = d.videos.filter((v) => v && v.kind === 'link'); return d; };
+    // Publicacao por LISTA PERMITIDA: so estes campos vao para a copia publica.
+    // Proprietario (nome/telefone/e-mail/endereco), endereco completo, condominio interno,
+    // torre/unidade, matricula, IPTU contribuinte e comissao NUNCA sao publicados.
+    const PUBLIC_PROP_FIELDS = ['id', 'status', 'finalidade', 'categoria', 'type', 'title', 'description', 'city', 'neighborhood', 'zone', 'purpose', 'lotArea', 'builtArea', 'totalArea', 'area', 'bathrooms', 'ceilingHeight', 'dorms', 'suites', 'vagas', 'parking', 'parkCovered', 'parkOpen', 'roomsCount', 'roomsLabel', 'price', 'rent', 'iptu', 'iptuKnown', 'condo', 'condoKnown', 'photo', 'photos', 'featured', 'oportunidade', 'novidade', 'launch', 'exclusive', 'hidden', 'pub', 'inBoutique', 'inCarousel', 'priority', 'badge', 'baseBadge', 'realityNote', 'nearby', 'floor', 'view', 'sun', 'lightNotes', 'financing'];
+    const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'whatsapp', 'perk', 'barter', 'logo', 'coupon', 'featured', 'featPhoto', 'featText', 'active'];
+    const pickFields = (o, fields) => { const d = {}; fields.forEach((k) => { if (o && o[k] !== undefined) d[k] = o[k]; }); return sbClean(d); };
+    function sbPublicData(p) {
+      const d = pickFields(p, PUBLIC_PROP_FIELDS);
+      d.photos = (Array.isArray(d.photos) ? d.photos : []).map(safeUrl).filter(Boolean).slice(0, 30);
+      d.photo = safeUrl(d.photo) || d.photos[0] || '';
+      d.nearby = (Array.isArray(d.nearby) ? d.nearby : []).map((x) => String(x)).slice(0, 12);
+      d.view = (Array.isArray(d.view) ? d.view : []).map((x) => String(x));
+      d.sun = (Array.isArray(d.sun) ? d.sun : []).map((x) => String(x));
+      // Permuta: so a condicao publica (aceita/tipos), sem valor nem observacoes internas.
+      if (p && p.barter && p.barter.accepts) d.barter = { accepts: String(p.barter.accepts), types: (p.barter.types || []).map((x) => String(x)) };
+      d.videos = (Array.isArray(p && p.videos) ? p.videos : []).filter((v) => v && v.kind === 'link' && safeHttps(v.link))
+        .map((v) => ({ kind: 'link', link: safeHttps(v.link), title: String(v.title || ''), desc: String(v.desc || ''), orient: v.orient === 'vertical' ? 'vertical' : 'horizontal', main: !!v.main }));
+      return d;
+    }
+    function sbPublicCommerce(c) {
+      const d = pickFields(c, PUBLIC_COMMERCE_FIELDS);
+      d.logo = safeUrl(d.logo); d.featPhoto = safeUrl(d.featPhoto); d.active = true;
+      if (d.coupon) d.coupon = { code: String(d.coupon.code || '').replace(/[^A-Za-z0-9_-]/g, ''), desc: String(d.coupon.desc || ''), until: String(d.coupon.until || '') };
+      return d;
+    }
+    const publicSnapshot = () => ({ geradoEm: new Date().toISOString(), properties: propertiesList.filter((x) => isPublic(x) && !x.demo).map(sbPublicData), commerces: dailyCommerceList.filter((c) => c.active !== false).map(sbPublicCommerce) });
+    function exportReserveSnapshot() {
+      saveFile('catalogo-reserva.json', new Blob([JSON.stringify(publicSnapshot(), null, 2)], { type: 'application/json' }));
+      showToast('Cópia de reserva gerada. Substitua assets/catalogo-reserva.json por este arquivo no próximo deploy.');
+    }
+    async function loadReserveCatalog() {
+      try {
+        const r = await fetch('/assets/catalogo-reserva.json', { cache: 'no-cache' }); if (!r.ok) return false;
+        const snap = await r.json();
+        const props = (snap.properties || []).map(sbPublicData), coms = (snap.commerces || []).map(sbPublicCommerce);
+        if (props.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, props));
+        if (coms.length && !dailyCommerceList.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...coms); dailyCommerceList.forEach(normCommerce); }
+        refreshPublic(); renderDailyMarquee();
+        if (document.body.dataset.view === 'imovel') renderImovelPage(curHash().slice(7));
+        return true;
+      } catch (e) { return false; }
+    }
+    // Lead do formulario publico: grava no Supabase (tabela site_leads) alem do WhatsApp.
+    // Sem a tabela/RLS aplicada, falha em silencio e o WhatsApp continua valendo.
+    async function sbSendLead(lead) {
+      if (!SB.on) return false;
+      try {
+        const r = await fetch(`${LX_CONFIG.supabaseUrl}/rest/v1/site_leads`, { method: 'POST', headers: { ...sbHead(), Prefer: 'return=minimal' }, body: JSON.stringify(lead) });
+        return r.ok;
+      } catch (e) { return false; }
+    }
     async function sbPublishPublic() {
       const rows = [
         ...propertiesList.filter((p) => isPublic(p) && !p.demo).map((p) => ({ collection: 'properties', id: String(p.id), data: sbPublicData(p) })),
-        ...dailyCommerceList.map((c) => ({ collection: 'commerces', id: String(c.id), data: sbClean(c) }))
+        ...dailyCommerceList.filter((c) => c.active !== false).map((c) => ({ collection: 'commerces', id: String(c.id), data: sbPublicCommerce(c) }))
       ];
       const cur = await sbRest('public_catalog?select=collection,id&limit=5000');
       for (let i = 0; i < rows.length; i += 25) {
@@ -4324,9 +4697,11 @@
     }
     async function sbLoadPublic() {
       try {
-        const r = await fetch(`${LX_CONFIG.supabaseUrl}/rest/v1/public_catalog?select=collection,data&limit=5000`, { headers: sbHead() }); if (!r.ok) return;
+        const r = await fetch(`${LX_CONFIG.supabaseUrl}/rest/v1/public_catalog?select=collection,data&limit=5000`, { headers: sbHead() });
+        if (!r.ok) { await loadReserveCatalog(); return; }
         const rows = await r.json(), of = (c) => rows.filter((x) => x.collection === c).map((x) => x.data);
-        const pubProps = of('properties'), pubCom = of('commerces');
+        if (!rows.length) { await loadReserveCatalog(); return; }
+        const pubProps = of('properties').map(sbPublicData), pubCom = of('commerces').filter((c) => c && c.active !== false).map(sbPublicCommerce);
         if (pubProps.length) {
           propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, pubProps));
         } else {
@@ -4334,7 +4709,7 @@
         }
         if (pubCom.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...pubCom); dailyCommerceList.forEach(normCommerce); }
         refreshPublic(); renderDailyMarquee(); if (document.body.dataset.view === 'imovel') renderImovelPage(curHash().slice(7));
-      } catch (e) { /* mantém o que já está na tela */ }
+      } catch (e) { await loadReserveCatalog(); }
     }
 
     // Inicialização

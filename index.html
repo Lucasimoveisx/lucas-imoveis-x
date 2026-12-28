@@ -18,7 +18,7 @@
   <meta property="og:title" content="Lucas Imóveis X | Imóveis em Jundiaí e Itupeva" /><meta property="og:description" content="Casas, apartamentos, terrenos e condomínios em Jundiaí e Itupeva. Compre, venda, alugue ou administre com Lucas de Almeida, corretor de imóveis pessoa física, e seu time." />
   <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Lucas Imóveis X | Imóveis em Jundiaí e Itupeva" /><meta name="twitter:description" content="Casas, apartamentos, terrenos e condomínios em Jundiaí e Itupeva. Compre, venda, alugue ou administre com Lucas de Almeida, corretor de imóveis pessoa física, e seu time." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070a10'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23c48b47' font-family='serif'%3EX%3C/text%3E%3C/svg%3E" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lucas de Almeida","jobTitle":"Corretor de imóveis","url":"https://lucas-imoveis-x.vercel.app/","telephone":"+55-11-97039-9561","description":"Corretor de imóveis pessoa física em Jundiaí e Itupeva, com atendimento em venda, locação e administração de imóveis.","areaServed":[{"@type":"City","name":"Jundiaí"},{"@type":"City","name":"Itupeva"}],"knowsAbout":["venda de imóveis","locação de imóveis","administração de imóveis"],"sameAs":["https://www.instagram.com/lucas.imoveisx/"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["RealEstateAgent","Person"],"@id":"https://lucas-imoveis-x.vercel.app/#lucas-de-almeida","name":"Lucas de Almeida","jobTitle":"Corretor de imóveis","description":"Corretor de imóveis pessoa física em Jundiaí e Itupeva, com atendimento em venda, locação e administração de imóveis, com seu time.","url":"https://lucas-imoveis-x.vercel.app/","telephone":"+55-11-97039-9561","identifier":{"@type":"PropertyValue","name":"CRECI-SP","value":"284997-F"},"areaServed":[{"@type":"City","name":"Jundiaí"},{"@type":"City","name":"Itupeva"}],"knowsAbout":["venda de imóveis","locação de imóveis","administração de imóveis"],"sameAs":["https://www.instagram.com/lucas.imoveisx/"]}</script>
   <script type="application/ld+json" id="ldListings"></script>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -47,6 +47,30 @@
     .region-source{font-size:.72rem;line-height:1.55;color:#9aa5b6}
     .region-source a{color:#e3b074;text-decoration:underline;text-underline-offset:2px}
     .theme-light .region-source{color:#5d6675}.theme-light .region-source a{color:#925f24}
+    /* Explore por bairro/condominio + ficha completa (28/12/2026) */
+    .lx-chip{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#f7f6f2;font-size:.85rem;line-height:1.25;transition:border-color .2s ease,background .2s ease}
+    .lx-chip:hover,.lx-chip:focus-visible{border-color:#c48b47;background:rgba(196,139,71,.12)}
+    .lx-chip b{color:#e3b074;font-weight:600;font-size:.78rem;white-space:nowrap}
+    .lx-chip small{color:#9aa5b6;font-size:.75rem}
+    .lx-char-list{display:grid;grid-template-columns:1fr;gap:0 2rem;margin:0;padding:0;list-style:none}
+    @media(min-width:640px){.lx-char-list{grid-template-columns:1fr 1fr}}
+    .lx-char-list li{display:flex;gap:.55rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem;color:rgba(247,246,242,.9);line-height:1.45}
+    .lx-char-list li::before{content:"\25C6";color:#c48b47;font-size:.55rem;flex:0 0 auto;transform:translateY(-2px)}
+    .lx-updated{font-size:.8rem;color:#9aa5b6;margin-top:.35rem}
+    .lx-desc{white-space:pre-line}
+    .lx-filter-check{display:flex;align-items:center;gap:.55rem;min-height:44px;font-size:.875rem;color:rgba(247,246,242,.92);cursor:pointer}
+    .lx-filter-check input{width:20px;height:20px;flex:0 0 20px;accent-color:#c48b47}
+    .lx-active-filter{display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(196,139,71,.55);background:rgba(196,139,71,.12);color:#f7f6f2;font-size:.82rem}
+    .lx-active-filter button{color:#e3b074;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+    /* Cards limpos + categorias (28/12/2026): foto, titulo curto e valor. */
+    .lx-clean-card{flex:0 0 min(82vw,340px);scroll-snap-align:start}
+    @media(min-width:768px){.lx-clean-card{flex-basis:320px}}
+    .lx-clean-card .lx-card-body{padding:1rem 1.1rem 1.15rem}
+    .lx-clean-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .lx-cat-row{display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:.5rem;scroll-snap-type:x proximity;scrollbar-width:none}
+    .lx-cat-row::-webkit-scrollbar{display:none}
+    .lx-cat-row .lx-clean-card{flex-basis:min(78vw,300px)}
+    @media(min-width:768px){.lx-cat-row .lx-clean-card{flex-basis:300px}}
   </style>
 </head>
 <body>
@@ -229,17 +253,35 @@
             </div>
 
             <div>
-              <label for="filterRooms" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Dormitórios / Suítes</label>
+              <label for="filterRooms" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Quartos</label>
               <select id="filterRooms" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none">
                 <option value="0">Qualquer quantidade</option>
-                <option value="2">2+ dormitórios</option>
-                <option value="3">3+ dormitórios / suítes</option>
-                <option value="4">4+ suítes</option>
+                <option value="1">1+ quarto</option>
+                <option value="2">2+ quartos</option>
+                <option value="3">3+ quartos</option>
+                <option value="4">4+ quartos</option>
               </select>
             </div>
 
             <div>
-              <label for="filterMaxPrice" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Orçamento máximo</label>
+              <label for="filterVagas" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Vagas</label>
+              <select id="filterVagas" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none">
+                <option value="0">Qualquer quantidade</option>
+                <option value="1">1+ vaga</option>
+                <option value="2">2+ vagas</option>
+                <option value="3">3+ vagas</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterMinPrice" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Preço mínimo</label>
+              <select id="filterMinPrice" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none">
+                <option value="0">Sem mínimo</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterMaxPrice" class="block uppercase tracking-[0.16em] text-[#9aa5b6] font-semibold mb-1.5">Preço máximo</label>
               <select id="filterMaxPrice" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none">
                 <option value="999999999">Sem teto</option>
                 <option value="500000">Até R$ 500 mil</option>
@@ -247,6 +289,11 @@
                 <option value="1600000">Até R$ 1,6 milhão</option>
                 <option value="3500000">Até R$ 3,5 milhões</option>
               </select>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <label id="filterFinancingWrap" class="lx-filter-check" hidden><input id="filterFinancing" type="checkbox" onchange="renderCatalog()"> Aceita financiamento</label>
+              <label id="filterPermutaWrap" class="lx-filter-check" hidden><input id="filterPermuta" type="checkbox" onchange="renderCatalog()"> Aceita permuta</label>
             </div>
           </div>
         </div>
@@ -345,19 +392,31 @@
         <div class="max-w-2xl mb-10">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">IMÓVEIS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
           <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Imóveis disponíveis</h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Os imóveis disponíveis na carteira. E, para ver tudo, acesse a lista completa de imóveis.</p>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Apartamentos e casas, terrenos, área industrial e galpão e aluguel, cada um na sua seção. Toque no imóvel para ver a ficha completa.</p>
         </div>
-        <!-- Catálogo Completo Filtrável -->
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#f7f6f2]">
-              Todos os imóveis
-            </h3>
-            <div class="flex items-center gap-4"><span id="catalogCounter" class="hidden sm:inline text-xs font-medium text-[#e3b074]"></span><div class="flex items-center gap-2 shrink-0"><button type="button" onclick="toggleLoops()" aria-label="Pausar movimento automático" class="loop-toggle w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-[9px] transition cursor-pointer">&#10074;&#10074;</button><button type="button" onclick="scrollRow('catalogPropertiesGrid',-1)" aria-label="Anterior" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&larr;</button><button type="button" onclick="scrollRow('catalogPropertiesGrid',1)" aria-label="Próximo" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&rarr;</button></div></div>
-          </div>
-          <div id="catalogPropertiesGrid" class="hscroll grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
-        </div>
+        <!-- Categorias -->
+        <div id="categorySections"></div>
         <div class="text-center mt-8"><a href="#boutique" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo de imóveis</a></div>
+      </div>
+    </section>
+
+    <section id="explore" class="home-only py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;" hidden>
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-8">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">ONDE ESTÃO OS IMÓVEIS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Explore por bairro e condomínio</h2>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Só lugares onde há imóvel publicado agora, com a contagem real da carteira. Toque para ver os imóveis daquele bairro ou condomínio.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div id="exploreBairrosBox" class="panel-slate rounded-3xl p-5 sm:p-7">
+            <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-[#e3b074]">Bairros</h3>
+            <div id="exploreBairros" class="flex flex-wrap gap-2.5 mt-4"></div>
+          </div>
+          <div id="exploreCondominiosBox" class="panel-slate rounded-3xl p-5 sm:p-7" hidden>
+            <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-[#e3b074]">Condomínios</h3>
+            <div id="exploreCondominios" class="flex flex-wrap gap-2.5 mt-4"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -520,6 +579,36 @@
     <!-- =====================================================================
          5. COMÉRCIOS DO DIA (CARROSSEL CONTÍNUO COMPACTO NO FIM DA PÁGINA)
          ===================================================================== -->
+
+    <section id="vender" class="home-only py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-10">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">Quer vender ou alugar?</h2>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Lucas de Almeida, corretor de imóveis pessoa física, atende direto com seu time em Jundiaí e Itupeva: avaliação com critério, divulgação com foto real e acompanhamento do processo inteiro, sem promessa que não se sustenta.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Avaliação com critério</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Lucas tem formação de perito judicial pelo CRECI-SP e avalia o seu imóvel comparando bairro, padrão, documentação e imóveis parecidos — preço para vender, não para ficar parado no anúncio.</p>
+          </div>
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de locações</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Para quem aluga: contrato claro, vistoria detalhada e gestão mês a mês, com demonstrativos e manutenção classificada e direcionada a quem a lei aponta.</p>
+          </div>
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Foto e divulgação</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Foto real do seu imóvel, anúncio neste site e nas redes, visitas acompanhadas e negociação conduzida até a escritura e o registro. Seus dados de proprietário nunca aparecem no anúncio.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-8">
+          <a href="#encomenda" onclick="presetOrder('Venda')" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Quero vender meu imóvel</a>
+          <a href="#encomenda" onclick="presetOrder('Locação')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Quero alugar meu imóvel</a>
+          <a href="#encomenda" onclick="presetOrder('Administração')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Administração de locação</a>
+        </div>
+        <p class="text-xs text-[#9aa5b6] mt-4">Conte pelo formulário e retornamos pelo WhatsApp. Sem compromisso: primeiro a conversa e a avaliação, depois você decide.</p>
+      </div>
+    </section>
 
     <section id="calculadora" style="background-color:#070a10">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
@@ -716,6 +805,7 @@
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8">
         <div class="panel-slate rounded-3xl p-4 sm:p-5">
           <button type="button" id="bqFiltersToggle" aria-expanded="false" aria-controls="bqFiltersBody" onclick="toggleBqFilters()" class="bq-filters-btn">Filtros &#9662;</button>
+          <div id="bqExploreActive" class="mb-4" hidden></div>
           <div id="bqFiltersBody">
           <div class="flex flex-wrap items-center gap-2 mb-4"><button type="button" data-city-pill="ALL" class="city-pill px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">
               Todas as cidades
@@ -729,12 +819,18 @@
             <button type="button" onclick="resetCatalogFilters()" class="px-3 py-2 text-xs text-[#9aa5b6] hover:text-[#e3b074] underline cursor-pointer">
               Limpar
             </button></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="lg:col-span-2"><label for="bq_loc" class="sr-only">Bairro ou cidade</label><input id="bq_loc" type="text" placeholder="Bairro ou cidade" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
-            <div><label for="bq_purpose" class="sr-only">Finalidade</label><select id="bq_purpose" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
-            <div><label for="bq_type" class="sr-only">Tipologia</label><select id="bq_type" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
-            <div><label for="bq_rooms" class="sr-only">Dormitórios</label><select id="bq_rooms" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
-            <div class="sm:col-span-2 lg:col-span-5"><label for="bq_price" class="sr-only">Orçamento máximo</label><select id="bq_price" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="lg:col-span-2"><label for="bq_loc" class="block text-xs text-[#9aa5b6] mb-1">Bairro, condomínio ou cidade</label><input id="bq_loc" type="text" placeholder="Ex.: Medeiros, Ibi Aram, Jundiaí" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+            <div><label for="bq_purpose" class="block text-xs text-[#9aa5b6] mb-1">Finalidade</label><select id="bq_purpose" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div><label for="bq_type" class="block text-xs text-[#9aa5b6] mb-1">Tipo de imóvel</label><select id="bq_type" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div><label for="bq_rooms" class="block text-xs text-[#9aa5b6] mb-1">Quartos</label><select id="bq_rooms" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div><label for="bq_vagas" class="block text-xs text-[#9aa5b6] mb-1">Vagas</label><select id="bq_vagas" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div><label for="bq_minprice" class="block text-xs text-[#9aa5b6] mb-1">Preço mínimo</label><select id="bq_minprice" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div><label for="bq_price" class="block text-xs text-[#9aa5b6] mb-1">Preço máximo</label><select id="bq_price" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <label id="bqFinancingWrap" class="lx-filter-check" hidden><input id="bq_financing" type="checkbox"> Aceita financiamento</label>
+              <label id="bqPermutaWrap" class="lx-filter-check" hidden><input id="bq_permuta" type="checkbox"> Aceita permuta</label>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-3 mt-4"><button id="bqFavBtn" type="button" onclick="toggleFavOnly()" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer"></button><button id="bqFavSend" type="button" onclick="sendFavsWa()" class="hidden px-4 py-2 rounded-full text-xs text-[#e3b074] border border-[#c48b47]/50 hover:border-[#c48b47] cursor-pointer">Enviar meus favoritos pelo WhatsApp</button></div>
           </div>
@@ -845,6 +941,8 @@
             <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
               <option value="Encomenda">Encomendar um imóvel</option>
               <option value="Venda">Vender meu imóvel</option>
+              <option value="Locação">Alugar meu imóvel</option>
+              <option value="Administração">Administrar minha locação</option>
             </select>
           </div>
           <div><label for="orderName" class="block text-xs mb-1">Seu nome</label><input id="orderName" type="text" autocomplete="name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
@@ -1476,6 +1574,8 @@
     const isRemovedProperty = (x) => REMOVED_PROPERTY_IDS.has(String((x && x.id) || '').toUpperCase());
 
     let activeCity = 'ALL';
+    let exploreFilter = null;
+    let categoryFilter = null; // slug da categoria vindo do Ver mais / hash // { kind: 'bairro'|'condominio', slug } vindo do bloco Explore / hash
     
     let currentSlide = 0;
     let isLoggedIn = false;
@@ -1498,6 +1598,7 @@
     const normTxt = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     // Id seguro para onclick inline (so letras, numeros, hifen e sublinhado).
     const jsId = (v) => String(v ?? '').replace(/[^A-Za-z0-9_-]/g, '');
+    const lxSlug = (v) => normTxt(v).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     // URL de foto/video/logo vinda do banco: so https, data:image, blob local ou caminho do proprio site.
     function safeUrl(u) {
       const v = String(u ?? '').trim();
@@ -1539,23 +1640,33 @@
       venda: [['999999999', 'Sem teto'], ['500000', 'Até R$ 500 mil'], ['850000', 'Até R$ 850 mil'], ['1600000', 'Até R$ 1,6 milhão'], ['3500000', 'Até R$ 3,5 milhões']],
       aluguel: [['999999999', 'Sem teto'], ['2000', 'Até R$ 2 mil/mês'], ['3500', 'Até R$ 3,5 mil/mês'], ['5000', 'Até R$ 5 mil/mês'], ['10000', 'Até R$ 10 mil/mês'], ['60000', 'Até R$ 60 mil/mês']]
     };
+    const PRICE_FLOORS = {
+      venda: [['0', 'Sem mínimo'], ['300000', 'A partir de R$ 300 mil'], ['500000', 'A partir de R$ 500 mil'], ['850000', 'A partir de R$ 850 mil'], ['1600000', 'A partir de R$ 1,6 milhão']],
+      aluguel: [['0', 'Sem mínimo'], ['1500', 'A partir de R$ 1,5 mil/mês'], ['2500', 'A partir de R$ 2,5 mil/mês'], ['4000', 'A partir de R$ 4 mil/mês'], ['10000', 'A partir de R$ 10 mil/mês']]
+    };
     function syncPriceOptions() {
       const purpose = document.getElementById('searchPurpose').value;
-      const caps = PRICE_CAPS[purpose === 'Alugar' ? 'aluguel' : 'venda'];
-      ['filterMaxPrice', 'bq_price'].forEach((id) => {
+      const kind = purpose === 'Alugar' ? 'aluguel' : 'venda';
+      [['filterMaxPrice', PRICE_CAPS[kind], '999999999'], ['bq_price', PRICE_CAPS[kind], '999999999'],
+       ['filterMinPrice', PRICE_FLOORS[kind], '0'], ['bq_minprice', PRICE_FLOORS[kind], '0']].forEach(([id, caps, def]) => {
         const el = document.getElementById(id); if (!el) return;
         const cur = el.value;
         el.innerHTML = caps.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
-        el.value = caps.some(([v]) => v === cur) ? cur : '999999999';
+        el.value = caps.some(([v]) => v === cur) ? cur : def;
       });
     }
     const isSale = (p) => p.finalidade === 'Venda' || p.finalidade === 'Venda e locação' || (!p.finalidade && p.purpose !== 'Alugar');
     const isRentable = (p) => p.finalidade === 'Locação' || p.finalidade === 'Venda e locação' || p.purpose === 'Alugar';
-    function toggleBqFilters() {
+    function bqToggleLabel() {
       const b = document.getElementById('bqFiltersBody'), t = document.getElementById('bqFiltersToggle');
-      const open = b.classList.toggle('open');
+      if (!b || !t) return;
+      const open = b.classList.contains('open'), n = window.__bqFilterCount || 0;
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      t.innerHTML = open ? 'Filtros &#9652;' : 'Filtros &#9662;';
+      t.innerHTML = `Filtros${n ? ` (${n})` : ''} ${open ? '&#9652;' : '&#9662;'}`;
+    }
+    function toggleBqFilters() {
+      document.getElementById('bqFiltersBody').classList.toggle('open');
+      bqToggleLabel();
     }
 
     function toggleMoreFiltersDrawer() {
@@ -1565,33 +1676,154 @@
     // =========================================================================
     // RENDERIZAÇÃO: CARROSSEL, DESTAQUES E CATÁLOGO
     // =========================================================================
+    const propVagas = (p) => Number(p.vagas) || ((Number(p.parkCovered) || 0) + (Number(p.parkOpen) || 0)) || parseInt(p.parking) || 0;
+    const propPermuta = (p) => (p.barter && p.barter.accepts) || p.permuta || '';
     function getFilteredProperties() {
       const purpose = document.getElementById('searchPurpose').value;
       const locationText = normTxt(document.getElementById('searchLocation').value);
       const drawerCity = document.getElementById('filterCity').value;
       const drawerType = document.getElementById('filterType').value;
       const minRooms = Number(document.getElementById('filterRooms').value);
+      const minVagas = Number((document.getElementById('filterVagas') || {}).value || 0);
+      const minPrice = Number((document.getElementById('filterMinPrice') || {}).value || 0);
       const maxPrice = Number(document.getElementById('filterMaxPrice').value);
+      const onlyFinancing = !!(document.getElementById('filterFinancing') || {}).checked;
+      const onlyPermuta = !!(document.getElementById('filterPermuta') || {}).checked;
+      // Faixa invertida (minimo maior que o maximo) e lida como a faixa entre os dois.
+      const loPrice = maxPrice >= 999999999 ? minPrice : Math.min(minPrice, maxPrice);
+      const hiPrice = maxPrice >= 999999999 ? maxPrice : Math.max(minPrice, maxPrice);
 
       return propertiesList.filter(isPublic).filter((item) => {
         const pillCityOk = activeCity === 'ALL' || item.city === activeCity;
         const drawerCityOk = drawerCity === 'ALL' || item.city === drawerCity;
         // Comprar/Condominios/Lancamentos: so venda. Alugar: so locacao.
-        const purposeOk =
+        // Vindo do Explore, a finalidade nao esconde imovel do bairro/condominio clicado.
+        const purposeOk = (exploreFilter || categoryFilter) ? true :
           purpose === 'Alugar' ? isRentable(item)
-          : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || ''))
+          : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || '') || !!item.condoName)
           : purpose === 'Lancamentos' ? isSale(item) && (item.launch || item.purpose === 'Lancamentos')
           : isSale(item);
+        const exploreOk = !exploreFilter || lxSlug(exploreFilter.kind === 'condominio' ? item.condoName : item.neighborhood) === exploreFilter.slug;
         const typeOk = drawerType === 'ALL' || item.type === drawerType;
-        const roomsOk = (item.roomsCount || item.dorms || 0) >= minRooms;
-        const relevantPrice = purpose === 'Alugar' ? (item.rent || item.price || 0) : (item.price || 0);
-        const priceOk = relevantPrice <= maxPrice;
-        const hay = normTxt([item.city, item.neighborhood, item.zone, item.title, item.type, item.id].join(' '));
+        const roomsOk = (item.dorms || item.roomsCount || 0) >= minRooms;
+        const vagasOk = propVagas(item) >= minVagas;
+        const relevantPrice = (purpose === 'Alugar' || categoryFilter === 'aluguel') && !exploreFilter ? (item.rent || item.price || 0) : (isRent(item) ? (item.rent || item.price || 0) : (item.price || 0));
+        const priceOk = relevantPrice >= loPrice && relevantPrice <= hiPrice;
+        const financingOk = !onlyFinancing || item.financing === 'Sim';
+        const permutaOk = !onlyPermuta || propPermuta(item) === 'Sim';
+        const hay = normTxt([item.city, item.neighborhood, item.condoName, item.zone, item.title, item.type, item.id].join(' '));
         const textOk = !locationText || locationText.split(/\s+/).every((w) => hay.includes(w));
-        return pillCityOk && drawerCityOk && purposeOk && typeOk && roomsOk && priceOk && textOk;
+        const categoryOk = !categoryFilter || inCategory(item, categoryFilter);
+        return pillCityOk && drawerCityOk && purposeOk && exploreOk && categoryOk && typeOk && roomsOk && vagasOk && priceOk && financingOk && permutaOk && textOk;
       });
     }
+    // Financiamento/permuta so aparecem como filtro quando o campo existe nos publicados.
+    function syncConditionalFilters() {
+      const pub = propertiesList.filter((x) => isPublic(x) && x.inBoutique !== false);
+      const hasFin = pub.some((p) => p.financing === 'Sim' || p.financing === 'Não');
+      const hasPer = pub.some((p) => propPermuta(p) === 'Sim' || propPermuta(p) === 'Não');
+      [['filterFinancingWrap', hasFin, 'filterFinancing'], ['bqFinancingWrap', hasFin, 'bq_financing'],
+       ['filterPermutaWrap', hasPer, 'filterPermuta'], ['bqPermutaWrap', hasPer, 'bq_permuta']].forEach(([wrap, show, input]) => {
+        const w = document.getElementById(wrap); if (w) w.hidden = !show;
+        if (!show) { const i = document.getElementById(input); if (i) i.checked = false; }
+      });
+    }
+    // Bloco Explore: contagem real dos publicados, so onde ha imovel.
+    function exploreGroups() {
+      // Mesmo universo do catalogo: publicado e exibido em Imoveis (contagem = resultado do clique).
+      const pub = propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x));
+      const group = (kind, getName) => {
+        const map = new Map();
+        pub.forEach((p) => {
+          const name = String(getName(p) || '').trim(); if (!name) return;
+          const key = lxSlug(name) + '|' + lxSlug(p.city);
+          if (!map.has(key)) map.set(key, { kind, name, city: p.city || '', slug: lxSlug(name), count: 0 });
+          map.get(key).count++;
+        });
+        return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'pt-BR'));
+      };
+      return { bairros: group('bairro', (p) => p.neighborhood), condominios: group('condominio', (p) => p.condoName) };
+    }
+    const exploreExpanded = { bairro: false, condominio: false };
+    function toggleExploreGroup(kind) { exploreExpanded[kind] = !exploreExpanded[kind]; renderExplore(); }
+    function renderExplore() {
+      const sec = document.getElementById('explore'); if (!sec) return;
+      const { bairros, condominios } = exploreGroups();
+      const chip = (g) => `<a class="lx-chip" href="#boutique-${g.kind}-${g.slug}" aria-label="Ver ${g.count} ${g.count === 1 ? 'imóvel' : 'imóveis'} em ${esc(g.name)}${g.city ? ', ' + esc(g.city) : ''}"><span>${esc(g.name)}${g.city ? ` <small>${esc(g.city)}</small>` : ''}</span><b>${g.count} ${g.count === 1 ? 'imóvel' : 'imóveis'}</b></a>`;
+      const groupHtml = (list, kind, label) => {
+        const shown = exploreExpanded[kind] ? list : list.slice(0, 9);
+        const more = list.length > 9 ? `<button type="button" class="lx-chip" onclick="toggleExploreGroup('${kind}')" aria-expanded="${exploreExpanded[kind]}">${exploreExpanded[kind] ? 'Mostrar menos' : `Mostrar todos os ${label} (${list.length})`}</button>` : '';
+        return shown.map(chip).join('') + more;
+      };
+      document.getElementById('exploreBairros').innerHTML = groupHtml(bairros, 'bairro', 'bairros');
+      document.getElementById('exploreCondominios').innerHTML = groupHtml(condominios, 'condominio', 'condomínios');
+      document.getElementById('exploreBairrosBox').hidden = !bairros.length;
+      document.getElementById('exploreCondominiosBox').hidden = !condominios.length;
+      sec.hidden = !bairros.length && !condominios.length;
+    }
+    function clearExploreFilter() { exploreFilter = null; categoryFilter = null; }
 
+
+    // ===== CARDS LIMPOS + CATEGORIAS (28/12/2026) =====
+    // Titulo curto do card: sem preco repetido, sem "a venda" e sem cidade/SP no fim.
+    function cleanTitle(p) {
+      let t = String(p.title || '').replace(/\s+/g, ' ').trim();
+      t = t.replace(/[-–—]?\s*R\$\s*[\d.,]+/gi, '').replace(/\s*[-–—]\s*$/, '').trim();
+      t = t.replace(/à venda/gi, '').replace(/para locação/gi, '').replace(/\s{2,}/g, ' ');
+      t = t.replace(/\s*[-–—]\s*(Jundiaí|Itupeva)(\/SP)?\s*$/i, '').replace(/\s+(Jundiaí|Itupeva)\/SP\s*$/i, '').trim();
+      t = t.replace(/\s*[-–—]\s*$/, '').trim();
+      if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
+      return t || p.type || 'Imóvel';
+    }
+    const CATEGORIES = [
+      { slug: 'apartamentos-e-casas', label: 'Apartamentos e Casas' },
+      { slug: 'terrenos', label: 'Terrenos' },
+      { slug: 'area-industrial-e-galpao', label: 'Área industrial e galpão' },
+      { slug: 'aluguel', label: 'Aluguel' },
+    ];
+    function inCategory(p, slug) {
+      const type = normTxt([p.type, p.categoria, p.title].join(' '));
+      if (slug === 'aluguel') return isRentable(p);
+      if (slug === 'terrenos') return /terreno|lote/.test(type);
+      if (slug === 'area-industrial-e-galpao') return /galpao|industrial|comercial|barracao|armazem/.test(type);
+      if (slug === 'apartamentos-e-casas') return isSale(p) && /apartamento|casa|sobrado|chacara|cobertura|studio|kitnet|flat/.test(type);
+      return false;
+    }
+    function categoryList(slug) {
+      return propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p) && inCategory(p, slug))
+        .sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    }
+    // Card limpo: foto, cidade/bairro curto, titulo curto e valor. Detalhe fica na ficha.
+    function cleanCard(p) {
+      return `
+        <article class="lx-clean-card panel-slate rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] bg-black/50 overflow-hidden ph-host">
+            ${photoStrip(p)}${shareBtn(p, 'top-3 right-3')}
+          </div>
+          <button type="button" onclick="openPropertyModal('${jsId(p.id)}')" class="lx-card-body text-left cursor-pointer flex-1" aria-label="Ver ficha de ${esc(cleanTitle(p))}">
+            <span class="block text-xs text-[#9aa5b6]">${esc(p.city)}${p.neighborhood ? ' &bull; ' + esc(p.neighborhood) : ''}</span>
+            <span class="lx-clean-title block text-base font-semibold text-[#f7f6f2] leading-snug mt-1">${esc(cleanTitle(p))}</span>
+            <span class="block text-lg font-bold text-[#e3b074] mt-2">${displayPrice(p)}</span>
+          </button>
+        </article>`;
+    }
+    function renderCategories() {
+      const box = document.getElementById('categorySections'); if (!box) return;
+      const sections = CATEGORIES.map((cat, i) => ({ ...cat, list: categoryList(cat.slug), i })).filter((c) => c.list.length);
+      if (!sections.length) { box.innerHTML = emptyBox('Novidades em breve', 'Estamos preparando novos imóveis para a nossa carteira.'); return; }
+      box.innerHTML = sections.map((cat) => `
+        <div class="mb-12 last:mb-0">
+          <div class="flex items-end justify-between gap-4 mb-5">
+            <div>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#f7f6f2]">${esc(cat.label)}</h3>
+              <span class="text-xs font-medium text-[#e3b074]">${cat.list.length} ${cat.list.length === 1 ? 'imóvel' : 'imóveis'}</span>
+            </div>
+            <a href="#boutique-categoria-${cat.slug}" class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] transition" aria-label="Ver mais em ${esc(cat.label)}">Ver mais</a>
+          </div>
+          <div id="catRow-${cat.slug}" class="lx-cat-row">${alternateOrder(cat.list, cat.i + 1).map(cleanCard).join('')}</div>
+        </div>`).join('');
+      sections.forEach((cat) => { const row = document.getElementById('catRow-' + cat.slug); if (row && row.querySelector('article')) setupLoop('catRow-' + cat.slug, true); });
+    }
 
     // Alterna a ordem entre secoes vizinhas para o visitante nao ver o mesmo
     // imovel repetido em sequencia: gira a lista e intercala pares/impares.
@@ -1604,10 +1836,17 @@
       return [...rotated.filter((_, i) => i % 2 === 0), ...rotated.filter((_, i) => i % 2 === 1)];
     }
 
+    // Destaques: marcados (carrossel/destaque) primeiro; se forem poucos, completa
+    // com publicados reais em ordem alternada, sem repetir a sequencia de Disponiveis.
+    function featuredPool(limit, offset) {
+      const vis = propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p));
+      const chosen = vis.filter((p) => (p.inCarousel !== undefined ? p.inCarousel : p.featured) || p.featured).sort(byPriority);
+      const rest = vis.filter((p) => !chosen.includes(p))
+        .sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.oportunidade ? 1 : 0) - (a.oportunidade ? 1 : 0));
+      return alternateOrder([...chosen, ...rest].slice(0, limit), offset);
+    }
     function renderCarousel() {
-      const vis = propertiesList.filter(isPublic);
-      let slides = alternateOrder(vis.filter((p) => (p.inCarousel !== undefined ? p.inCarousel : p.featured)).sort(byPriority).slice(0, 5), 0);
-      if (!slides.length) slides = alternateOrder(vis.slice(0, 5), 0);
+      let slides = featuredPool(5, 1);
       if (currentSlide >= slides.length) currentSlide = 0;
       if (!slides.length) { document.getElementById('carouselSlideContainer').innerHTML = emptyBox('Novos imóveis chegando em breve', 'Fale com a gente e receba as oportunidades em primeira mão.'); return; }
       currentSlide = ((currentSlide % slides.length) + slides.length) % slides.length;
@@ -1616,7 +1855,6 @@
       document.getElementById('carouselSlideContainer').innerHTML = `
         <div class="lg:col-span-7 relative min-h-[270px] sm:min-h-[360px] bg-black/50 ph-host">
           ${photoStrip(item, false, { eager: true, countClass: 'bottom-12 sm:bottom-3' })}${shareBtn(item, 'top-3 right-3')}
-          <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(7,10,16,0.18) 0%, rgba(7,10,16,0.72) 100%), linear-gradient(180deg, transparent 45%, rgba(7,10,16,0.88) 100%);"></div>
           <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-[#f7f6f2]">
             <span class="px-3 py-1 rounded-full bg-black/65 border border-white/15">
               ${esc(item.city)} &bull; ${esc(item.neighborhood)}
@@ -1633,16 +1871,13 @@
               ${esc(item.type)} &bull; ${esc(item.zone)}
             </span>
             <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] mt-1.5 leading-tight">
-              ${esc(item.title)}
+              ${esc(cleanTitle(item))}
             </h3>
             <div class="text-2xl font-bold text-[#d49652] mt-3">
               ${displayPrice(item)}
             </div>
-            <p class="mt-3 text-sm font-light text-[#9aa5b6] leading-relaxed line-clamp-4">
-              ${esc(shortText(item.description, 230))}
             </p>
 
-            <div class="fact-grid mt-5 pt-4 border-t border-white/10">${factsHtml(item)}</div></div><div class="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onclick="openPropertyModal('${jsId(item.id)}')"
@@ -1690,127 +1925,12 @@
     }
 
     function renderFeaturedRaw() { if (!document.getElementById('featuredPropertiesGrid')) return;
-      const featured = alternateOrder(propertiesList.filter((p) => p.featured && isPublic(p)).sort(byPriority).slice(0, 8), 1);
+      const featured = featuredPool(8, 1);
       if (!featured.length) { document.getElementById('featuredPropertiesGrid').innerHTML = emptyBox('Novos destaques em breve', 'Fale com a gente e receba as melhores oportunidades em primeira mão.'); return; }
-      document.getElementById('featuredPropertiesGrid').innerHTML = featured
-        .map(
-          (p) => `
-        <article class="panel-slate rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[16/10] bg-black/50 overflow-hidden ph-host">
-              ${photoStrip(p)}${shareBtn(p, 'top-3 right-3')}
-              <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,10,16,0.25) 0%, rgba(7,10,16,0.86) 100%);"></div>
-              <div class="absolute top-3 left-3">
-                <span class="px-3 py-1 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase bg-black/65 text-[#e3b074] border border-[#c48b47]/35">
-                  ${esc(p.badge)}
-                </span>
-              </div>
-              <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3 text-[#f7f6f2]">
-                <span class="text-xl font-bold text-[#e3b074] shrink-0">${displayPrice(p)}</span>
-                <span class="text-xs text-[#f7f6f2]/80 text-right leading-tight">${esc(p.city)} &bull; ${esc(p.neighborhood)}</span>
-              </div>
-            </div>
-
-            <div class="p-5">
-              <h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2] leading-snug">${esc(p.title)}</h3>
-              <p class="mt-2 text-xs sm:text-sm font-light text-[#9aa5b6] leading-relaxed line-clamp-3">${esc(shortText(p.description, 170))}</p>
-            </div>
-          </div>
-
-          <div class="px-5 pb-5 pt-1 flex items-center gap-2.5">
-            <button
-              type="button"
-              onclick="openPropertyModal('${jsId(p.id)}')"
-              class="flex-1 py-2.5 px-4 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer"
-            >
-              Explorar imóvel
-            </button>
-            <button
-              type="button"
-              onclick="contactProp('${jsId(p.id)}','Destaque')"
-              class="py-2.5 px-3.5 rounded-full text-xs font-normal text-[#f7f6f2] border border-white/20 hover:border-[#c48b47] transition cursor-pointer"
-            >
-              Contato
-            </button>
-          </div>
-        </article>
-      `
-        )
-        .join('');
+      document.getElementById('featuredPropertiesGrid').innerHTML = featured.map(cleanCard).join('');
     }
 
-    function renderCatalogStripRaw() {
-      const list = noveltyList();
-      document.getElementById('catalogCounter').textContent =
-        `${list.length} ${list.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
-
-      const container = document.getElementById('catalogPropertiesGrid');
-      if (!list.length) {
-        container.innerHTML = emptyBox('Novidades em breve', 'Estamos preparando novos imóveis para a nossa carteira.');
-        return;
-      }
-
-      container.innerHTML = list
-        .map(
-          (p) => `
-        <article class="panel-slate rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative h-44 bg-black/50 ph-host">
-              ${photoStrip(p)}${shareBtn(p, 'top-3 right-3')}
-              <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,10,16,0.2) 0%, rgba(7,10,16,0.88) 100%);"></div>
-              <div class="absolute top-3 left-3">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-black/65 text-[#e3b074]">
-                  ${esc(p.city)} &bull; ${esc(p.neighborhood)}
-                </span>
-              </div>
-              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
-                <span class="text-lg font-bold text-[#e3b074] shrink-0">${displayPrice(p)}</span>
-                <span class="text-xs text-[#f7f6f2]/80">${esc(p.type)}</span>
-              </div>
-            </div>
-
-            <div class="p-5">
-              <h3 class="text-base font-semibold text-[#f7f6f2] leading-snug">${esc(p.title)}</h3>
-              <p class="text-xs font-light text-[#9aa5b6] mt-1.5 leading-relaxed">${esc(p.description)}</p>
-
-              <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-xs">
-                <div>
-                  <span class="text-[#9aa5b6] block text-xs">Área</span>
-                  <strong class="text-[#f7f6f2]">${esc(p.area)}</strong>
-                </div>
-                <div>
-                  <span class="text-[#9aa5b6] block text-xs">Perfil</span>
-                  <strong class="text-[#f7f6f2]">${esc(p.roomsLabel)}</strong>
-                </div>
-                <div>
-                  <span class="text-[#9aa5b6] block text-xs">Vagas</span>
-                  <strong class="text-[#f7f6f2]">${esc(p.parking)}</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="px-5 pb-5 flex items-center gap-2">
-            <button
-              type="button"
-              onclick="openPropertyModal('${jsId(p.id)}')"
-              class="flex-1 py-2.5 px-3.5 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer"
-            >
-              Ver ficha
-            </button>
-            <button
-              type="button"
-              onclick="contactProp('${jsId(p.id)}','Catálogo')"
-              class="py-2.5 px-3.5 rounded-full text-xs font-normal text-[#f7f6f2] border border-white/20 hover:border-[#c48b47] transition cursor-pointer"
-            >
-              Falar
-            </button>
-          </div>
-        </article>
-      `
-        )
-        .join('');
-    }
+    function renderCatalogStripRaw() { renderCategories(); }
 
     function openPropertyModal(id) { location.hash = 'imovel-' + id; }
     function openPropertyModalInline(id) {
@@ -1820,7 +1940,6 @@
       document.getElementById('propertyModalBody').innerHTML = `
         <div class="rounded-2xl overflow-hidden mb-5 h-52 sm:h-60 relative bg-black/50 ph-host">
           ${photoStrip(p)}${shareBtn(p, 'top-3 left-3')}
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, transparent 35%, rgba(7,10,16,0.9) 100%);"></div>
           <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-[#f7f6f2]">
             <span>${esc(p.city)} &bull; ${esc(p.neighborhood)} &bull; ${esc(p.zone)}</span>
             <span class="px-3 py-1 rounded-full bg-[#c48b47] text-[#12100d] font-semibold">${esc(p.type)}</span>
@@ -1829,26 +1948,9 @@
 
         <h3 class="font-editorial text-3xl font-semibold text-[#f7f6f2]">${esc(p.title)}</h3>
         <div class="text-2xl font-bold text-[#d49652] mt-1">${displayPrice(p)}</div>
-        <p class="text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">${esc(p.description)}</p>
+        ${updatedLabel(p) ? `<div class="lx-updated">${updatedLabel(p)}</div>` : ''}
+        <p class="lx-desc text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">${esc(p.description)}</p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 text-xs">
-          <div class="p-3 rounded-xl bg-black/35 border border-white/10">
-            <span class="text-[#9aa5b6] block">Área</span>
-            <strong class="text-sm text-[#f7f6f2]">${esc(p.area)}</strong>
-          </div>
-          <div class="p-3 rounded-xl bg-black/35 border border-white/10">
-            <span class="text-[#9aa5b6] block">Dormitórios</span>
-            <strong class="text-sm text-[#f7f6f2]">${esc(p.roomsLabel)}</strong>
-          </div>
-          <div class="p-3 rounded-xl bg-black/35 border border-white/10">
-            <span class="text-[#9aa5b6] block">Condomínio</span>
-            <strong class="text-sm text-[#f7f6f2]">${monthlyLabel(p.condoKnown, p.condo)}</strong>
-          </div>
-          <div class="p-3 rounded-xl bg-black/35 border border-white/10">
-            <span class="text-[#9aa5b6] block">IPTU/mês</span>
-            <strong class="text-sm text-[#f7f6f2]">${formatCurrency(p.iptu)}</strong>
-          </div>
-        </div>
 
         ${propExtrasHtml(p)}
 
@@ -1882,12 +1984,16 @@
 
     function resetCatalogFilters() {
       activeCity = 'ALL';
+      clearExploreFilter();
       document.getElementById('searchPurpose').value = 'Comprar';
       document.getElementById('searchLocation').value = '';
       document.getElementById('filterCity').value = 'ALL';
       document.getElementById('filterType').value = 'ALL';
       document.getElementById('filterRooms').value = '0';
-      syncPriceOptions(); document.getElementById('filterMaxPrice').value = '999999999';
+      document.getElementById('filterVagas').value = '0';
+      document.getElementById('filterFinancing').checked = false;
+      document.getElementById('filterPermuta').checked = false;
+      syncPriceOptions(); document.getElementById('filterMaxPrice').value = '999999999'; document.getElementById('filterMinPrice').value = '0';
 
       document.querySelectorAll('.city-pill').forEach((btn, idx) => {
         btn.className =
@@ -2025,11 +2131,12 @@
       showToast('Busca aplicada aos imóveis.');
     });
 
-    document.getElementById('searchPurpose').addEventListener('change', () => { syncPriceOptions(); renderCatalog(); });
+    document.getElementById('searchPurpose').addEventListener('change', () => { clearExploreFilter(); syncPriceOptions(); renderCatalog(); });
     document.getElementById('searchLocation').addEventListener('input', renderCatalog);
 
     document.querySelectorAll('.city-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
+        clearExploreFilter();
         activeCity = btn.dataset.cityPill;
         document.querySelectorAll('.city-pill').forEach((b) => {
           b.className = 'city-pill px-4 py-2 rounded-full text-xs font-normal text-[#f7f6f2] bg-[#0e131c] border border-white/15 hover:border-[#c48b47] transition cursor-pointer';
@@ -2204,6 +2311,11 @@
     function route() {
       const h = curHash();
       if (h.startsWith('imovel-')) { document.body.dataset.view = 'imovel'; setPageHeading('imovel'); document.getElementById('siteBar').classList.add('solid'); renderImovelPage(h.slice(7)); window.scrollTo(0, 0); return; }
+      const exploreMatch = h.match(/^boutique-(bairro|condominio)-(.+)$/);
+      const categoryMatch = h.match(/^boutique-categoria-(.+)$/);
+      if (exploreMatch) { exploreFilter = { kind: exploreMatch[1], slug: exploreMatch[2] }; categoryFilter = null; }
+      else if (categoryMatch && CATEGORIES.some((c) => c.slug === categoryMatch[1])) { categoryFilter = categoryMatch[1]; exploreFilter = null; }
+      else if (h === 'boutique') clearExploreFilter();
       const view = h === 'guia' || h.startsWith('guia-') ? 'guia' : h === 'boutique' || h.startsWith('boutique-') ? 'boutique' : h === 'privacidade' ? 'privacidade' : (h === 'calculadora' || h === 'bastidores' || h === 'custos') ? 'calculadora' : h === 'regiao' ? 'regiao' : 'home';
       const prev = document.body.dataset.view;
       document.body.dataset.view = view;
@@ -2228,10 +2340,20 @@
       if (b) b.click();
       location.hash = 'boutique';
     }
+    const ORDER_COPY = {
+      'Encomenda': { label: 'O imóvel que você procura (tipo, região, valor)', ph: 'Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão', subject: 'Encomenda de imóvel', wa: 'encomendar um imóvel' },
+      'Venda': { label: 'Seu imóvel (tipo, bairro, valor desejado)', ph: 'Ex: apartamento 3 dormitórios no Anhangabaú, R$ 650 mil', subject: 'Quer vender o imóvel', wa: 'vender o meu imóvel' },
+      'Locação': { label: 'Seu imóvel (tipo, bairro, valor de locação desejado)', ph: 'Ex: casa 3 dormitórios no Retiro, R$ 3.500/mês', subject: 'Quer alugar o imóvel', wa: 'alugar o meu imóvel' },
+      'Administração': { label: 'Seu imóvel (tipo, bairro, situação atual da locação)', ph: 'Ex: apartamento alugado no Anhangabaú, contrato vencendo em março', subject: 'Quer administração de locação', wa: 'falar sobre administração da minha locação' }
+    };
+    function presetOrder(tipo) {
+      const sel = document.getElementById('orderType');
+      if (sel && ORDER_COPY[tipo]) { sel.value = tipo; sel.dispatchEvent(new Event('change')); }
+    }
     document.getElementById('orderType').addEventListener('change', (e) => {
-      const venda = e.target.value === 'Venda';
-      document.getElementById('orderDetailsLabel').textContent = venda ? 'Seu imóvel (tipo, bairro, valor desejado)' : 'O imóvel que você procura (tipo, região, valor)';
-      document.getElementById('orderDetails').placeholder = venda ? 'Ex: apartamento 3 dormitórios no Anhangabaú, R$ 650 mil' : 'Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão';
+      const copy = ORDER_COPY[e.target.value] || ORDER_COPY['Encomenda'];
+      document.getElementById('orderDetailsLabel').textContent = copy.label;
+      document.getElementById('orderDetails').placeholder = copy.ph;
     });
     window.__orderOpenedAt = Date.now();
     document.getElementById('orderForm').addEventListener('focusin', () => { if (!window.__orderTouchedAt) window.__orderTouchedAt = Date.now(); });
@@ -2242,11 +2364,12 @@
       const phone = document.getElementById('orderPhone').value.trim();
       const details = document.getElementById('orderDetails').value.trim();
       const origin = `Formulário • ${tipo}`;
+      const copy = ORDER_COPY[tipo] || ORDER_COPY['Encomenda'];
       if (!leadSpam('orderWebsite', window.__orderTouchedAt || window.__orderOpenedAt)) {
-        sbSendLead({ name, phone, message: details, origin, subject: tipo === 'Venda' ? 'Quer vender o imóvel' : 'Encomenda de imóvel', consent: true });
+        sbSendLead({ name, phone, message: details, origin, subject: copy.subject, consent: true });
         registerLead({ name, phone, message: details, origin, subject: tipo });
       }
-      const waOrder = siteWaUrl(`Olá! Quero ${tipo === 'Venda' ? 'vender o meu imóvel' : 'encomendar um imóvel'}.\nNome: ${name}\nWhatsApp: ${phone}\n${details}`);
+      const waOrder = siteWaUrl(`Olá! Quero ${copy.wa}.\nNome: ${name}\nWhatsApp: ${phone}\n${details}`);
       e.target.reset(); window.__orderTouchedAt = 0;
       window.open(waOrder, '_blank', 'noopener');
       showToast('Abrindo o WhatsApp para você enviar o pedido.');
@@ -2265,17 +2388,21 @@
     let pfPhotos = [], pfEditingId = null;
     const itens = (n) => (n === 1 ? 'Falta 1 item' : `Faltam ${n} itens`);
 
-    function isPublic(p) { return (!p.status || p.status === 'Disponível' || p.status === 'Reservado' || p.status === 'Em negociação') && p.pub !== false && !p.hidden; }
+    // "Ativo" e o status dos imoveis importados no banco: publicavel como "Disponível".
+    // isPublic e o gate unico de catalogo, busca, destaques, ficha, snapshot e publicacao.
+    const PUBLIC_STATUS = ['', 'Disponível', 'Ativo', 'Reservado', 'Em negociação'];
+    function isPublic(p) { return PUBLIC_STATUS.includes(String(p.status || '').trim()) && p.pub !== false && !p.hidden; }
     const byPriority = (a, b) => (b.priority || 0) - (a.priority || 0);
     function syncBadge(p) {
       if (p.baseBadge === undefined) p.baseBadge = p.badge || 'Disponível';
       p.badge = p.status === 'Em negociação' || p.status === 'Reservado' ? p.status : p.oportunidade ? 'Oportunidade' : p.launch ? 'Lançamento' : p.exclusive ? 'Exclusivo' : p.novidade ? 'Novidade' : p.featured && p.baseBadge === 'Disponível' ? 'Destaque' : p.baseBadge;
     }
-    function refreshPublic() { normalizeProperties(propertiesList); renderCarousel(); renderFeatured(); renderCatalog(); updateStructuredData(); }
+    function refreshPublic() { normalizeProperties(propertiesList); renderCarousel(); renderFeatured(); renderCatalog(); renderExplore(); syncConditionalFilters(); updateStructuredData(); }
 
     const numOrNull = (v) => { if (v === '' || v == null) return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
     function normalizeProperty(p) {
       if (!p || typeof p !== 'object') return p;
+      if (String(p.status || '').trim().toLowerCase() === 'ativo') p.status = 'Disponível';
       const isGalpao = String(p.id || '').toUpperCase() === 'IMV-101';
       if (isGalpao) {
         // Migração segura do cadastro antigo: corrige somente campos conhecidos/ausentes,
@@ -2308,6 +2435,8 @@
       if (p.totalArea) p.area = `${p.totalArea.toLocaleString('pt-BR')} m²`;
       if (p.vagas && !p.parking) p.parking = `${p.vagas} vaga${p.vagas > 1 ? 's' : ''}`;
       if (p.type === 'Galpão' && p.bathrooms) p.roomsLabel = `${p.bathrooms} banheiro${p.bathrooms > 1 ? 's' : ''}`;
+      if (p.permuta && !(p.barter && p.barter.accepts)) p.barter = { accepts: String(p.permuta), types: (p.barter && p.barter.types) || [] };
+      syncBadge(p);
       return p;
     }
     function normalizeProperties(list) { return (list || []).map(normalizeProperty); }
@@ -2336,6 +2465,9 @@
           matricula: cur.matricula !== undefined ? cur.matricula : inc.matricula,
           iptuReg: cur.iptuReg !== undefined ? cur.iptuReg : inc.iptuReg,
           videos: cur.videos !== undefined ? cur.videos : inc.videos,
+          condoName: cur.condoName !== undefined ? cur.condoName : inc.condoName,
+          createdAt: cur.createdAt !== undefined ? cur.createdAt : inc.createdAt,
+          updatedAt: cur.updatedAt !== undefined ? cur.updatedAt : inc.updatedAt,
           commissionEst: cur.commissionEst !== undefined ? cur.commissionEst : inc.commissionEst,
           commissionPct: cur.commissionPct !== undefined ? cur.commissionPct : inc.commissionPct,
           demo: cur.demo === true || inc.demo === true,
@@ -2347,6 +2479,21 @@
     const isRent = (p) => p.finalidade === 'Locação' || p.purpose === 'Alugar';
     const displayPrice = (p) => formatCurrency(isRent(p) ? (p.rent || p.price) : p.price) + (isRent(p) ? '/mês' : '');
     const monthlyLabel = (known, value) => known ? formatCurrency(value || 0) + '/mês' : 'A confirmar';
+    // Preco do m2 calculado do preco e da area validos do cadastro (nunca inventado).
+    function pricePerM2(p) {
+      const price = isRent(p) ? (p.rent || p.price || 0) : (p.price || 0);
+      const area = /terreno|área|lote/i.test(p.type || '') ? (p.lotArea || p.totalArea || p.builtArea) : (p.builtArea || p.totalArea || p.lotArea);
+      if (!(price > 0) || !(area > 0)) return null;
+      return { value: Math.round(price / area), area };
+    }
+    // "Atualizado em" so com data real do cadastro; sem data, omite.
+    function updatedLabel(p) {
+      const raw = p.updatedAt || p.createdAt;
+      if (!raw) return '';
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) return '';
+      return `${p.updatedAt ? 'Atualizado' : 'Publicado'} em ${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
+    }
     const shortText = (t, n = 180) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n - 1).trim() + '…' : x; };
     function propertyFacts(p, detailed = false) {
       normalizeProperty(p);
@@ -2361,6 +2508,8 @@
       if (p.vagas || p.parking) facts.push(['Vagas', p.parking || `${p.vagas} vagas`]);
       if (p.ceilingHeight) facts.push(['Pé-direito', `${String(p.ceilingHeight).replace('.', ',')} m`]);
       if (detailed) {
+        const m2 = pricePerM2(p);
+        if (m2) facts.push([isRent(p) ? 'Aluguel por m²' : 'Preço do m²', `${formatCurrency(m2.value)}/m²`]);
         facts.push(['Condomínio', monthlyLabel(p.condoKnown, p.condo)]);
         facts.push(['IPTU', monthlyLabel(p.iptuKnown, p.iptu)]);
       }
@@ -2417,7 +2566,7 @@
           pfField('logradouro', 'Endereço (rua/avenida) *', pfIn('logradouro'), 'interno') +
           pfField('numero', 'Número *', pfIn('numero'), 'interno') +
           pfField('complemento', 'Complemento', pfIn('complemento', 'text', 'Bloco, apto, lote, quadra'), 'interno') +
-          pfField('condominio', 'Condomínio (nome)', pfIn('condominio'), 'interno') +
+          pfField('condominio', 'Condomínio (nome)', pfIn('condominio'), 'aparece no site') +
           pfField('torre', 'Torre ou bloco', pfIn('torre'), 'interno') +
           pfField('unidade', 'Número da unidade', pfIn('unidade'), 'interno') +
           pfField('setor', 'Setor no guia', pfSel('setor', ['Centro', 'Bairros Residenciais', 'Condomínios', 'Comercial', 'Áreas Afastadas']))) +
@@ -2619,6 +2768,8 @@
         realityNote: (prev && prev.realityNote) || 'Inclua condomínio e IPTU mensais na conta final antes de decidir.',
         nearby: (prev && prev.nearby) || []
       });
+      item.createdAt = (prev && prev.createdAt) || item.createdAt || new Date().toISOString();
+      item.updatedAt = new Date().toISOString();
       if (item.status === 'Vendido' && !(prev && prev.status === 'Vendido')) item.soldAt = new Date().toISOString();
       normalizeProperty(item); syncBadge(item);
       if (prev) Object.assign(prev, item); else propertiesList.unshift(item);
@@ -2630,13 +2781,13 @@
     function setPropertyStatus(id, v) {
       if (roleBlock('publish')) { renderOpsProperties(); return; }
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
-      p.status = v; if (v === 'Vendido') p.soldAt = new Date().toISOString(); syncBadge(p); refreshPublic(); renderWorkspace(); persist();
+      p.status = v; p.updatedAt = new Date().toISOString(); if (v === 'Vendido') p.soldAt = new Date().toISOString(); syncBadge(p); refreshPublic(); renderWorkspace(); persist();
       showToast(`${id}: ${v}.${isPublic(p) ? '' : ' Removido do site.'}`);
     }
     function toggleFlag(id, k) {
       if (roleBlock('publish')) return;
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
-      p[k] = !p[k]; syncBadge(p); refreshPublic(); renderWorkspace(); persist();
+      p[k] = !p[k]; p.updatedAt = new Date().toISOString(); syncBadge(p); refreshPublic(); renderWorkspace(); persist();
     }
     function renderOpsProperties() {
       const box = document.getElementById('opsPropertiesList'); if (!box) return;
@@ -2673,13 +2824,18 @@
     function photoStrip(p, lb, opts = {}) {
       return photoStripBase(p, lb, opts) + (p.videos && p.videos.length ? '<span class="absolute bottom-12 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">&#9654; Vídeo</span>' : '');
     }
+    function photoAlt(p, i = 0, total = 1) {
+      const where = [p.neighborhood, p.city].filter(Boolean).join(', ');
+      const base = `${p.type || 'Imóvel'}${where ? ` em ${where}` : ''} — ${shortText(p.title, 90)}`;
+      return total > 1 ? `Foto ${i + 1} de ${total}: ${base}` : base;
+    }
     function photoStripBase(p, lb, opts = {}) {
       const ph = (p.photos && p.photos.length ? p.photos : [p.photo]).map(safeUrl).filter(Boolean);
       if (!ph.length) ph.push('/assets/images/hero-aerial-sunset.webp');
       const loading = opts.eager ? 'eager' : 'lazy', priority = opts.eager ? ' fetchpriority="high"' : '';
-      if (ph.length < 2) return `<img src="${ph[0]}" alt="${esc(p.title)}" loading="${loading}"${priority} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover"${lb ? ` onclick="openLightbox('${jsId(p.id)}',0)" style="cursor:zoom-in"` : ''} />`;
+      if (ph.length < 2) return `<img src="${ph[0]}" alt="${esc(photoAlt(p, 0, 1))}" loading="${loading}"${priority} decoding="async" onerror="this.onerror=null;this.src=this.src.replace('.webp','.jpg')" class="w-full h-full object-cover"${lb ? ` onclick="openLightbox('${jsId(p.id)}',0)" style="cursor:zoom-in"` : ''} />`;
       const arrow = (d, pos, ch) => `<button type="button" aria-label="${d < 0 ? 'Foto anterior' : 'Próxima foto'}" onclick="pstripStep(this,${d})" class="absolute ${pos} top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 text-[#f7f6f2] hidden sm:flex items-center justify-center cursor-pointer" style="z-index:5">${ch}</button>`;
-      return `<div class="pstrip absolute inset-0 flex overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none">${ph.map((src, i) => `<img src="${src}" alt="${esc(p.title)} — foto ${i + 1}" loading="${i === 0 ? loading : 'lazy'}"${i === 0 ? priority : ''} decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\.webp($|\?)/,'.jpg$1')" class="w-full h-full object-cover shrink-0"${lb ? ` onclick="openLightbox('${jsId(p.id)}',${i})"` : ''} style="scroll-snap-align:center${lb ? ';cursor:zoom-in' : ''}">`).join('')}</div>${arrow(-1, 'left-2', '&lsaquo;')}${arrow(1, 'right-2', '&rsaquo;')}<span class="ph-count absolute ${opts.countClass || 'bottom-12'} left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">1/${ph.length}</span>`;
+      return `<div class="pstrip absolute inset-0 flex overflow-x-auto" style="scroll-snap-type:x mandatory;scrollbar-width:none">${ph.map((src, i) => `<img src="${src}" alt="${esc(photoAlt(p, i, ph.length))}" loading="${i === 0 ? loading : 'lazy'}"${i === 0 ? priority : ''} decoding="async" onerror="this.onerror=null;this.src=this.src.replace('.webp','.jpg')" class="w-full h-full object-cover shrink-0"${lb ? ` onclick="openLightbox('${jsId(p.id)}',${i})"` : ''} style="scroll-snap-align:center${lb ? ';cursor:zoom-in' : ''}">`).join('')}</div>${arrow(-1, 'left-2', '&lsaquo;')}${arrow(1, 'right-2', '&rsaquo;')}<span class="ph-count absolute ${opts.countClass || 'bottom-12'} left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/65 text-[11px] text-[#f7f6f2]" style="z-index:5">1/${ph.length}</span>`;
     }
     function pstripStep(btn, d) { const st = btn.parentElement.querySelector('.pstrip'); st.scrollBy({ left: d * st.clientWidth, behavior: 'smooth' }); }
     document.addEventListener('scroll', (e) => {
@@ -2809,7 +2965,7 @@
 
     // ===== CARROSSÉIS EM LOOP INFINITO (direções alternadas) =====
     // Imóveis disponíveis corre para a esquerda.
-    const LOOP_DIR = { catalogPropertiesGrid: 1, guideFeaturedRow: 1 }, LOOP_SPEED = 45;
+    const LOOP_DIR = { guideFeaturedRow: 1, 'catRow-apartamentos-e-casas': 1, 'catRow-terrenos': -1, 'catRow-area-industrial-e-galpao': 1, 'catRow-aluguel': -1 }, LOOP_SPEED = 45;
     const LOOP_VIEW = { guideFeaturedRow: 'guia' };
     let loopPaused = false;
     function setupLoop(id, force) {
@@ -2880,55 +3036,82 @@
     }
     function renderFeatured() { renderFeaturedRaw(); const r = document.getElementById('featuredPropertiesGrid'); if (!r) return; if (r.querySelector('article')) setupLoop('featuredPropertiesGrid', true); else r._setW = 0; }
     function renderCatalog() {
+      renderExplore(); syncConditionalFilters();
       renderBoutique();
       const list = noveltyList();
-      const publicCount = propertiesList.filter(isPublic).length; document.getElementById('catalogCounter').textContent = `${publicCount} ${publicCount === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}`;
-      const sig = JSON.stringify(list.map((p) => [p.id, p.title, p.price, p.badge, p.description, p.city, p.neighborhood, p.type, p.area, p.roomsLabel, p.parking, p.commissionEst, (p.photos || []).length, (p.photo || '').length]));
+      const publicCount = propertiesList.filter(isPublic).length; const counterEl = document.getElementById('catalogCounter'); if (counterEl) counterEl.textContent = `${publicCount} ${publicCount === 1 ? 'imóvel disponível' : 'imóveis disponíveis'}`;
+      const sig = JSON.stringify(propertiesList.filter(isPublic).map((p) => [p.id, p.title, p.price, p.rent, p.city, p.neighborhood, p.type, p.finalidade, (p.photos || []).length, (p.photo || '').length]));
       if (sig === window._catSig) return;
-      window._catSig = sig; renderCatalogStripRaw(); const cr = document.getElementById('catalogPropertiesGrid'); if (cr.querySelector('article')) setupLoop('catalogPropertiesGrid', true); else cr._setW = 0;
+      window._catSig = sig; renderCategories();
     }
     function contactProp(id, origem) {
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
       openContactSheet({ origem: `${origem} • ${p.id}`, assunto: p.title, commissionEst: p.commissionEst });
     }
-    const BQ_MAP = [['loc', 'searchLocation'], ['purpose', 'searchPurpose'], ['type', 'filterType'], ['rooms', 'filterRooms'], ['price', 'filterMaxPrice']];
+    const BQ_MAP = [['loc', 'searchLocation'], ['purpose', 'searchPurpose'], ['type', 'filterType'], ['rooms', 'filterRooms'], ['vagas', 'filterVagas'], ['minprice', 'filterMinPrice'], ['price', 'filterMaxPrice']];
     function bqPull() {
       BQ_MAP.forEach(([a, b]) => { const e = document.getElementById('bq_' + a), h = document.getElementById(b); if (e && h && e.value !== h.value) e.value = h.value; });
+      [['bq_financing', 'filterFinancing'], ['bq_permuta', 'filterPermuta']].forEach(([a, b]) => {
+        const e = document.getElementById(a), h = document.getElementById(b);
+        if (e && h) e.checked = h.checked;
+      });
     }
-    function bqPush() { BQ_MAP.forEach(([a, b]) => { document.getElementById(b).value = document.getElementById('bq_' + a).value; }); syncPriceOptions(); document.getElementById('bq_price').value = document.getElementById('filterMaxPrice').value; renderCatalog(); }
+    function bqPush(ev) {
+      if (ev && ev.target && ev.target.id === 'bq_purpose') clearExploreFilter();
+      BQ_MAP.forEach(([a, b]) => { document.getElementById(b).value = document.getElementById('bq_' + a).value; });
+      document.getElementById('filterFinancing').checked = document.getElementById('bq_financing').checked;
+      document.getElementById('filterPermuta').checked = document.getElementById('bq_permuta').checked;
+      syncPriceOptions();
+      document.getElementById('bq_price').value = document.getElementById('filterMaxPrice').value;
+      document.getElementById('bq_minprice').value = document.getElementById('filterMinPrice').value;
+      renderCatalog();
+    }
     BQ_MAP.forEach(([a, b]) => {
       const e = document.getElementById('bq_' + a);
       if (e.tagName === 'SELECT') e.innerHTML = document.getElementById(b).innerHTML;
       e.addEventListener(e.tagName === 'SELECT' ? 'change' : 'input', bqPush);
     });
+    ['bq_financing', 'bq_permuta'].forEach((id) => document.getElementById(id).addEventListener('change', bqPush));
+    function activeFilterCount() {
+      const v = (id) => (document.getElementById(id) || {}).value;
+      let n = 0;
+      if (exploreFilter) n++;
+      if (categoryFilter) n++;
+      if (activeCity !== 'ALL') n++;
+      if (v('searchPurpose') && v('searchPurpose') !== 'Comprar') n++;
+      if (String(v('searchLocation') || '').trim()) n++;
+      if (v('filterCity') && v('filterCity') !== 'ALL') n++;
+      if (v('filterType') && v('filterType') !== 'ALL') n++;
+      if (Number(v('filterRooms')) > 0) n++;
+      if (Number(v('filterVagas')) > 0) n++;
+      if (Number(v('filterMinPrice')) > 0) n++;
+      if (Number(v('filterMaxPrice')) < 999999999) n++;
+      if ((document.getElementById('filterFinancing') || {}).checked) n++;
+      if ((document.getElementById('filterPermuta') || {}).checked) n++;
+      if (bqFavOnly) n++;
+      return n;
+    }
     function renderBoutique() {
       const box = document.getElementById('boutiqueList'); if (!box) return;
       bqPull(); updateFavCount();
       if (!propertiesList.some(isPublic)) { box.innerHTML = emptyBox('Em breve, novos imóveis', 'A nossa carteira está sendo atualizada. Fale com a gente para receber as novidades.'); document.getElementById('bqCounter').textContent = ''; return; }
-      const list = getFilteredProperties().filter((p) => p.inBoutique !== false && (!bqFavOnly || isFav(p.id))).sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      const list = getFilteredProperties().filter((p) => (categoryFilter || p.inBoutique !== false) && (!bqFavOnly || isFav(p.id))).sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       document.getElementById('bqCounter').textContent = `${list.length} ${list.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
-      box.innerHTML = list.map((p) => `
-        <article class="panel-slate rounded-2xl overflow-hidden flex flex-col sm:flex-row">
-          <div class="relative ph-host h-56 sm:h-auto sm:w-80 shrink-0 bg-black/50">
-            ${photoStrip(p)}${shareBtn(p, 'top-3 right-3')}
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase bg-black/65 text-[#e3b074] border border-[#c48b47]/35">${esc(p.badge)}</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <div class="text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">${esc(p.type)} &bull; ${esc(p.city)} &bull; ${esc(p.neighborhood)}</div>
-              <h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2] mt-1 leading-snug">${esc(p.title)}</h3>
-              <p class="text-sm font-light text-[#9aa5b6] mt-1.5 leading-relaxed line-clamp-2">${esc(p.description)}</p>
-              <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6] mt-3">${propertyFacts(p).slice(0,4).map(([l,v]) => `<span><b class="text-[#f7f6f2]">${esc(v)}</b>${normTxt(v).includes(normTxt(l).replace(/s$/, '')) ? '' : ' ' + esc(l.toLowerCase())}</span>`).join("")}</div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="text-xl font-bold text-[#e3b074]">${displayPrice(p)}</span>
-              <div class="flex gap-2">
-                <button type="button" onclick="openPropertyModal('${jsId(p.id)}')" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Ver detalhes</button>
-                <button type="button" onclick="contactProp('${jsId(p.id)}','Imóveis')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Contato</button>
-              </div>
-            </div>
-          </div>
-        </article>`).join('') || `
+      window.__bqFilterCount = activeFilterCount(); bqToggleLabel();
+      const activeBox = document.getElementById('bqExploreActive');
+      if (activeBox) {
+        if (categoryFilter) {
+          const cat = CATEGORIES.find((c) => c.slug === categoryFilter);
+          activeBox.hidden = false;
+          activeBox.innerHTML = `<span class="lx-active-filter">Mostrando: <b>${esc(cat ? cat.label : categoryFilter)}</b><button type="button" onclick="resetCatalogFilters()">Limpar filtros</button></span>`;
+        } else if (exploreFilter) {
+          const match = propertiesList.filter(isPublic).find((x) => lxSlug(exploreFilter.kind === 'condominio' ? x.condoName : x.neighborhood) === exploreFilter.slug);
+          const name = match ? (exploreFilter.kind === 'condominio' ? match.condoName : match.neighborhood) : exploreFilter.slug.replace(/-/g, ' ');
+          activeBox.hidden = false;
+          activeBox.innerHTML = `<span class="lx-active-filter">Mostrando: <b>${esc(exploreFilter.kind === 'condominio' ? 'Condomínio ' : 'Bairro ')}${esc(name)}</b><button type="button" onclick="resetCatalogFilters()">Limpar filtros</button></span>`;
+        } else { activeBox.hidden = true; activeBox.innerHTML = ''; }
+      }
+      box.innerHTML = list.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map((p) => cleanCard(p).replace('lx-clean-card ', '')).join('')}</div>` : `
         <div class="panel-slate rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-[#f7f6f2]">Nenhum imóvel encontrado com os filtros selecionados.</p><p class="text-xs text-[#9aa5b6] mt-1">Ajuste a busca ou toque em “Limpar”.</p></div>`;
     }
     // ===== FASE 1 · DEMONSTRAÇÃO LOCAL, PROPRIETÁRIOS, DOCUMENTOS E DECLARAÇÃO DE VENDA =====
@@ -3022,13 +3205,30 @@
         : (safeUrl(v.url) ? `<video controls playsinline preload="none" src="${esc(safeUrl(v.url))}" class="${box} rounded-2xl bg-black object-contain"></video>` : '');
       return `<div>${body}${v.title || v.desc ? `<div class="mt-2 text-xs"><b class="text-[#f7f6f2]">${esc(v.title)}</b>${v.desc ? `<div class="text-[#9aa5b6] font-light">${esc(v.desc)}</div>` : ''}</div>` : ''}</div>`;
     }
+    function characteristicsList(p) {
+      const items = [], s = (n) => (n > 1 ? 's' : '');
+      if (p.type) items.push(p.type + (p.categoria && normTxt(p.categoria) !== normTxt(p.type) ? ` · ${p.categoria}` : ''));
+      if (p.finalidade) items.push(p.finalidade === 'Locação' ? 'Para locação' : p.finalidade === 'Venda e locação' ? 'Para venda ou locação' : 'Para venda');
+      if (p.condoName) items.push(`Condomínio ${p.condoName}`);
+      if (p.neighborhood || p.city) items.push([p.neighborhood, p.city].filter(Boolean).join(', '));
+      const dorms = p.dorms || p.roomsCount;
+      if (dorms) items.push(`${dorms} quarto${s(dorms)}${p.suites ? `, sendo ${p.suites} suíte${s(p.suites)}` : ''}`);
+      if (p.bathrooms) items.push(`${p.bathrooms} banheiro${s(p.bathrooms)}`);
+      if (p.parkCovered) items.push(`${p.parkCovered} vaga${s(p.parkCovered)} coberta${s(p.parkCovered)}`);
+      if (p.parkOpen) items.push(`${p.parkOpen} vaga${s(p.parkOpen)} descoberta${s(p.parkOpen)}`);
+      if (!p.parkCovered && !p.parkOpen && propVagas(p)) items.push(`${propVagas(p)} vaga${s(propVagas(p))} de garagem`);
+      if (p.floor) items.push(`${p.floor}º andar`);
+      if (p.ceilingHeight) items.push(`Pé-direito de ${String(p.ceilingHeight).replace('.', ',')} m`);
+      (p.view || []).forEach((v) => items.push(v));
+      (p.sun || []).forEach((v) => items.push(v));
+      if (p.financing) items.push(p.financing === 'Sim' ? 'Aceita financiamento' : 'Não aceita financiamento');
+      const perm = propPermuta(p);
+      if (perm) items.push(perm === 'Sim' ? 'Aceita permuta' + (p.barter && p.barter.types && p.barter.types.length ? ` (${p.barter.types.join(', ').toLowerCase()})` : '') : 'Não aceita permuta');
+      return items;
+    }
     function propExtrasHtml(p) {
-      const chips = [], s = (n) => (n > 1 ? 's' : '');
-      if (p.floor) chips.push(`${p.floor}º andar`);
-      (p.view || []).forEach((v) => chips.push(v)); (p.sun || []).forEach((v) => chips.push(v));
-      if (p.parkCovered) chips.push(`${p.parkCovered} vaga${s(p.parkCovered)} coberta${s(p.parkCovered)}`);
-      if (p.parkOpen) chips.push(`${p.parkOpen} vaga${s(p.parkOpen)} descoberta${s(p.parkOpen)}`);
-      let h = chips.length ? `<div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Características</div><div class="flex flex-wrap gap-2">${chips.map((c) => `<span class="px-3 py-1.5 rounded-full text-xs bg-black/40 border border-white/15 text-[#f7f6f2]/85">${esc(c)}</span>`).join('')}</div>${p.lightNotes ? `<p class="text-xs font-light text-[#9aa5b6] mt-2">${esc(p.lightNotes)}</p>` : ''}</div>` : '';
+      const items = characteristicsList(p);
+      let h = items.length ? `<div class="mt-6"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2] mb-2">Características</h3><ul class="lx-char-list">${items.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${p.lightNotes ? `<p class="text-xs font-light text-[#9aa5b6] mt-3">${esc(p.lightNotes)}</p>` : ''}</div>` : '';
       const vids = (p.videos || []).slice().sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0));
       if (vids.length) h += `<div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Vídeos</div><div class="space-y-4">${vids.map(videoBlock).join('')}</div></div>`;
       return h;
@@ -3979,12 +4179,14 @@
     const lbEl = () => document.getElementById('lbImg');
     function lbApply() { lbEl().style.transform = `translate(calc(-50% + ${LB.x}px), calc(-50% + ${LB.y}px)) scale(${LB.s})`; }
     function lbShow() {
-      LB.s = 1; LB.x = 0; LB.y = 0; lbEl().src = LB.list[LB.i]; lbApply();
+      LB.s = 1; LB.x = 0; LB.y = 0; lbEl().src = LB.list[LB.i];
+      if (LB.prop) lbEl().alt = photoAlt(LB.prop, LB.i, LB.list.length);
+      lbApply();
       document.getElementById('lbCount').textContent = `${LB.i + 1} / ${LB.list.length}`;
     }
     function openLightbox(id, i) {
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
-      LB.list = (p.photos && p.photos.length ? p.photos : [p.photo]).map(safeUrl).filter(Boolean); LB.i = Math.min(i || 0, Math.max(0, LB.list.length - 1)); lbEl().alt = p.title || '';
+      LB.list = (p.photos && p.photos.length ? p.photos : [p.photo]).map(safeUrl).filter(Boolean); LB.i = Math.min(i || 0, Math.max(0, LB.list.length - 1)); LB.prop = p; lbEl().alt = photoAlt(p, LB.i, LB.list.length);
       document.getElementById('lightbox').classList.remove('hidden'); document.body.style.overflow = 'hidden'; lbShow();
     }
     function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); document.body.style.overflow = ''; }
@@ -4103,14 +4305,14 @@
         <div class="mt-6 text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">Ref. ${esc(p.id)} &bull; ${esc(p.type)} &bull; ${esc(p.neighborhood)}, ${esc(p.city)}</div>
         <h1 class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight mt-2">${esc(p.title)}</h1>
         <div class="text-3xl font-bold text-[#e3b074] mt-2">${displayPrice(p)}</div>
+        ${updatedLabel(p) ? `<div class="lx-updated">${updatedLabel(p)} &bull; Ref. ${esc(p.id)}</div>` : ''}
         <div class="relative ph-host mt-6 rounded-3xl overflow-hidden bg-black/50 h-[260px] sm:h-[440px]">${photoStrip(p, true, { eager: true, countClass: 'bottom-3' })}${shareBtn(p, 'top-3 right-3')}</div>
-        ${ph.length > 1 ? `<div class="flex gap-2 overflow-x-auto mt-3 pb-1">${ph.map((src, i) => `<button type="button" onclick="openLightbox('${jsId(p.id)}',${i})" aria-label="Ver foto ${i + 1} em tela cheia" class="shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 hover:border-[#c48b47] cursor-pointer"><img src="${esc(safeUrl(src))}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
+        ${ph.length > 1 ? `<div class="flex gap-2 overflow-x-auto mt-3 pb-1">${ph.map((src, i) => `<button type="button" onclick="openLightbox('${jsId(p.id)}',${i})" aria-label="Ver foto ${i + 1} em tela cheia" class="shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 hover:border-[#c48b47] cursor-pointer"><img src="${esc(safeUrl(src))}" alt="${esc(photoAlt(p, i, ph.length))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
         <button type="button" onclick="openLightbox('${jsId(p.id)}',0)" class="mt-3 text-xs text-[#e3b074] underline cursor-pointer">Ver ${ph.length === 1 ? 'a foto' : `as ${ph.length} fotos`} em tela cheia</button>
         <p class="text-sm sm:text-base font-light text-[#9aa5b6] mt-6 leading-relaxed max-w-3xl">${esc(p.description)}</p>
         <div class="fact-grid mt-6">${factsHtml(p, true)}</div>
         ${isRent(p) ? `<div class="mt-4 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35 text-sm text-[#f7f6f2]/90"><b class="text-[#e3b074]">Custo mensal conhecido:</b> ${formatCurrency((p.rent || p.price || 0) + (p.condoKnown ? p.condo || 0 : 0) + (p.iptuKnown ? p.iptu || 0 : 0))}/mês <span class="text-[#9aa5b6]">(locação${p.condoKnown ? ' + condomínio' : ''}${p.iptuKnown ? ' + IPTU' : ''}${(!p.condoKnown || !p.iptuKnown) ? '; itens a confirmar não entram na soma' : ''})</span></div>` : ''}
         ${propExtrasHtml(p)}
-        ${cond.length ? `<div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Condições</div><div class="flex flex-wrap gap-2">${cond.map(chip).join('')}</div></div>` : ''}
         ${p.realityNote ? `<div class="mt-5 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35"><div class="text-xs font-semibold uppercase tracking-wider text-[#e3b074]">Leitura honesta do processo</div><p class="text-sm font-light text-[#f7f6f2]/90 mt-1">${esc(p.realityNote)}</p></div>` : ''}
         ${(p.nearby || []).length ? `<div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Por perto na rotina</div><div class="flex flex-wrap gap-2">${p.nearby.map(chip).join('')}</div></div>` : ''}
         <div class="mt-8 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -4119,7 +4321,7 @@
           <button type="button" onclick="shareProperty('${jsId(p.id)}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
           <button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
         </div>
-        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(x.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${formatCurrency(x.price)}</div></div></a>`).join('')}</div>` : ''}`;
+        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${formatCurrency(x.price)}</div></div></a>`).join('')}</div>` : ''}`;
       const d = shortText(`${p.type} em ${p.neighborhood}, ${p.city} por ${displayPrice(p)}. ${p.description || ''}`, 155);
       setSeo(`${p.title} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
       const ld = document.getElementById('ldListings');
@@ -4414,14 +4616,14 @@
     function renderDashboard() {
       const box = document.getElementById('dashBody'); if (!box) return; crmLeads.forEach(normClient); prExpire();
       const days = dashPeriod === 'all' ? null : Number(dashPeriod), cut = days ? Date.now() - days * 864e5 : 0, inP = (iso) => !days || (iso && Date.parse(iso) >= cut), inPd = (s) => !days || (s && Date.parse(s + 'T12:00:00') >= cut);
-      const st = (p) => p.status || 'Disponível', props = propertiesList, live = props.filter((p) => st(p) === 'Disponível' || st(p) === 'Em negociação'), sold = props.filter((p) => st(p) === 'Vendido');
+      const st = (p) => p.status || 'Disponível', props = propertiesList, live = props.filter((p) => st(p) === 'Disponível' || st(p) === 'Ativo' || st(p) === 'Em negociação'), sold = props.filter((p) => st(p) === 'Vendido');
       const cl = crmLeads, act = cl.filter((c) => c.stageId < 11), won = cl.filter((c) => c.stageId === 11 || c.stageId === 12), created = cl.filter((c) => inP(c.createdAt)), wonP = won.filter((c) => inP(c.stageAt));
       const conv = created.length ? Math.round((created.filter((c) => c.stageId >= 11 && c.stageId <= 12).length / created.length) * 100) : 0;
       const vis = visits.filter((v) => inPd(v.date)), sum = (a, f) => a.reduce((t, x) => t + (Number(f(x)) || 0), 0), today = ymd(new Date());
       const card = (l, v, sub) => `<div class="rounded-2xl border border-white/10 bg-black/30 p-4"><div class="text-xs text-[#9aa5b6]">${l}</div><div class="text-2xl font-bold text-[#e3b074] mt-1">${v}</div>${sub ? `<div class="text-[11px] text-[#9aa5b6] mt-0.5">${sub}</div>` : ''}</div>`;
       const pend = act.filter((c) => c.returnDate && c.returnDate <= today).sort((a, b) => a.returnDate.localeCompare(b.returnDate)).slice(0, 6), maxC = Math.max(1, ...STAGES.map((n, i) => cl.filter((c) => c.stageId === i + 1).length));
       box.innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        ${card('Imóveis cadastrados', props.length, `${live.filter((p) => st(p) === 'Disponível').length} disponíveis &bull; ${props.filter((p) => st(p) === 'Em negociação').length} em negociação`)}${card('Imóveis vendidos', sold.length, `${props.filter((p) => st(p) === 'Alugado').length} alugados`)}
+        ${card('Imóveis cadastrados', props.length, `${live.filter((p) => st(p) === 'Disponível' || st(p) === 'Ativo').length} disponíveis &bull; ${props.filter((p) => st(p) === 'Em negociação').length} em negociação`)}${card('Imóveis vendidos', sold.length, `${props.filter((p) => st(p) === 'Alugado').length} alugados`)}
         ${card('VGV da carteira', formatCurrency(sum(live, (p) => p.price)))}${card('VGV vendido', formatCurrency(sum(sold.filter((p) => inP(p.soldAt) || !p.soldAt && !days), (p) => p.price)), days ? 'no período' : 'total')}
         ${card('Clientes', cl.length, `${act.length} ativos`)}${card('Novos leads', created.length, 'no período')}${card('Taxa de conversão', conv + '%', 'leads do período que viraram venda')}${card('Atendimentos pendentes', pend.length, 'retornos de hoje ou atrasados')}
         ${card('Visitas agendadas', vis.filter((v) => v.status === 'Agendada' || v.status === 'Confirmada').length, 'no período')}${card('Visitas realizadas', vis.filter((v) => v.status === 'Realizada').length, 'no período')}${card('Propostas em andamento', proposals.filter((x) => PR_RUN.includes(x.status)).length, `${proposals.filter((x) => x.status === 'Aceita').length} aceitas`)}${card('Vendas concluídas', wonP.length, 'no período')}
@@ -4761,9 +4963,11 @@
       finally { SB.busy = false; if (SB.again) { SB.again = false; sbPush(); } }
     }
     // Publicacao por LISTA PERMITIDA: so estes campos vao para a copia publica.
-    // Proprietario (nome/telefone/e-mail/endereco), endereco completo, condominio interno,
-    // torre/unidade, matricula, IPTU contribuinte e comissao NUNCA sao publicados.
-    const PUBLIC_PROP_FIELDS = ['id', 'status', 'finalidade', 'categoria', 'type', 'title', 'description', 'city', 'neighborhood', 'zone', 'purpose', 'lotArea', 'builtArea', 'totalArea', 'area', 'bathrooms', 'ceilingHeight', 'dorms', 'suites', 'vagas', 'parking', 'parkCovered', 'parkOpen', 'roomsCount', 'roomsLabel', 'price', 'rent', 'iptu', 'iptuKnown', 'condo', 'condoKnown', 'photo', 'photos', 'featured', 'oportunidade', 'novidade', 'launch', 'exclusive', 'hidden', 'pub', 'inBoutique', 'inCarousel', 'priority', 'badge', 'baseBadge', 'realityNote', 'nearby', 'floor', 'view', 'sun', 'lightNotes', 'financing'];
+    // Proprietario (nome/telefone/e-mail/endereco), endereco completo, torre/unidade,
+    // matricula, IPTU contribuinte e comissao NUNCA sao publicados. O NOME do condominio
+    // (condoName, ja citado nos titulos dos anuncios) e as datas do cadastro sao publicos
+    // para o Explore por condominio e o "atualizado em" da ficha (decisao 28/12/2026).
+    const PUBLIC_PROP_FIELDS = ['id', 'status', 'finalidade', 'categoria', 'type', 'title', 'description', 'city', 'neighborhood', 'condoName', 'zone', 'purpose', 'lotArea', 'builtArea', 'totalArea', 'area', 'bathrooms', 'ceilingHeight', 'dorms', 'suites', 'vagas', 'parking', 'parkCovered', 'parkOpen', 'roomsCount', 'roomsLabel', 'price', 'rent', 'iptu', 'iptuKnown', 'condo', 'condoKnown', 'photo', 'photos', 'featured', 'oportunidade', 'novidade', 'launch', 'exclusive', 'hidden', 'pub', 'inBoutique', 'inCarousel', 'priority', 'badge', 'baseBadge', 'realityNote', 'nearby', 'floor', 'view', 'sun', 'lightNotes', 'financing', 'createdAt', 'updatedAt'];
     const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'whatsapp', 'perk', 'barter', 'logo', 'coupon', 'featured', 'featPhoto', 'featText', 'active'];
     const pickFields = (o, fields) => { const d = {}; fields.forEach((k) => { if (o && o[k] !== undefined) d[k] = o[k]; }); return sbClean(d); };
     function sbPublicData(p) {
@@ -4773,8 +4977,12 @@
       d.nearby = (Array.isArray(d.nearby) ? d.nearby : []).map((x) => String(x)).slice(0, 12);
       d.view = (Array.isArray(d.view) ? d.view : []).map((x) => String(x));
       d.sun = (Array.isArray(d.sun) ? d.sun : []).map((x) => String(x));
+      d.condoName = String(d.condoName || '').trim().slice(0, 120);
+      if (String(d.status || '').trim().toLowerCase() === 'ativo') d.status = 'Disponível';
+      ['createdAt', 'updatedAt'].forEach((k) => { const t = d[k] ? new Date(d[k]) : null; d[k] = t && !Number.isNaN(t.getTime()) ? t.toISOString() : undefined; });
       // Permuta: so a condicao publica (aceita/tipos), sem valor nem observacoes internas.
-      if (p && p.barter && p.barter.accepts) d.barter = { accepts: String(p.barter.accepts), types: (p.barter.types || []).map((x) => String(x)) };
+      const permutaAceita = p && ((p.barter && p.barter.accepts) || p.permuta);
+      if (permutaAceita) d.barter = { accepts: String(permutaAceita), types: ((p.barter && p.barter.types) || []).map((x) => String(x)) };
       d.videos = (Array.isArray(p && p.videos) ? p.videos : []).filter((v) => v && v.kind === 'link' && safeHttps(v.link))
         .map((v) => ({ kind: 'link', link: safeHttps(v.link), title: String(v.title || ''), desc: String(v.desc || ''), orient: v.orient === 'vertical' ? 'vertical' : 'horizontal', main: !!v.main }));
       return d;

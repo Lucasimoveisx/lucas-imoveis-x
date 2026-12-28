@@ -1,0 +1,16 @@
+# Interno: nunca publicar
+index.backup-*.html
+*.backup-*.html
+qa-*/
+publish-*/
+migracao-*/
+node_modules/
+AUDITORIA*.md
+EXECUCAO*.md
+REFINO*.md
+SUPABASE*.sql
+src/
+package.json
+package-lock.json
+tailwind.config.js
+.gitignore

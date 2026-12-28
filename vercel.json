@@ -1,5 +1,6 @@
 {
   "outputDirectory": ".",
+  "trailingSlash": true,
   "rewrites": [
     {
       "source": "/imovel/:path*",

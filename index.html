@@ -1469,6 +1469,11 @@
     };
     propertiesList.splice(0, propertiesList.length, ...propertiesList.filter((x) => !x.demo));
     const DEMO_IDS = { properties: DEMO_SEEDS.properties.map((x) => x.id), commerces: DEMO_SEEDS.commerces.map((x) => x.name), leads: DEMO_SEEDS.leads.map((x) => x.id) };
+    // Imoveis modelo removidos por decisao de Lucas (28/12/2026): so imoveis reais
+    // com fotos reais. Estes IDs estao aposentados e nao voltam por reserva, copia
+    // publica, armazenamento local, lixeira, backup ou exemplos do painel.
+    const REMOVED_PROPERTY_IDS = new Set(['IMV-100', 'IMV-102', 'IMV-103', 'IMV-104', 'IMV-105']);
+    const isRemovedProperty = (x) => REMOVED_PROPERTY_IDS.has(String((x && x.id) || '').toUpperCase());
 
     let activeCity = 'ALL';
     
@@ -2307,7 +2312,7 @@
     }
     function normalizeProperties(list) { return (list || []).map(normalizeProperty); }
     function ensureRealProperties(list) {
-      const out = normalizeProperties(Array.isArray(list) ? list : []);
+      const out = normalizeProperties(Array.isArray(list) ? list : []).filter((x) => !isRemovedProperty(x));
       const galpaoNaLixeira = typeof trashItems !== 'undefined' && trashItems.some((t) => t.kind === 'property' && t.data && String(t.data.id || '').toUpperCase() === 'IMV-101');
       if (!galpaoNaLixeira && !out.some((x) => String(x.id || '').toUpperCase() === 'IMV-101')) out.unshift(JSON.parse(JSON.stringify(GALPAO)));
       return normalizeProperties(out);
@@ -2317,7 +2322,7 @@
       ensureRealProperties(current).forEach((x) => byId.set(String(x.id), x));
       normalizeProperties(incoming || []).forEach((inc) => {
         const id = String(inc.id || '');
-        if (!id) return;
+        if (!id || isRemovedProperty(inc)) return;
         const cur = byId.get(id);
         if (!cur) { byId.set(id, inc); return; }
         if (!incomingWins) return;
@@ -2603,7 +2608,7 @@
       const prev = propertiesList.find((x) => x.id === pfEditingId);
       const nums = propertiesList.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0);
       const item = Object.assign({}, prev || {}, d, {
-        id: prev ? prev.id : `IMV-${Math.max(100, ...nums) + 1}`,
+        id: prev ? prev.id : `IMV-${Math.max(105, ...nums) + 1}`, // 100-105 aposentados (modelos removidos)
         purpose: rentOnly ? 'Alugar' : d.condoName ? 'Condominios' : 'Comprar',
         zone: d.zone || (/galpão|comercial/i.test(d.type) ? 'Comercial' : d.condoName ? 'Condomínios' : 'Bairros Residenciais'),
         price: rentOnly ? d.rent : (d.price || shown), area: `${areaVal} m²`, roomsCount: d.dorms,
@@ -3921,7 +3926,7 @@
     }
     function afterDemoChange(msg) { persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); renderDemoBox(); showToast(msg); }
     function loadDemoData() {
-      DEMO_SEEDS.properties.forEach((x) => { if (!propertiesList.some((y) => y.id === x.id)) propertiesList.push(JSON.parse(JSON.stringify(x))); });
+      DEMO_SEEDS.properties.forEach((x) => { if (!isRemovedProperty(x) && !propertiesList.some((y) => y.id === x.id)) propertiesList.push(JSON.parse(JSON.stringify(x))); });
       DEMO_SEEDS.commerces.forEach((x) => { if (!dailyCommerceList.some((y) => y.name === x.name)) dailyCommerceList.push(JSON.parse(JSON.stringify(x))); });
       DEMO_SEEDS.leads.forEach((x) => { if (!crmLeads.some((y) => y.id === x.id)) crmLeads.push(JSON.parse(JSON.stringify(x))); });
       dailyCommerceList.forEach(normCommerce); crmLeads.forEach(normClient); afterDemoChange('Exemplos carregados.');
@@ -4479,7 +4484,7 @@
     function restoreTrash(id) {
       const i = trashItems.findIndex((t) => t.id === id); if (i < 0) return;
       const t = trashItems[i], d = t.data;
-      if (t.kind === 'property' && !propertiesList.some((x) => x.id === d.id)) propertiesList.unshift(reviveUrls(d));
+      if (t.kind === 'property' && !isRemovedProperty(d) && !propertiesList.some((x) => x.id === d.id)) propertiesList.unshift(reviveUrls(d));
       else if (t.kind === 'client' && !crmLeads.some((x) => x.id === d.id)) crmLeads.unshift(normClient(d));
       else if (t.kind === 'owner' && !owners.some((x) => x.id === d.id)) owners.unshift(d);
       else if (t.kind === 'commerce' && !dailyCommerceList.some((x) => x.id === d.id)) { dailyCommerceList.unshift(d); normCommerce(d, 0); }
@@ -4547,7 +4552,7 @@
       if (!Array.isArray(props) && !Array.isArray(clients)) { showToast('Arquivo sem imóveis/clientes reconhecíveis.'); return; }
       const resumo = `${(props || []).length} imóveis, ${clients.length} clientes, ${owns.length} proprietários, ${(data.documentosGerados || []).length} documentos`;
       if (!await askStrong(`Restaurar este backup (${resumo})?\nEle SUBSTITUI os dados atuais deste painel e sincroniza com o banco. Exporte um backup antes, por segurança.`, 'RESTAURAR', 'Restaurar')) return;
-      if (Array.isArray(props)) propertiesList.splice(0, propertiesList.length, ...props.map(reviveUrls));
+      if (Array.isArray(props)) propertiesList.splice(0, propertiesList.length, ...ensureRealProperties(props.map(reviveUrls)));
       owners = owns; if (Array.isArray(data.comercios)) { dailyCommerceList.splice(0, dailyCommerceList.length, ...data.comercios); dailyCommerceList.forEach(normCommerce); }
       visits = data.visitas || []; crmLeads.splice(0, crmLeads.length, ...clients.map(normClient)); proposals = data.propostas || [];
       if (data.configuracoes) settings = { ...settings, ...data.configuracoes };
@@ -4690,7 +4695,7 @@
     }
 
     // ---- dados ----
-    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems });
+    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo && !isRemovedProperty(x)), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems });
     const sbClean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof Blob !== 'undefined' && v instanceof Blob) || (typeof v === 'string' && v.startsWith('blob:')) ? undefined : v));
     async function sbPull() {
       const rows = await sbRest('app_docs?select=collection,id,data&deleted_at=is.null&limit=10000'); SB.synced = {};
@@ -4780,7 +4785,7 @@
       if (d.coupon) d.coupon = { code: String(d.coupon.code || '').replace(/[^A-Za-z0-9_-]/g, ''), desc: String(d.coupon.desc || ''), until: String(d.coupon.until || '') };
       return d;
     }
-    const publicSnapshot = () => ({ geradoEm: new Date().toISOString(), properties: propertiesList.filter((x) => isPublic(x) && !x.demo).map(sbPublicData), commerces: dailyCommerceList.filter((c) => c.active !== false).map(sbPublicCommerce) });
+    const publicSnapshot = () => ({ geradoEm: new Date().toISOString(), properties: propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x)).map(sbPublicData), commerces: dailyCommerceList.filter((c) => c.active !== false).map(sbPublicCommerce) });
     function exportReserveSnapshot() {
       saveFile('catalogo-reserva.json', new Blob([JSON.stringify(publicSnapshot(), null, 2)], { type: 'application/json' }));
       showToast('Cópia de reserva gerada. Substitua assets/catalogo-reserva.json por este arquivo no próximo deploy.');
@@ -4810,7 +4815,7 @@
     }
     async function sbPublishPublic() {
       const rows = [
-        ...propertiesList.filter((p) => isPublic(p) && !p.demo).map((p) => ({ collection: 'properties', id: String(p.id), data: sbPublicData(p) })),
+        ...propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p)).map((p) => ({ collection: 'properties', id: String(p.id), data: sbPublicData(p) })),
         ...dailyCommerceList.filter((c) => c.active !== false).map((c) => ({ collection: 'commerces', id: String(c.id), data: sbPublicCommerce(c) }))
       ];
       const cur = await sbRest('public_catalog?select=collection,id&limit=5000');

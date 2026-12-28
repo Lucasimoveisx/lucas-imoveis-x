@@ -4790,7 +4790,9 @@
         const r = await fetch('/assets/catalogo-reserva.json', { cache: 'no-cache' }); if (!r.ok) return false;
         const snap = await r.json();
         const props = (snap.properties || []).map(sbPublicData), coms = (snap.commerces || []).map(sbPublicCommerce);
-        if (props.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, props));
+        // Reserva so cobre o que nao esta no banco: quem ja existe (banco/CRM) manda,
+        // sem duplicar e sem sobrescrever preco/foto atualizados.
+        if (props.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, props, false));
         if (coms.length && !dailyCommerceList.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...coms); dailyCommerceList.forEach(normCommerce); }
         refreshPublic(); renderDailyMarquee();
         if (document.body.dataset.view === 'imovel') renderImovelPage(curHash().slice(7));
@@ -4833,6 +4835,9 @@
           propertiesList.splice(0, propertiesList.length, ...ensureRealProperties(propertiesList));
         }
         if (pubCom.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...pubCom); dailyCommerceList.forEach(normCommerce); }
+        // Mescla banco + reserva: a copia publica pode vir parcial (ex.: republicacao
+        // pelo CRM so com o galpao) e a reserva cobre os publicados que faltam.
+        await loadReserveCatalog();
         refreshPublic(); renderDailyMarquee(); if (document.body.dataset.view === 'imovel') renderImovelPage(curHash().slice(7));
       } catch (e) { await loadReserveCatalog(); }
     }

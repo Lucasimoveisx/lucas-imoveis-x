@@ -235,6 +235,100 @@
       .lx-footer-wrap{padding-bottom:6rem}
     }
     #calculadora-bancos,#calculadora-mcmv,#calculadora-trilha-financiamento,#calculadora-trilha-vista,#servicos,#guia-destaques,#guia-comercios{scroll-margin-top:6.5rem}
+
+    /* Botoes premium (28/12/2026): sistema unico de altura, raio, peso,
+       espacamento e estados. Primario dourado, secundario fantasma,
+       chip de filtro e botao de icone — mesma lingua em todo o site. */
+    :root{--lx-gold:#c48b47;--lx-gold-2:#e3b074;--lx-ink:#171008}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{font-family:inherit}
+    /* Base comum dos botoes em pilula (publico e painel) */
+    .btn-amber-pill,.lx-cta,.lx-footer-actions a,.lx-footer-actions button,.lx-social a{
+      display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+      border-radius:999px;font-weight:600;line-height:1.2;letter-spacing:.01em;
+      text-align:center;text-decoration:none;cursor:pointer;box-sizing:border-box;
+      transition:transform .18s ease,filter .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease}
+    .btn-amber-pill svg,.lx-cta svg,.lx-social a svg,.lx-footer-actions svg{flex:0 0 auto}
+    /* Primario dourado: gradiente com luz no topo e sombra quente */
+    .btn-amber-pill{
+      background:linear-gradient(180deg,#e8b87e 0%,#d29a52 48%,#c48b47 100%);
+      color:var(--lx-ink);border:1px solid rgba(232,184,126,.65);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -12px rgba(196,139,71,.75)}
+    /* Tamanhos por uso: grande (CTA), medio, chip e pequeno (painel) */
+    .btn-amber-pill[class*="py-3"],.lx-cta{min-height:3.25rem;padding:.85rem 1.8rem;font-size:.93rem}
+    .btn-amber-pill[class*="py-2.5"]{min-height:3rem;padding:.75rem 1.45rem;font-size:.88rem}
+    .btn-amber-pill[class*="py-2"]:not([class*="py-2.5"]){min-height:2.75rem;padding:.6rem 1.15rem;font-size:.83rem}
+    .btn-amber-pill[class*="py-1"]{min-height:2.375rem;padding:.45rem .95rem;font-size:.8rem}
+    .btn-amber-pill.w-full{width:100%}
+    /* Secundario fantasma: borda clara, fundo translucido, dourado no hover */
+    .lx-cta[class*="border"],button[class*="rounded-full"][class*="border"]:not(.btn-amber-pill),
+    a[class*="rounded-full"][class*="border"]:not(.btn-amber-pill){
+      display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+      min-height:2.75rem;padding:.6rem 1.2rem;border-radius:999px;
+      font-size:.85rem;font-weight:600;line-height:1.2;letter-spacing:.01em;
+      color:#f7f6f2;background:rgba(255,255,255,.04);cursor:pointer;box-sizing:border-box;
+      transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+    .lx-cta[class*="border"]{min-height:3.25rem;padding:.85rem 1.8rem;font-size:.93rem}
+    /* Chips de filtro/categoria sem borda explicita */
+    button[class*="rounded-full"][class*="bg-white/10"],.city-pill,.lx-chip{
+      display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+      min-height:2.75rem;padding:.6rem 1.15rem;border-radius:999px;
+      font-size:.85rem;font-weight:600;line-height:1.2;cursor:pointer;box-sizing:border-box;
+      transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+    button[class*="rounded-full"][class*="py-1.5"]{min-height:2.375rem;padding:.45rem .95rem;font-size:.8rem}
+    /* Botao de icone redondo: alvo de toque de 44px, sempre centrado */
+    .lx-cat-arrow,button[class*="w-9"][class*="h-9"]{
+      width:2.75rem;height:2.75rem;min-width:2.75rem;border-radius:999px;
+      display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+      font-size:.95rem;line-height:1;color:#f7f6f2;background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.22);cursor:pointer;box-sizing:border-box;
+      transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+    button[class*="w-6"][class*="h-6"]{width:2rem;height:2rem;min-width:2rem;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+    /* Busca do hero: botao quadrado acompanha o raio do campo */
+    button[class*="w-14"][class*="h-14"]{border-radius:1.05rem;min-width:3.5rem}
+    /* Rodape e social: mesma altura, icone alinhado ao texto */
+    .lx-footer-actions a,.lx-footer-actions button{min-height:3.125rem;padding:.8rem 1.55rem;font-size:.88rem}
+    .lx-social a{min-height:3rem;padding:.7rem 1.25rem;font-size:.88rem;border:1px solid rgba(227,176,116,.5);color:#f7f6f2;background:rgba(255,255,255,.035)}
+    .lx-social svg{width:1.15rem;height:1.15rem}
+    /* Link de banco vira pilula fantasma tocavel */
+    .lx-bank-card a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.6rem 1.1rem;margin-top:.35rem;border:1px solid rgba(227,176,116,.45);border-radius:999px;font-size:.83rem;background:rgba(196,139,71,.06);transition:border-color .18s ease,background-color .18s ease,color .18s ease}
+    /* Acordeoes do financiamento: linha tocavel com respiro */
+    .lx-fin summary{min-height:3rem;display:flex;align-items:center;gap:.6rem;line-height:1.35}
+    /* Flutuante WhatsApp mobile: um pouco maior, sombra suave */
+    @media(max-width:767px){.lx-wa-float{width:3.375rem;height:3.375rem;box-shadow:0 16px 36px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}}
+    /* Estados: hover so onde ha mouse, toque afunda de leve, foco visivel */
+    @media(hover:hover) and (pointer:fine){
+      .btn-amber-pill:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px -12px rgba(196,139,71,.85)}
+      .lx-cta[class*="border"]:hover,button[class*="rounded-full"][class*="border"]:not(.btn-amber-pill):hover,
+      a[class*="rounded-full"][class*="border"]:not(.btn-amber-pill):hover,
+      .lx-cat-arrow:hover,button[class*="w-9"][class*="h-9"]:hover{
+        border-color:var(--lx-gold);background:rgba(196,139,71,.1);color:#fff;transform:translateY(-1px)}
+      button[class*="rounded-full"][class*="bg-white/10"]:hover,.lx-chip:hover,.city-pill:hover{background:rgba(196,139,71,.14);border-color:rgba(196,139,71,.6)}
+      .lx-social a:hover,.lx-bank-card a:hover{border-color:var(--lx-gold-2);background:rgba(196,139,71,.12);color:var(--lx-gold-2)}
+    }
+    .btn-amber-pill:active,.lx-cta:active,.lx-social a:active,.lx-footer-actions a:active,.lx-footer-actions button:active,
+    button[class*="rounded-full"]:not(.lx-cat-dot):active,.lx-cat-arrow:active,.lx-wa-float:active{transform:translateY(0) scale(.985)}
+    .btn-amber-pill:focus-visible,.lx-cta:focus-visible,.lx-social a:focus-visible,.lx-bank-card a:focus-visible,
+    button[class*="rounded-full"]:focus-visible,.lx-cat-arrow:focus-visible,.lx-wa-float:focus-visible{
+      outline:2px solid var(--lx-gold-2);outline-offset:3px}
+    button:disabled,.lx-cat-arrow[disabled]{opacity:.35;cursor:default;transform:none!important}
+    @media(prefers-reduced-motion:reduce){
+      .btn-amber-pill,.lx-cta,.lx-social a,.lx-footer-actions a,.lx-footer-actions button,
+      button[class*="rounded-full"],.lx-cat-arrow{transition:none}
+    }
+    /* Mobile: CTA grande nao aperta nem corta, texto respira */
+    @media(max-width:639px){
+      .btn-amber-pill[class*="py-3"],.lx-cta{padding:.85rem 1.4rem;font-size:.92rem}
+      .lx-cta-row{gap:.7rem}
+      .lx-footer-actions a,.lx-footer-actions button{flex:1 1 auto}
+      .lx-social a{flex:1 1 auto}
+    }
+    /* Toque: menu, dots e links do portal com alvo confortavel */
+    #siteBar nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem .35rem}
+    #carouselDots button{min-height:1.75rem;background-clip:padding-box;border-top:.625rem solid transparent;border-bottom:.625rem solid transparent;box-sizing:border-box}
+    button[onclick^="toggleMoreFiltersDrawer"]{min-height:2.75rem}
+    .lx-portal-col a,.lx-portal-col button{display:inline-flex;align-items:center;min-height:2rem}
+    .lx-footer-bottom nav a,.lx-footer-bottom nav button{display:inline-flex;align-items:center;min-height:2.25rem}
 </style>
 </head>
 <body>

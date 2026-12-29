@@ -57,6 +57,22 @@
     .lx-char-list li::before{content:"\25C6";color:#c48b47;font-size:.55rem;flex:0 0 auto;transform:translateY(-2px)}
     .lx-updated{font-size:.8rem;color:#9aa5b6;margin-top:.35rem}
     .lx-desc{white-space:pre-line}
+
+    /* Descricao da ficha em blocos (29/12/2026): titulo, metragem, destaques,
+       sobre o imovel/condominio, localizacao, condicoes e copy final separados,
+       com respiro generoso. Nada de blocao colado. */
+    .lx-desc-blocks{max-width:46rem}
+    .lx-desc-block{margin-top:1.9rem}
+    .lx-desc-block:first-child{margin-top:0}
+    .lx-desc-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.3;color:#f7f6f2}
+    .lx-desc-label{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e3b074;margin-bottom:.65rem}
+    .lx-desc-block p{font-size:1rem;font-weight:300;line-height:1.8;color:#c9d1de;margin:0}
+    .lx-desc-block p+p{margin-top:.9rem}
+    .lx-desc-final{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.3rem;line-height:1.45;color:#e3b074}
+    .lx-desc-cond{list-style:none;margin:0;padding:0}
+    .lx-desc-cond li{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.95rem;line-height:1.55;color:#c9d1de;font-weight:300}
+    .lx-desc-cond li b{color:#f7f6f2;font-weight:600}
+    @media(max-width:639px){.lx-desc-block{margin-top:1.65rem}.lx-desc-block p{font-size:.98rem;line-height:1.78}}
     .lx-filter-check{display:flex;align-items:center;gap:.55rem;min-height:44px;font-size:.875rem;color:rgba(247,246,242,.92);cursor:pointer}
     .lx-filter-check input{width:20px;height:20px;flex:0 0 20px;accent-color:#c48b47}
     .lx-active-filter{display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(196,139,71,.55);background:rgba(196,139,71,.12);color:#f7f6f2;font-size:.82rem}
@@ -2057,6 +2073,61 @@
 
     // Escape de tudo que vem do banco antes de entrar no HTML (anti-XSS).
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Descricao no molde do Lucas (titulo / Metragem / Destaques / Sobre o
+    // imovel / Sobre o condominio / Localizacao / Condicoes / Agende...)
+    // renderizada em blocos separados. Parseia sem inventar nem apagar
+    // conteudo: linha desconhecida continua no bloco atual; bloco que nao
+    // existe nao aparece. Descricao fora do molde vira paragrafos.
+    function descBlocksHtml(description) {
+      let text = String(description || '').trim();
+      if (!text) return '';
+      if (!/\n/.test(text)) {
+        text = text
+          .replace(/\s+(Metragem:|Destaques:|Sobre o imóvel:|Sobre o condomínio:|Localização:|Condições\b|Agende uma visita)/g, '\n$1')
+          .replace(/\s+(Valor de (?:venda|locação):|Condomínio:|IPTU(?:\/Condomínio)?:|Documentação:|Financiamento:|Permuta:)/g, '\n$1');
+      }
+      const lines = text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      const LABELS = [
+        [/^Metragem:\s*(.*)$/i, 'Metragem'],
+        [/^Destaques:\s*(.*)$/i, 'Destaques'],
+        [/^Sobre o imóvel:\s*(.*)$/i, 'Sobre o imóvel'],
+        [/^Sobre o condomínio:\s*(.*)$/i, 'Sobre o condomínio'],
+        [/^(?:Localização|Sobre a cidade|Sobre o bairro):\s*(.*)$/i, 'Localização'],
+        [/^Condições:?\s*(.*)$/i, 'Condições'],
+      ];
+      const blocks = [];
+      let cur = null;
+      lines.forEach((line, i) => {
+        if (/^Agende uma visita/i.test(line)) { cur = { label: '', kind: 'final', paras: [line] }; blocks.push(cur); return; }
+        const hit = LABELS.map(([re, label]) => { const m = line.match(re); return m ? { label, rest: m[1] } : null; }).find(Boolean);
+        if (hit) {
+          cur = { label: hit.label, kind: hit.label === 'Condições' ? 'cond' : (hit.label === 'Destaques' ? 'destaques' : 'text'), paras: hit.rest ? [hit.rest] : [] };
+          blocks.push(cur); return;
+        }
+        if (!cur) { cur = { label: '', kind: i === 0 && lines.length > 1 ? 'title' : 'text', paras: [line] }; blocks.push(cur); return; }
+        cur.paras.push(line);
+      });
+      return `<div class="lx-desc-blocks">${blocks.map((b) => {
+        if (b.kind === 'title') return `<div class="lx-desc-block"><p class="lx-desc-title">${esc(b.paras.join(' '))}</p></div>`;
+        if (b.kind === 'final') return `<div class="lx-desc-block"><p class="lx-desc-final">${esc(b.paras.join(' '))}</p></div>`;
+        let inner = '';
+        if (b.kind === 'destaques') {
+          const items = b.paras.join(' ').split(/\s*\/\s*/).map((s) => s.replace(/\.$/, '').trim()).filter(Boolean);
+          inner = items.length > 1
+            ? `<ul class="lx-char-list">${items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`
+            : b.paras.map((s) => `<p>${esc(s)}</p>`).join('');
+        } else if (b.kind === 'cond') {
+          inner = `<ul class="lx-desc-cond">${b.paras.map((s) => {
+            const m = s.match(/^([^:]{2,40}):\s*(.*)$/);
+            return m ? `<li><b>${esc(m[1])}:</b><span>${esc(m[2])}</span></li>` : `<li><span>${esc(s)}</span></li>`;
+          }).join('')}</ul>`;
+        } else {
+          inner = b.paras.map((s) => `<p>${esc(s)}</p>`).join('');
+        }
+        return `<section class="lx-desc-block">${b.label ? `<h3 class="lx-desc-label">${esc(b.label)}</h3>` : ''}${inner}</section>`;
+      }).join('')}</div>`;
+    }
+
     // Texto sem acento/caixa para busca ("jundiai" acha "Jundiaí").
     const normTxt = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     // Id seguro para onclick inline (so letras, numeros, hifen e sublinhado).
@@ -2530,7 +2601,7 @@
         <h3 class="font-editorial text-3xl font-semibold text-[#f7f6f2]">${esc(p.title)}</h3>
         <div class="text-2xl font-bold text-[#d49652] mt-1">${displayPrice(p)}</div>
         ${updatedLabel(p) ? `<div class="lx-updated">${updatedLabel(p)}</div>` : ''}
-        <p class="lx-desc text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">${esc(p.description)}</p>
+        <div class="mt-5">${descBlocksHtml(p.description)}</div>
 
 
         ${propExtrasHtml(p)}
@@ -4915,7 +4986,7 @@
         <div class="relative ph-host mt-6 rounded-3xl overflow-hidden bg-black/50 h-[260px] sm:h-[440px]">${photoStrip(p, true, { eager: true, countClass: 'bottom-3' })}${shareBtn(p, 'top-3 right-3')}</div>
         ${ph.length > 1 ? `<div class="flex gap-2 overflow-x-auto mt-3 pb-1">${ph.map((src, i) => `<button type="button" onclick="openLightbox('${jsId(p.id)}',${i})" aria-label="Ver foto ${i + 1} em tela cheia" class="shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 hover:border-[#c48b47] cursor-pointer"><img src="${esc(safeUrl(src))}" alt="${esc(photoAlt(p, i, ph.length))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('')}</div>` : ''}
         <button type="button" onclick="openLightbox('${jsId(p.id)}',0)" class="mt-3 text-xs text-[#e3b074] underline cursor-pointer">Ver ${ph.length === 1 ? 'a foto' : `as ${ph.length} fotos`} em tela cheia</button>
-        <p class="text-sm sm:text-base font-light text-[#9aa5b6] mt-6 leading-relaxed max-w-3xl">${esc(p.description)}</p>
+        <div class="mt-8">${descBlocksHtml(p.description)}</div>
         <div class="fact-grid mt-6">${factsHtml(p, true)}</div>
         ${isRent(p) ? `<div class="mt-4 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35 text-sm text-[#f7f6f2]/90"><b class="text-[#e3b074]">Custo mensal conhecido:</b> ${formatCurrency((p.rent || p.price || 0) + (p.condoKnown ? p.condo || 0 : 0) + (p.iptuKnown ? p.iptu || 0 : 0))}/mês <span class="text-[#9aa5b6]">(locação${p.condoKnown ? ' + condomínio' : ''}${p.iptuKnown ? ' + IPTU' : ''}${(!p.condoKnown || !p.iptuKnown) ? '; itens a confirmar não entram na soma' : ''})</span></div>` : ''}
         ${propExtrasHtml(p)}

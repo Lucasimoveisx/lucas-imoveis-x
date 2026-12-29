@@ -26,10 +26,9 @@
   <link rel="preload" href="/assets/images/hero-aerial-sunset.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/site.css" />
   <style id="secoes-form-css">
-    body[data-view="calculadora"] .home-only,body[data-view="regiao"] .home-only{display:none!important}
-    body:not([data-view="calculadora"]) #calculadora{display:none!important}
-    body:not([data-view="regiao"]) #regiao{display:none!important}
-    body[data-view="calculadora"] #calculadora,body[data-view="regiao"] #regiao{animation:viewIn .6s ease both}
+    body:not([data-view="home"]) .home-only{display:none!important}
+    .subview{display:none!important}
+    body[data-view="calculadora"] .subview[data-subview="calculadora"],body[data-view="regiao"] .subview[data-subview="regiao"],body[data-view="guia"] .subview[data-subview="guia"],body[data-view="sobre"] .subview[data-subview="sobre"],body[data-view="vender"] .subview[data-subview="vender"],body[data-view="encomenda"] .subview[data-subview="encomenda"]{display:block!important;animation:viewIn .6s ease both}
     .hp-field{position:fixed!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;border:0!important}
     .hp-field label,.hp-field input{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
     #orderForm,#contactModalForm{position:relative}
@@ -74,8 +73,13 @@
     @media(min-width:640px){.lx-cat-row .lx-clean-card{flex-basis:calc((100% - 1.25rem)/2.35)}}
     @media(min-width:1024px){.lx-cat-row .lx-clean-card{flex-basis:calc((100% - 3.75rem)/4.35)}}
     /* 1 imovel: card largo ocupando a fileira, foto maior ao lado do titulo/valor. */
-    .lx-cat-single{display:grid;grid-template-columns:1fr}
-    .lx-cat-single .lx-clean-card{flex:none;width:100%}
+    .lx-cat-row--one{overflow-x:visible}
+    .lx-cat-row--one .lx-wide-card{flex:0 0 100%;grid-template-columns:42% 58%}
+    .lx-cat-row--one .lx-wide-photo{aspect-ratio:auto;min-height:190px;height:100%}
+    .lx-cat-row--one .lx-card-body{padding:.9rem;min-width:0}
+    .lx-cat-row--one .lx-clean-title{font-size:1rem;overflow-wrap:break-word;-webkit-line-clamp:3}
+    .lx-cat-row--one .lx-wide-price{font-size:1.1rem}
+    @media(min-width:768px){.lx-cat-row--one .lx-wide-card{grid-template-columns:58% 42%}.lx-cat-row--one .lx-card-body{padding:1.4rem 1.5rem}.lx-cat-row--one .lx-clean-title{font-size:1.6rem}.lx-cat-row--one .lx-wide-price{font-size:1.5rem}}
     .lx-wide-card{display:grid;grid-template-columns:1fr}
     .lx-wide-card .lx-wide-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:rgba(0,0,0,.5)}
     .lx-wide-card .lx-card-body{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.5rem}
@@ -86,11 +90,7 @@
       .lx-wide-card .lx-wide-price{font-size:1.5rem}
     }
     /* 2 imoveis: dois cards largos lado a lado, sem clonar para preencher. */
-    .lx-cat-double{display:grid;grid-template-columns:1fr;gap:1.25rem}
-    @media(min-width:768px){.lx-cat-double{grid-template-columns:1fr 1fr}}
-    .lx-cat-double .lx-clean-card{flex:none;width:100%}
-    .lx-cat-double .lx-wide-photo{aspect-ratio:16/9}
-    @media(min-width:768px){.lx-cat-double .lx-wide-card{grid-template-columns:1fr}.lx-cat-double .lx-wide-photo{min-height:0;height:auto;aspect-ratio:16/9}}
+    @media(min-width:768px){.lx-cat-row--two .lx-clean-card{flex-basis:calc((100% - 1.25rem)/2)}}
     /* Setas + dots das categorias com muitos imoveis. */
     .lx-cat-nav{display:flex;align-items:center;gap:.5rem}
     .lx-cat-arrow{width:2.25rem;height:2.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#f7f6f2;display:flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer;transition:border-color .2s ease,opacity .2s ease;background:transparent}
@@ -118,7 +118,13 @@
     #carouselSlideContainer[data-dir="-1"]>*{animation-name:lxSlideInL}
     @keyframes lxSlideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
     @keyframes lxSlideInL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){#carouselSlideContainer>*{animation:none}}
+    @media (prefers-reduced-motion:reduce){#carouselSlideContainer>*{animation:none}.lx-cat-row,.pstrip,.hscroll{scroll-behavior:auto}}
+    /* Passada de design/UX imobiliario (28/12/2026): toque, leitura e confianca */
+    .lx-trust{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.85rem;font-size:.72rem;letter-spacing:.04em;color:rgba(247,246,242,.82)}
+    .lx-trust b{color:#e3b074;font-weight:600}
+    .lx-cat-arrow{width:2.75rem;height:2.75rem}
+    .lx-cat-dot{min-height:1.25rem;background-clip:padding-box;border-top:.375rem solid transparent;border-bottom:.375rem solid transparent}
+    @media(max-width:639px){input,select,textarea{font-size:16px!important}.lx-hero-foot{display:none}}
     /* Toque sem balancar o card (28/12/2026): gesto horizontal desliza a
        fileira/foto, gesto vertical rola a pagina. Sem hover deslocando no
        touch, sem arrastar imagem e sem rolagem horizontal vazando pra pagina. */
@@ -165,7 +171,7 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="openContactSheet({ origem: 'Topo • Fale Conosco', assunto: 'Atendimento em Jundiaí e Itupeva' })"
@@ -178,10 +184,10 @@
         </svg>
         <span>Fale Conosco</span>
       </button>
-        <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -224,7 +230,7 @@
 
       <!-- Cápsula de Busca em 4 Segmentos -->
       <div class="relative mt-6">
-        <form
+        <form role="search" aria-label="Buscar imóveis em Jundiaí e Itupeva"
           id="heroSearchForm"
           class="rounded-2xl lg:rounded-full p-2 lg:pl-6 lg:pr-2 border border-[#f7f6f2]/18 backdrop-blur-md shadow-2xl"
           style="background-color: var(--bg-slate-glass);"
@@ -370,8 +376,9 @@
         </div>
       </div>
 
+      <p class="lx-trust relative z-10"><span><b>CRECI-SP 284997-F</b></span><span>Lucas de Almeida, corretor pessoa física com seu time</span><span>Foto real e preço na ficha, sem cadastro para ver</span></p>
       <!-- Barra de Base do Hero ("VIVA O MELHOR DE JUNDIAÍ" + linha + "Role para explorar") -->
-      <div class="mt-6 pt-3 flex items-center justify-between gap-4 text-xs tracking-[0.24em] uppercase text-[#f7f6f2]/80">
+      <div class="lx-hero-foot mt-6 pt-3 flex items-center justify-between gap-4 text-xs tracking-[0.24em] uppercase text-[#f7f6f2]/80">
         <div class="flex items-center gap-3 flex-1 min-w-0">
           <span class="w-[2px] h-4 bg-[#c48b47] shrink-0"></span>
           <span class="truncate font-normal">VIVA O MELHOR DE JUNDIAÍ</span>
@@ -466,7 +473,7 @@
           <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Cada imóvel aparece uma única vez na página inicial, na sua seção. Toque no imóvel para ver a ficha completa ou abra o catálogo para ver todos.</p>
         </div>
         <!-- Categorias -->
-        <div id="categorySections" aria-busy="true"><div class="mb-12"><div class="lx-skel" style="height:2.5rem;width:min(22rem,70%);margin-bottom:1.25rem"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem"><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div></div></div><div class="lx-skel" style="height:300px"></div></div>
+        <div id="categorySections" aria-busy="true"><div class="mb-12"><div class="lx-skel" style="height:2.5rem;width:min(22rem,70%);margin-bottom:1.25rem"></div><div style="display:flex;gap:1.25rem;overflow:hidden"><div class="lx-skel" style="height:300px;flex:0 0 calc(100% - 3.25rem)"></div><div class="lx-skel" style="height:300px;flex:0 0 calc(100% - 3.25rem)"></div></div></div><div class="lx-skel" style="height:300px"></div></div>
         <div class="text-center mt-8"><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo de imóveis</a></div>
       </div>
     </section>
@@ -491,197 +498,43 @@
       </div>
     </section>
 
-    <section id="cidades" class="home-only theme-light py-16 sm:py-20">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-10">
-          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">JUNDIAÍ &bull; ITUPEVA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Duas cidades, uma região</h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Vizinhas e com histórias ligadas, Jundiaí e Itupeva oferecem ritmos diferentes de morar. Conheça um pouco de cada uma.</p>
+    <section id="guia-resumo" class="home-only py-14 sm:py-16 border-b border-white/10" style="background-color:#090d14">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.06]">Conheça a cidade antes de morar nela</h2>
+          <p class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed">Comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
-            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade</span>
-            <h3 class="font-editorial text-4xl font-semibold mt-1">Jundiaí</h3>
-            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Jundiaí nasceu no século XVII, aos pés da Serra do Japi, e foi elevada a vila em 14 de dezembro de 1656. A chegada dos imigrantes italianos, a partir de 1886, trouxe a tradição da uva e do vinho: foi aqui que surgiu a uva niágara rosada, em 1933, e a cidade ficou conhecida como a Terra da Uva.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é um polo de serviços e indústria que mantém a natureza por perto. A Serra do Japi, tombada pelo CONDEPHAAT em 1983, guarda Mata Atlântica por perto, e a cidade é cortada pelas rodovias Anhanguera e dos Bandeirantes, entre São Paulo e Campinas.</p>
-            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="443" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">443 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="1656" data-plain="1" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">1656</div><div class="text-xs text-[#9aa5b6] mt-1">ano de fundação</div></div><div><div data-n="57" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">57 km</div><div class="text-xs text-[#9aa5b6] mt-1">de São Paulo</div></div></div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Centro histórico, Teatro Polytheama e roteiros do vinho</li><li>&bull; Bairros de perfis distintos, do Anhangabaú, junto à Anhanguera, ao Eloy Chaves, aos pés da Serra</li><li>&bull; Apartamentos, casas e condomínios em várias faixas de preço</li></ul>
-            <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Jundiaí%2C+SP" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill">Ver no Google Maps</a>
-              <button type="button" onclick="verImoveisCidade('Jundiaí')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Ver imóveis em Jundiaí</button>
-            </div>
-          </div>
-          <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
-            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade vizinha</span>
-            <h3 class="font-editorial text-4xl font-semibold mt-1">Itupeva</h3>
-            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Itupeva nasceu ligada a Jundiaí. Em terras de grandes fazendas de café, foi bairro e, a partir de 1953, distrito jundiaiense, até se emancipar após plebiscito em 1963, com instalação oficial em 21 de março de 1965.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é procurada por quem quer mais espaço e áreas verdes, com condomínios, chácaras e casas amplas, a cerca de 17 km de Jundiaí e perto de Vinhedo e Louveira.</p>
-            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="70.6" data-dec="1" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">70,6 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="201" data-suf=" km²" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">201 km²</div><div class="text-xs text-[#9aa5b6] mt-1">de área</div></div><div><div data-n="17" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">17 km</div><div class="text-xs text-[#9aa5b6] mt-1">de Jundiaí</div></div></div>
-            <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Rotina mais tranquila, com natureza por perto</li><li>&bull; Condomínios, chácaras e casas com mais espaço</li><li>&bull; Vizinha de Vinhedo e Louveira, entre 13 e 17 km</li></ul>
-            <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Itupeva%2C+SP" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill">Ver no Google Maps</a>
-              <button type="button" onclick="verImoveisCidade('Itupeva')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Ver imóveis em Itupeva</button>
-            </div>
-          </div>
-        </div>
-        <div class="mt-7 flex flex-wrap items-center gap-3"><a href="#regiao" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Conhecer a região em detalhes</a><p class="text-xs text-[#9aa5b6]">História, mercado, reconhecimentos e valorização, com fontes.</p></div>
+        <a href="#guia" class="shrink-0 inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir o Guia</a>
       </div>
     </section>
+
+    <section id="captacao" class="home-only theme-light py-14 sm:py-16">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.06]">Quer vender ou alugar?</h2>
+          <p class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas e seu time.</p>
+        </div>
+        <div class="shrink-0 flex flex-wrap gap-3">
+          <a href="#vender" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Como funciona</a>
+          <a href="#encomenda" onclick="presetOrder('Venda')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Falar com Lucas</a>
+        </div>
+      </div>
+    </section>
+
 
     <!-- =====================================================================
          3. LEITURA DE ZONAS, BAIRROS & BASTIDORES DA COMPRA
          ===================================================================== -->
-    <section id="bastidores" class="home-only py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-10">
-          <div class="flex items-center gap-3 mb-3">
-            <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">
-              TRANSPARÊNCIA &amp; CONTEXTO LOCAL
-            </span>
-            <span class="h-[1px] w-20 bg-[#e3b074]/40"></span>
-          </div>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">
-            Bastidores da Compra: documentação &amp; custos
-          </h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
-            Entenda o que pesa além do valor do imóvel antes de fechar negócio. A conta detalhada fica na <a href="#calculadora" class="text-[#e3b074] underline">calculadora de custos</a>; para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Coluna Esquerda: Zonas/Bairros + Bastidores -->
-          <div class="space-y-6" style="grid-column:1/-1;min-width:0">
-            
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
-              <div class="panel-slate rounded-2xl p-5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Venda</div>
-                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  Captação, avaliação de mercado, divulgação, visitas, negociação e conferência da documentação até a escritura e o registro. Para quem vende, estratégia de preço e apresentação; para quem compra, leitura honesta de bairro, condomínio e custos totais.
-                </p>
-              </div>
-              <div class="panel-slate rounded-2xl p-5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Locação</div>
-                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  Intermediação de locação residencial e comercial em Jundiaí e Itupeva, com análise de garantia, contrato claro e vistoria de entrada detalhada, para locador e locatário começarem sem ruído.
-                </p>
-              </div>
-              <div class="panel-slate rounded-2xl p-5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de Locações</div>
-                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
-                  Gestão do contrato mês a mês: controle de vencimentos, demonstrativos, acompanhamento de encargos e manutenção classificada e direcionada a quem a lei aponta. Processo, documento e palavra, sem o proprietário precisar correr atrás.
-                </p>
-                <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">
-                  Lucas de Almeida, corretor de imóveis pessoa física, CRECI-SP 284997-F, com formação de perito judicial pelo CRECI-SP (turma Ed. 249), atuando com seu time.
-                </p>
-                <button type="button" onclick="openContactSheet({ origem: 'Serviços', assunto: 'Quero falar sobre venda, locação ou administração' })" class="mt-3 text-xs font-semibold text-[#e3b074] hover:underline cursor-pointer">Falar sobre os serviços &rarr;</button>
-              </div>
-            </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- =====================================================================
          4. SOBRE O PROFISSIONAL (LUCAS DE ALMEIDA)
          ===================================================================== -->
-    <section id="sobre" class="home-only theme-light py-16 sm:py-20 border-b border-white/10" style="background-color: var(--bg-twilight);">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-5 max-w-md mx-auto w-full">
-            <figure class="panel-slate rounded-3xl overflow-hidden shadow-2xl">
-              <div class="aspect-[3/4] overflow-hidden"><picture><source srcset="/assets/images/lucas-de-almeida.webp" type="image/webp" /><img src="/assets/images/lucas-de-almeida.jpg" width="700" height="1050" alt="Lucas de Almeida" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" /></picture></div>
-              <figcaption class="p-4 border-t border-white/10">
-                <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e3b074]">Lucas de Almeida</span>
-                <span class="text-xs text-[#9aa5b6] mt-0.5 block">Corretor de imóveis pessoa física • CRECI-SP 284997-F • Jundiaí e Itupeva</span>
-              </figcaption>
-            </figure>
-          </div>
-          <!-- Texto editorial sobre o profissional -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">
-                SOBRE O PROFISSIONAL
-              </span>
-              <span class="h-[1px] w-20 bg-[#e3b074]/40"></span>
-            </div>
-
-            <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.05]">
-              Lucas de Almeida — clareza, critério e presença em Jundiaí e Itupeva
-            </h2>
-
-            <p class="text-sm sm:text-base font-light text-[#f7f6f2]/85 leading-relaxed">
-              Sou <strong class="font-semibold text-[#f7f6f2]">Lucas de Almeida</strong>, corretor de imóveis pessoa física. Na <strong class="font-semibold text-[#f7f6f2]">Lucas Imóveis X</strong>, atuo com meu time e dedicação integral a quem compra, vende, aluga ou busca um imóvel bem encaixado no seu momento de vida em <strong class="font-semibold text-[#f7f6f2]">Jundiaí e Itupeva</strong>.
-            </p>
-
-            <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
-              Em vez de discursos prontos ou pressão para fechar rápido, a proposta é entregar informação honesta sobre bairro, condomínio, custos totais e documentação — construindo autoridade na prática e relações duradouras.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-              <div class="panel-slate rounded-2xl p-4">
-                <div class="text-xs font-bold text-[#e3b074]">Atuação Principal</div>
-                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Foco contínuo no eixo Jundiaí e Itupeva com acompanhamento próximo.</p>
-              </div>
-              <div class="panel-slate rounded-2xl p-4">
-                <div class="text-xs font-bold text-[#e3b074]">Honestidade de Mercado</div>
-                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Prós e contras reais de cada escolha, sem esconder detalhes.</p>
-              </div>
-              <div class="panel-slate rounded-2xl p-4">
-                <div class="text-xs font-bold text-[#e3b074]">Processo Organizado</div>
-                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Cuidado com documentação, prazos e negociação até o fim.</p>
-              </div>
-            </div>
-
-            <div class="pt-2">
-              <button
-                type="button"
-                onclick="openContactSheet({ origem: 'Sobre Lucas de Almeida', assunto: 'Conversa direta com Lucas de Almeida' })"
-                class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold btn-amber-pill cursor-pointer"
-              >
-                Falar diretamente com Lucas
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- =====================================================================
          5. COMÉRCIOS DO DIA (CARROSSEL CONTÍNUO COMPACTO NO FIM DA PÁGINA)
          ===================================================================== -->
 
-    <section id="vender" class="home-only py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-10">
-          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">Quer vender ou alugar?</h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Lucas de Almeida, corretor de imóveis pessoa física, atende direto com seu time em Jundiaí e Itupeva: avaliação com critério, divulgação com foto real e acompanhamento do processo inteiro, sem promessa que não se sustenta.</p>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
-          <div class="panel-slate rounded-2xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Avaliação com critério</div>
-            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Lucas tem formação de perito judicial pelo CRECI-SP e avalia o seu imóvel comparando bairro, padrão, documentação e imóveis parecidos — preço para vender, não para ficar parado no anúncio.</p>
-          </div>
-          <div class="panel-slate rounded-2xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de locações</div>
-            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Para quem aluga: contrato claro, vistoria detalhada e gestão mês a mês, com demonstrativos e manutenção classificada e direcionada a quem a lei aponta.</p>
-          </div>
-          <div class="panel-slate rounded-2xl p-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Foto e divulgação</div>
-            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Foto real do seu imóvel, anúncio neste site e nas redes, visitas acompanhadas e negociação conduzida até a escritura e o registro. Seus dados de proprietário nunca aparecem no anúncio.</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 mt-8">
-          <a href="#encomenda" onclick="presetOrder('Venda')" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Quero vender meu imóvel</a>
-          <a href="#encomenda" onclick="presetOrder('Locação')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Quero alugar meu imóvel</a>
-          <a href="#encomenda" onclick="presetOrder('Administração')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Administração de locação</a>
-        </div>
-        <p class="text-xs text-[#9aa5b6] mt-4">Conte pelo formulário e retornamos pelo WhatsApp. Sem compromisso: primeiro a conversa e a avaliação, depois você decide.</p>
-      </div>
-    </section>
-
-    <section id="calculadora" style="background-color:#070a10">
+    <section id="calculadora" class="subview" data-subview="calculadora" style="background-color:#070a10">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
         <div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PLANEJAMENTO DA COMPRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
@@ -766,8 +619,62 @@
       </div>
     </section>
 
+    <section id="bastidores" data-subview="calculadora" class="subview py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-10">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">
+              TRANSPARÊNCIA &amp; CONTEXTO LOCAL
+            </span>
+            <span class="h-[1px] w-20 bg-[#e3b074]/40"></span>
+          </div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">
+            Bastidores da Compra: documentação &amp; custos
+          </h2>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
+            Entenda o que pesa além do valor do imóvel antes de fechar negócio. A conta detalhada fica na <a href="#calculadora" class="text-[#e3b074] underline">calculadora de custos</a>; para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
+          </p>
+        </div>
 
-    <section id="regiao" style="background-color:#070a10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Coluna Esquerda: Zonas/Bairros + Bastidores -->
+          <div class="space-y-6" style="grid-column:1/-1;min-width:0">
+            
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
+              <div class="panel-slate rounded-2xl p-5">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Venda</div>
+                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
+                  Captação, avaliação de mercado, divulgação, visitas, negociação e conferência da documentação até a escritura e o registro. Para quem vende, estratégia de preço e apresentação; para quem compra, leitura honesta de bairro, condomínio e custos totais.
+                </p>
+              </div>
+              <div class="panel-slate rounded-2xl p-5">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Locação</div>
+                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
+                  Intermediação de locação residencial e comercial em Jundiaí e Itupeva, com análise de garantia, contrato claro e vistoria de entrada detalhada, para locador e locatário começarem sem ruído.
+                </p>
+              </div>
+              <div class="panel-slate rounded-2xl p-5">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de Locações</div>
+                <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">
+                  Gestão do contrato mês a mês: controle de vencimentos, demonstrativos, acompanhamento de encargos e manutenção classificada e direcionada a quem a lei aponta. Processo, documento e palavra, sem o proprietário precisar correr atrás.
+                </p>
+                <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-3 leading-relaxed">
+                  Lucas de Almeida, corretor de imóveis pessoa física, CRECI-SP 284997-F, com formação de perito judicial pelo CRECI-SP (turma Ed. 249), atuando com seu time.
+                </p>
+                <button type="button" onclick="openContactSheet({ origem: 'Serviços', assunto: 'Quero falar sobre venda, locação ou administração' })" class="mt-3 text-xs font-semibold text-[#e3b074] hover:underline cursor-pointer">Falar sobre os serviços &rarr;</button>
+              </div>
+            </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="regiao" class="subview" data-subview="regiao" style="background-color:#070a10">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
         <div id="regiaoConteudo"><div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">JUNDIAÍ &bull; ITUPEVA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
@@ -852,6 +759,42 @@
       </div>
     </section>
 
+    <section id="cidades" data-subview="regiao" class="subview theme-light py-16 sm:py-20">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-10">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">JUNDIAÍ &bull; ITUPEVA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Duas cidades, uma região</h2>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Vizinhas e com histórias ligadas, Jundiaí e Itupeva oferecem ritmos diferentes de morar. Conheça um pouco de cada uma.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
+            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade</span>
+            <h3 class="font-editorial text-4xl font-semibold mt-1">Jundiaí</h3>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Jundiaí nasceu no século XVII, aos pés da Serra do Japi, e foi elevada a vila em 14 de dezembro de 1656. A chegada dos imigrantes italianos, a partir de 1886, trouxe a tradição da uva e do vinho: foi aqui que surgiu a uva niágara rosada, em 1933, e a cidade ficou conhecida como a Terra da Uva.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é um polo de serviços e indústria que mantém a natureza por perto. A Serra do Japi, tombada pelo CONDEPHAAT em 1983, guarda Mata Atlântica por perto, e a cidade é cortada pelas rodovias Anhanguera e dos Bandeirantes, entre São Paulo e Campinas.</p>
+            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="443" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">443 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="1656" data-plain="1" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">1656</div><div class="text-xs text-[#9aa5b6] mt-1">ano de fundação</div></div><div><div data-n="57" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">57 km</div><div class="text-xs text-[#9aa5b6] mt-1">de São Paulo</div></div></div>
+            <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Centro histórico, Teatro Polytheama e roteiros do vinho</li><li>&bull; Bairros de perfis distintos, do Anhangabaú, junto à Anhanguera, ao Eloy Chaves, aos pés da Serra</li><li>&bull; Apartamentos, casas e condomínios em várias faixas de preço</li></ul>
+            <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Jundiaí%2C+SP" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill">Ver no Google Maps</a>
+              <button type="button" onclick="verImoveisCidade('Jundiaí')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Ver imóveis em Jundiaí</button>
+            </div>
+          </div>
+          <div class="panel-slate rounded-3xl p-6 sm:p-8 flex flex-col">
+            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">A cidade vizinha</span>
+            <h3 class="font-editorial text-4xl font-semibold mt-1">Itupeva</h3>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Itupeva nasceu ligada a Jundiaí. Em terras de grandes fazendas de café, foi bairro e, a partir de 1953, distrito jundiaiense, até se emancipar após plebiscito em 1963, com instalação oficial em 21 de março de 1965.</p><p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-3">Hoje é procurada por quem quer mais espaço e áreas verdes, com condomínios, chácaras e casas amplas, a cerca de 17 km de Jundiaí e perto de Vinhedo e Louveira.</p>
+            <div class="grid grid-cols-3 gap-3 mt-5 py-4 border-y border-white/10"><div><div data-n="70.6" data-dec="1" data-suf=" mil" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">70,6 mil</div><div class="text-xs text-[#9aa5b6] mt-1">habitantes (Censo 2022)</div></div><div><div data-n="201" data-suf=" km²" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">201 km²</div><div class="text-xs text-[#9aa5b6] mt-1">de área</div></div><div><div data-n="17" data-suf=" km" class="font-editorial text-2xl font-semibold text-[#e3b074] leading-none">17 km</div><div class="text-xs text-[#9aa5b6] mt-1">de Jundiaí</div></div></div>
+            <ul class="mt-4 space-y-1.5 text-sm text-[#f7f6f2]/85"><li>&bull; Rotina mais tranquila, com natureza por perto</li><li>&bull; Condomínios, chácaras e casas com mais espaço</li><li>&bull; Vizinha de Vinhedo e Louveira, entre 13 e 17 km</li></ul>
+            <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-white/10">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Itupeva%2C+SP" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill">Ver no Google Maps</a>
+              <button type="button" onclick="verImoveisCidade('Itupeva')" class="px-4 py-2 rounded-full text-xs border border-white/20 hover:border-[#c48b47] cursor-pointer">Ver imóveis em Itupeva</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-7 flex flex-wrap items-center gap-3"><a href="#regiao" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Conhecer a região em detalhes</a><p class="text-xs text-[#9aa5b6]">História, mercado, reconhecimentos e valorização, com fontes.</p></div>
+      </div>
+    </section>
+
+
     <section id="privacidade" style="background-color:#070a10">
       <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-28 pb-20">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
@@ -863,6 +806,127 @@
         </div>
       </div>
     </section>
+
+    <section id="sobre" data-subview="sobre" class="subview theme-light pt-28 pb-16 sm:pb-20 border-b border-white/10" style="background-color: var(--bg-twilight);">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12"><a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 max-w-md mx-auto w-full">
+            <figure class="panel-slate rounded-3xl overflow-hidden shadow-2xl">
+              <div class="aspect-[3/4] overflow-hidden"><picture><source srcset="/assets/images/lucas-de-almeida.webp" type="image/webp" /><img src="/assets/images/lucas-de-almeida.jpg" width="700" height="1050" alt="Lucas de Almeida" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" /></picture></div>
+              <figcaption class="p-4 border-t border-white/10">
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e3b074]">Lucas de Almeida</span>
+                <span class="text-xs text-[#9aa5b6] mt-0.5 block">Corretor de imóveis pessoa física • CRECI-SP 284997-F • Jundiaí e Itupeva</span>
+              </figcaption>
+            </figure>
+          </div>
+          <!-- Texto editorial sobre o profissional -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">
+                SOBRE O PROFISSIONAL
+              </span>
+              <span class="h-[1px] w-20 bg-[#e3b074]/40"></span>
+            </div>
+
+            <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.05]">
+              Lucas de Almeida — clareza, critério e presença em Jundiaí e Itupeva
+            </h2>
+
+            <p class="text-sm sm:text-base font-light text-[#f7f6f2]/85 leading-relaxed">
+              Sou <strong class="font-semibold text-[#f7f6f2]">Lucas de Almeida</strong>, corretor de imóveis pessoa física. Na <strong class="font-semibold text-[#f7f6f2]">Lucas Imóveis X</strong>, atuo com meu time e dedicação integral a quem compra, vende, aluga ou busca um imóvel bem encaixado no seu momento de vida em <strong class="font-semibold text-[#f7f6f2]">Jundiaí e Itupeva</strong>.
+            </p>
+
+            <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
+              Em vez de discursos prontos ou pressão para fechar rápido, a proposta é entregar informação honesta sobre bairro, condomínio, custos totais e documentação — construindo autoridade na prática e relações duradouras.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+              <div class="panel-slate rounded-2xl p-4">
+                <div class="text-xs font-bold text-[#e3b074]">Atuação Principal</div>
+                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Foco contínuo no eixo Jundiaí e Itupeva com acompanhamento próximo.</p>
+              </div>
+              <div class="panel-slate rounded-2xl p-4">
+                <div class="text-xs font-bold text-[#e3b074]">Honestidade de Mercado</div>
+                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Prós e contras reais de cada escolha, sem esconder detalhes.</p>
+              </div>
+              <div class="panel-slate rounded-2xl p-4">
+                <div class="text-xs font-bold text-[#e3b074]">Processo Organizado</div>
+                <p class="text-xs font-light text-[#9aa5b6] mt-1 leading-relaxed">Cuidado com documentação, prazos e negociação até o fim.</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="openContactSheet({ origem: 'Sobre Lucas de Almeida', assunto: 'Conversa direta com Lucas de Almeida' })"
+                class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold btn-amber-pill cursor-pointer"
+              >
+                Falar diretamente com Lucas
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vender" data-subview="vender" class="subview pt-28 pb-16 sm:pb-20 border-b border-white/10" style="background-color: #090d14;">
+      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12"><a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
+        <div class="max-w-2xl mb-10">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">Quer vender ou alugar?</h2>
+          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Lucas de Almeida, corretor de imóveis pessoa física, atende direto com seu time em Jundiaí e Itupeva: avaliação com critério, divulgação com foto real e acompanhamento do processo inteiro, sem promessa que não se sustenta.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Avaliação com critério</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Lucas tem formação de perito judicial pelo CRECI-SP e avalia o seu imóvel comparando bairro, padrão, documentação e imóveis parecidos — preço para vender, não para ficar parado no anúncio.</p>
+          </div>
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de locações</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Para quem aluga: contrato claro, vistoria detalhada e gestão mês a mês, com demonstrativos e manutenção classificada e direcionada a quem a lei aponta.</p>
+          </div>
+          <div class="panel-slate rounded-2xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Foto e divulgação</div>
+            <p class="text-xs sm:text-sm font-light text-[#f7f6f2]/85 mt-2 leading-relaxed">Foto real do seu imóvel, anúncio neste site e nas redes, visitas acompanhadas e negociação conduzida até a escritura e o registro. Seus dados de proprietário nunca aparecem no anúncio.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-8">
+          <a href="#encomenda" onclick="presetOrder('Venda')" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Quero vender meu imóvel</a>
+          <a href="#encomenda" onclick="presetOrder('Locação')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Quero alugar meu imóvel</a>
+          <a href="#encomenda" onclick="presetOrder('Administração')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Administração de locação</a>
+        </div>
+        <p class="text-xs text-[#9aa5b6] mt-4">Conte pelo formulário e retornamos pelo WhatsApp. Sem compromisso: primeiro a conversa e a avaliação, depois você decide.</p>
+      </div>
+    </section>
+
+    <section id="encomenda" data-subview="encomenda" class="subview theme-light pt-28 pb-16 sm:pb-20">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-8">
+          <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">ENCOMENDE OU VENDA COM A GENTE</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-2">Não achou o imóvel? Ou quer vender o seu?</h2>
+          <p class="text-sm font-light text-[#9aa5b6] mt-2">Conte rapidamente o que você precisa e retornaremos pelo WhatsApp.</p>
+        </div>
+        <form id="orderForm" class="panel-slate rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="orderWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
+          <div class="sm:col-span-2">
+            <label for="orderType" class="block text-xs mb-1">Eu quero</label>
+            <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
+              <option value="Encomenda">Encomendar um imóvel</option>
+              <option value="Venda">Vender meu imóvel</option>
+              <option value="Locação">Alugar meu imóvel</option>
+              <option value="Administração">Administrar minha locação</option>
+            </select>
+          </div>
+          <div><label for="orderName" class="block text-xs mb-1">Seu nome</label><input id="orderName" type="text" autocomplete="name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura (tipo, região, valor)</label>
+            <textarea id="orderDetails" rows="2" required placeholder="Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
+          <div class="sm:col-span-2"><label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="orderConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" class="underline text-[#e3b074]">Política de Privacidade</a>.</span></label></div>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer">Enviar</button>
+        </form>
+      </div>
+    </section>
+
 
     <section id="imovelPage" style="background-color:#070a10"><div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20"><div id="imovelPageBody"></div></div></section>
 
@@ -911,7 +975,7 @@
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 py-10"><div id="boutiqueList" class="space-y-5"></div></div>
     </section>
 
-    <section id="guia" style="background-color:#070a10">
+    <section id="guia" class="subview" data-subview="guia" style="background-color:#070a10">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-16 text-center">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
         <div class="mx-auto mt-8 w-14 h-14 rounded-full border border-[#c48b47] flex items-center justify-center font-editorial text-2xl text-[#e3b074]">X</div>
@@ -979,10 +1043,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         ÁREA OPERACIONAL INTERNA (EXIBIDA APENAS APÓS LOGIN PELO RODAPÉ)
-         ===================================================================== -->
-    <section id="sobre-guia" class="home-only py-16 sm:py-20" style="background-color:#090d14">
+    <section id="sobre-guia" data-subview="guia" class="subview py-16 sm:py-20" style="background-color:#090d14">
       <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">SOBRE O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
@@ -998,34 +1059,10 @@
       </div>
     </section>
 
-    <section id="encomenda" class="home-only theme-light py-16 sm:py-20">
-      <div class="max-w-3xl mx-auto px-5 sm:px-8">
-        <div class="text-center mb-8">
-          <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">ENCOMENDE OU VENDA COM A GENTE</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-2">Não achou o imóvel? Ou quer vender o seu?</h2>
-          <p class="text-sm font-light text-[#9aa5b6] mt-2">Conte rapidamente o que você precisa e retornaremos pelo WhatsApp.</p>
-        </div>
-        <form id="orderForm" class="panel-slate rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="orderWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
-          <div class="sm:col-span-2">
-            <label for="orderType" class="block text-xs mb-1">Eu quero</label>
-            <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
-              <option value="Encomenda">Encomendar um imóvel</option>
-              <option value="Venda">Vender meu imóvel</option>
-              <option value="Locação">Alugar meu imóvel</option>
-              <option value="Administração">Administrar minha locação</option>
-            </select>
-          </div>
-          <div><label for="orderName" class="block text-xs mb-1">Seu nome</label><input id="orderName" type="text" autocomplete="name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
-          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
-          <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura (tipo, região, valor)</label>
-            <textarea id="orderDetails" rows="2" required placeholder="Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
-          <div class="sm:col-span-2"><label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="orderConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" class="underline text-[#e3b074]">Política de Privacidade</a>.</span></label></div>
-          <button type="submit" class="sm:col-span-2 py-3 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer">Enviar</button>
-        </form>
-      </div>
-    </section>
 
+    <!-- =====================================================================
+         ÁREA OPERACIONAL INTERNA (EXIBIDA APENAS APÓS LOGIN PELO RODAPÉ)
+         ===================================================================== -->
     <section id="internalWorkspace" class="hidden py-16 sm:py-20 border-t-2 border-[#c48b47]" style="background-color: #05070b;">
       <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-white/10">
@@ -1238,7 +1275,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" onclick="openCatalog()" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" onclick="openCatalog()" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#sobre" class="hover:text-[#e3b074]">Sobre</a><a href="#vender" class="hover:text-[#e3b074]">Vender ou alugar</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar imóvel</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
       <div class="flex items-center gap-4">
         <button
           type="button"
@@ -1962,11 +1999,13 @@
       box.innerHTML = sections.map((cat) => {
         const list = alternateOrder(cat.list, cat.i + 1);
         const many = list.length > 2;
+        // Cards sempre ao lado (Lucas, 28/12/2026): toda categoria e fileira
+        // horizontal deslizavel, inclusive com 1 ou 2 imoveis, nunca empilhado.
         const body = list.length === 1
-          ? `<div id="catRow-${cat.slug}" class="lx-cat-single">${wideCard(list[0])}</div>`
+          ? `<div id="catRow-${cat.slug}" class="lx-cat-row lx-cat-row--one" role="region" aria-label="${esc(cat.label)}">${wideCard(list[0])}</div>`
           : list.length === 2
-            ? `<div id="catRow-${cat.slug}" class="lx-cat-double">${list.map(wideCard).join('')}</div>`
-            : `<div id="catRow-${cat.slug}" class="lx-cat-row">${list.map(cleanCard).join('')}</div><div id="catDots-${cat.slug}" class="lx-cat-dots"></div>`;
+            ? `<div id="catRow-${cat.slug}" class="lx-cat-row lx-cat-row--two" role="region" aria-label="${esc(cat.label)}">${list.map(cleanCard).join('')}</div>`
+            : `<div id="catRow-${cat.slug}" class="lx-cat-row" role="region" aria-label="${esc(cat.label)}">${list.map(cleanCard).join('')}</div><div id="catDots-${cat.slug}" class="lx-cat-dots"></div>`;
         return `
         <div class="mb-12 last:mb-0">
           <div class="flex items-end justify-between gap-4 mb-5">
@@ -2499,7 +2538,10 @@
       if (exploreMatch) { exploreFilter = { kind: exploreMatch[1], slug: exploreMatch[2] }; categoryFilter = null; }
       else if (categoryMatch && CATEGORIES.some((c) => c.slug === categoryMatch[1])) { categoryFilter = categoryMatch[1]; exploreFilter = null; }
       else if (h === 'boutique') clearExploreFilter();
-      const view = h === 'guia' || h.startsWith('guia-') ? 'guia' : h === 'boutique' || h.startsWith('boutique-') ? 'boutique' : h === 'privacidade' ? 'privacidade' : (h === 'calculadora' || h === 'bastidores' || h === 'custos') ? 'calculadora' : h === 'regiao' ? 'regiao' : 'home';
+      // Home enxuta (Lucas, 28/12/2026): texto longo vira secao propria, como a
+      // Calculadora. Links antigos seguem funcionando: #cidades abre a Regiao,
+      // #bastidores/#custos a Calculadora, #sobre-guia o Guia.
+      const view = h === 'guia' || h.startsWith('guia-') || h === 'sobre-guia' ? 'guia' : h === 'boutique' || h.startsWith('boutique-') ? 'boutique' : h === 'privacidade' ? 'privacidade' : (h === 'calculadora' || h === 'bastidores' || h === 'custos') ? 'calculadora' : (h === 'regiao' || h === 'cidades') ? 'regiao' : ['sobre', 'vender', 'encomenda'].includes(h) ? h : 'home';
       const prev = document.body.dataset.view;
       document.body.dataset.view = view;
       setPageHeading(view);

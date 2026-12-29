@@ -190,6 +190,24 @@
       #guia-resumo .lx-cta,#captacao .lx-cta{width:100%}
       #captacao .lx-cta-row{flex-direction:column;align-items:stretch}
     }
+
+    /* Carrossel miniatura do Guia na home (29/12/2026): quadradinhos em
+       looping infinito embaixo do botao Abrir o Guia, pausa no toque. */
+    .lx-guide-mini{margin-top:2.25rem}
+    .lx-guide-mini-label{font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e3b074;margin-bottom:.9rem}
+    .lx-guide-mini-row{gap:.85rem!important;padding:.25rem .25rem .85rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent)}
+    .lx-guide-mini-row::-webkit-scrollbar{display:none}
+    .lx-guide-mini-card{flex:0 0 7.5rem!important;width:7.5rem;text-align:center;color:#f7f6f2;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    .lx-guide-mini-thumb{width:7.5rem;height:7.5rem;border-radius:1.25rem;object-fit:cover;display:block;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04);-webkit-user-drag:none;user-drag:none;transition:border-color .2s ease}
+    .lx-guide-mini-placeholder{width:7.5rem;height:7.5rem;border-radius:1.25rem;border:1px dashed rgba(196,139,71,.45);background:linear-gradient(135deg,rgba(196,139,71,.16),rgba(255,255,255,.03));color:#e3b074;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.7rem;font-weight:600;box-sizing:border-box;transition:border-color .2s ease}
+    .lx-guide-mini-card:hover .lx-guide-mini-thumb,.lx-guide-mini-card:hover .lx-guide-mini-placeholder,.lx-guide-mini-card:focus-visible .lx-guide-mini-thumb,.lx-guide-mini-card:focus-visible .lx-guide-mini-placeholder{border-color:rgba(227,176,116,.85)}
+    .lx-guide-mini-name{margin-top:.6rem;font-size:.82rem;font-weight:600;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+    .lx-guide-mini-seg{margin-top:.2rem;font-size:.68rem;font-weight:300;letter-spacing:.04em;color:#9aa5b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    @media(max-width:639px){
+      .lx-guide-mini-card{flex-basis:6.75rem!important;width:6.75rem}
+      .lx-guide-mini-thumb,.lx-guide-mini-placeholder{width:6.75rem;height:6.75rem}
+      .lx-guide-mini{margin-top:1.9rem}
+    }
   
     /* Financiamento e compra (28/12/2026): selos tipograficos dos bancos,
        trilhas em linha do tempo e bloco MCMV. Sem logo copiado/deformado. */
@@ -766,27 +784,31 @@
       </div>
     </section>
 
-    <section id="guia-resumo" class="home-only lx-home-pad border-b border-white/10" style="background-color:#090d14">
+    <section id="captacao" class="home-only theme-light lx-home-pad">
       <div class="lx-home-wrap flex flex-col sm:flex-row sm:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h2 class="font-editorial lx-home-title font-semibold">Quer vender, comprar ou alugar?</h2>
+          <p class="lx-home-lead">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas — para vender, comprar ou alugar.</p>
+        </div>
+        <div class="lx-cta-row shrink-0">
+          <a href="#vender" class="lx-cta font-semibold btn-amber-pill">Como funciona</a>
+          <a href="#encomenda" onclick="presetOrder('Venda')" class="lx-cta border border-black/20 hover:border-[#c48b47]">Falar com Lucas</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="guia-resumo" class="home-only lx-home-pad border-b border-white/10" style="background-color:#090d14">
+      <div class="lx-home-wrap">
         <div class="max-w-xl">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
           <h2 class="font-editorial lx-home-title font-semibold">Conheça a cidade antes de morar nela</h2>
           <p class="lx-home-lead">Comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes.</p>
         </div>
-        <div class="lx-cta-row shrink-0"><a href="#guia" class="lx-cta font-semibold btn-amber-pill">Abrir o Guia</a></div>
-      </div>
-    </section>
-
-    <section id="captacao" class="home-only theme-light lx-home-pad">
-      <div class="lx-home-wrap flex flex-col sm:flex-row sm:items-center justify-between gap-8">
-        <div class="max-w-xl">
-          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial lx-home-title font-semibold">Quer vender ou alugar?</h2>
-          <p class="lx-home-lead">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas.</p>
-        </div>
-        <div class="lx-cta-row shrink-0">
-          <a href="#vender" class="lx-cta font-semibold btn-amber-pill">Como funciona</a>
-          <a href="#encomenda" onclick="presetOrder('Venda')" class="lx-cta border border-black/20 hover:border-[#c48b47]">Falar com Lucas</a>
+        <div class="lx-cta-row"><a href="#guia" class="lx-cta font-semibold btn-amber-pill">Abrir o Guia</a></div>
+        <div id="guideMiniBox" class="lx-guide-mini hidden">
+          <p id="guideMiniLabel" class="lx-guide-mini-label">Em destaque no Guia</p>
+          <div id="guideMiniRow" class="lx-guide-mini-row hscroll" aria-label="Comércios em destaque no Guia"></div>
         </div>
       </div>
     </section>
@@ -2958,7 +2980,29 @@
       if (row._html === html) return;
       row._html = html; row.innerHTML = html; setupLoop('guideFeaturedRow', true);
     }
-    function renderDailyMarquee() { renderGuideDirectory(); renderGuideFeatured(); }
+    // Mini carrossel da home: destaques do Guia em quadradinhos, looping
+    // infinito pelo mesmo motor dos demais carrosseis (pausa no toque/hover).
+    // Sem destaque suficiente, mostra os comercios ativos; sem nenhum, some.
+    function renderGuideMini() {
+      const row = document.getElementById('guideMiniRow'); if (!row) return;
+      const act = activeCommerces();
+      let list = act.filter((c) => c.featured).slice(0, 5);
+      const soDestaques = list.length >= 2;
+      if (!soDestaques) list = act.slice(0, 10);
+      document.getElementById('guideMiniBox').classList.toggle('hidden', !list.length);
+      document.getElementById('guideMiniLabel').textContent = soDestaques ? 'Em destaque no Guia' : 'No Guia';
+      const html = list.map((c) => {
+        const img = safeUrl(c.featPhoto || (Array.isArray(c.photos) && c.photos[0]) || c.logo);
+        return `<a href="#guia" class="lx-guide-mini-card" aria-label="Ver ${esc(c.name)} no Guia">
+          ${img ? `<img src="${esc(img)}" alt="Logo ou fachada de ${esc(c.name)}" loading="lazy" decoding="async" class="lx-guide-mini-thumb">` : `<div class="lx-guide-mini-placeholder" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
+          <div class="lx-guide-mini-name">${esc(c.name)}</div>
+          <div class="lx-guide-mini-seg">${esc(c.segment)}</div>
+        </a>`;
+      }).join('');
+      if (row._html === html) return;
+      row._html = html; row.innerHTML = html; setupLoop('guideMiniRow', true);
+    }
+    function renderDailyMarquee() { renderGuideDirectory(); renderGuideFeatured(); renderGuideMini(); }
     
     function toggleMobileMenu() {
       const m = document.getElementById('mobileMenu');
@@ -3637,7 +3681,8 @@
 
     // ===== CARROSSÉIS EM LOOP INFINITO (direções alternadas) =====
     // Imóveis disponíveis corre para a esquerda.
-    const LOOP_DIR = { guideFeaturedRow: 1 }, LOOP_SPEED = 45;
+    const LOOP_DIR = { guideFeaturedRow: 1, guideMiniRow: 1 }, LOOP_SPEED = 45;
+    const LOOP_SPEEDS = { guideMiniRow: 32 };
     const LOOP_VIEW = { guideFeaturedRow: 'guia' };
     let loopPaused = false;
     function setupLoop(id, force) {
@@ -3663,7 +3708,7 @@
     // avança uma posição; mantém sempre dentro de [setW, 2*setW) (conteúdo periódico, sem salto visível)
     function loopStep(row, dir, dt) {
       if (Math.abs(row.scrollLeft - row._pos) > 3) row._pos = row.scrollLeft;
-      let v = row._pos + (dir * LOOP_SPEED * dt) / 1000;
+      let v = row._pos + (dir * (LOOP_SPEEDS[row.id] || LOOP_SPEED) * dt) / 1000;
       if (v >= 2 * row._setW) v -= row._setW; else if (v < row._setW) v += row._setW;
       row._pos = v; row.scrollLeft = v;
     }

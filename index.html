@@ -174,7 +174,28 @@
       #guia-resumo .lx-cta,#captacao .lx-cta{width:100%}
       #captacao .lx-cta-row{flex-direction:column;align-items:stretch}
     }
-  </style>
+  
+    /* Financiamento e compra (28/12/2026): selos tipograficos dos bancos,
+       trilhas em linha do tempo e bloco MCMV. Sem logo copiado/deformado. */
+    .lx-bank-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scrollbar-width:none}
+    .lx-bank-row::-webkit-scrollbar{display:none}
+    .lx-bank-card{flex:0 0 min(82vw,300px);scroll-snap-align:start;border:1px solid rgba(255,255,255,.12);border-radius:1.25rem;padding:1.25rem;background:rgba(255,255,255,.03)}
+    .lx-bank-seal{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:.02em;font-size:1.05rem;padding:.45rem .8rem;border-radius:.7rem;color:#fff;margin-bottom:.9rem}
+    .lx-bank-card p{font-size:.85rem;line-height:1.55;color:#9aa5b6;font-weight:300}
+    .lx-bank-card a{color:#e3b074;font-size:.8rem;font-weight:600}
+    .lx-trail{position:relative;margin:1.5rem 0 0;padding-left:2.2rem}
+    .lx-trail:before{content:"";position:absolute;left:.85rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(#c48b47,rgba(196,139,71,.15))}
+    .lx-step{position:relative;padding:0 0 1.6rem}
+    .lx-step:last-child{padding-bottom:.2rem}
+    .lx-step-num{position:absolute;left:-2.2rem;top:0;width:1.75rem;height:1.75rem;border-radius:999px;background:#c48b47;color:#140f08;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+    .lx-step h4{color:#f7f6f2;font-weight:700;font-size:1rem}
+    .lx-step p{color:#9aa5b6;font-size:.88rem;line-height:1.6;font-weight:300;margin-top:.25rem;max-width:38rem}
+    .lx-fin details{border:1px solid rgba(255,255,255,.12);border-radius:1rem;padding:1rem 1.1rem;margin-top:.8rem;background:rgba(255,255,255,.02)}
+    .lx-fin summary{cursor:pointer;color:#f7f6f2;font-weight:700}
+    .lx-fin details p,.lx-fin details li{color:#9aa5b6;font-size:.88rem;line-height:1.65;font-weight:300}
+    .lx-fin ul{list-style:disc;padding-left:1.2rem;margin-top:.5rem}
+    .lx-mcmv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:1.2rem}
+</style>
 </head>
 <body>
   <!-- =====================================================================
@@ -198,7 +219,7 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="openContactSheet({ origem: 'Topo • Fale Conosco', assunto: 'Atendimento em Jundiaí e Itupeva' })"
@@ -214,7 +235,7 @@
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -565,6 +586,15 @@
     </section>
 
 
+
+    <section id="mais-imoveis" class="home-only lx-home-pad border-t border-white/10" style="background-color:#070a10" aria-labelledby="maisImoveisTitulo">
+      <div class="lx-home-wrap">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">CARTEIRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+        <h2 id="maisImoveisTitulo" class="font-editorial lx-home-title font-semibold">Mais imóveis</h2>
+        <p class="lx-home-lead" id="maisImoveisLead">Continue vendo a carteira sem repetir o que já apareceu nesta página.</p>
+        <div id="maisImoveisBox" style="margin-top:1.6rem"></div>
+      </div>
+    </section>
     <!-- =====================================================================
          3. LEITURA DE ZONAS, BAIRROS & BASTIDORES DA COMPRA
          ===================================================================== -->
@@ -578,7 +608,7 @@
     <section id="calculadora" class="subview" data-subview="calculadora" style="background-color:#070a10">
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8 pt-28 pb-20">
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
-        <div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PLANEJAMENTO DA COMPRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+        <div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">FINANCIAMENTO E COMPRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
         <p class="text-sm sm:text-base font-light text-[#9aa5b6] max-w-2xl leading-relaxed mb-8">Uma estimativa simples para separar a reserva da documentação e das despesas do financiamento. Não é proposta de banco nem promessa de aprovação: os valores finais dependem da instituição, do cartório e da Prefeitura.</p>
         <div class="max-w-2xl">
           <!-- Calculadora de custos extras -->
@@ -586,7 +616,7 @@
             <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">
               Calculadora
             </span>
-            <h2 id="calculatorHeading" data-page-heading="calculadora" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] mt-1">Custos além do valor do imóvel</h2>
+            <h2 id="calculatorHeading" data-page-heading="calculadora" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] mt-1">Financiamento e compra</h2>
             <p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-1.5 mb-5">
               Estimativa orientativa para planejar sua reserva financeira com tranquilidade.
             </p>
@@ -652,6 +682,53 @@
             </div>
           </div>
         </div>
+
+        <div class="lx-fin" style="margin-top:3.5rem">
+          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">SOBRE FINANCIAMENTO BANCÁRIO</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] leading-tight">Os principais bancos, sem letra miúda</h3>
+          <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-3 max-w-2xl">Condições divulgadas pelos bancos e consultadas em 28/12/2026, sujeitas a análise de crédito, avaliação do imóvel e condições vigentes na proposta. Taxa, cota, prazo e CET variam conforme perfil, renda, imóvel e relacionamento. Selos tipográficos com o nome de cada banco, sem uso de logotipo.</p>
+          <div class="lx-bank-row" style="margin-top:1.4rem" aria-label="Bancos para financiamento imobiliário"><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#005CA9">CAIXA</span><p>SFH e SBPE, prazo divulgado de até 35 anos no SBPE. FGTS pode compor o pagamento, com pelo menos 3 anos de trabalho com carteira assinada. Cota e taxa: simular no canal oficial.</p><p style="margin-top:.7rem"><a href="https://www.caixa.gov.br/voce/habitacao/financiamento/aquisicao-imovel-novo/Paginas/default.aspx" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#EC7000">Itaú</span><p>Crédito imobiliário com prazo de até 35 anos e FGTS na entrada, se elegível. No Uniclass, taxa divulgada a partir de 12,95% a.a. + TR para correntistas, sujeita a análise.</p><p style="margin-top:.7rem"><a href="https://www.itau.com.br/uniclass/credito-imobiliario" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#CC092F">Bradesco</span><p>Residencial até 80% da avaliação e até 35 anos; comercial até 70% e até 20 anos. FGTS permitido no residencial até R$ 2,25 milhão. Taxa varia: simular.</p><p style="margin-top:.7rem"><a href="https://banco.bradesco/html/classic/produtos-servicos/emprestimo-e-financiamento/imoveis/credito-imobiliario-aquisicao-de-imoveis.shtm" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#EC0000">Santander</span><p>Até 90% do imóvel financiado e até 35 anos, com uso do FGTS citado. Taxa personalizada por perfil: comparar o CET na simulação oficial.</p><p style="margin-top:.7rem"><a href="https://www.santander.com.br/emprestimos" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#0038A8">Banco do Brasil</span><p>Até 80% do valor do imóvel e até 420 meses, com FGTS na entrada ou na redução das parcelas, se enquadrado. Taxa varia: simular e comparar o CET.</p><p style="margin-top:.7rem"><a href="https://blog.bb.com.br/quer-financiar-um-imovel-saiba-como-se-preparar-antes-de-comecar-o-processo/" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article><article class="lx-bank-card"><span class="lx-bank-seal" style="background:#003641">Sicoob</span><p>SFH e SFI, aquisição em até 35 anos, com FGTS para compor a entrada observadas as regras do fundo. Cota e taxa variam por cooperativa e análise: confirmar na cooperativa.</p><p style="margin-top:.7rem"><a href="https://www.sicoob.com.br/web/creditoimobiliario" target="_blank" rel="noopener">Simular no canal oficial &rarr;</a></p></article></div>
+
+          <details open><summary>SFH, SBPE e FGTS em linguagem simples</summary>
+            <p style="margin-top:.6rem">No SFH, o valor de avaliação do imóvel vai até R$ 2,25 milhão para uso do FGTS na moradia (Caixa). Acima disso, ou sem FGTS, a operação tende ao SFI, com condições de mercado. SBPE é a origem do recurso, a poupança, e não é sinônimo de SFH.</p>
+            <ul>
+              <li>FGTS: mínimo de 3 anos de trabalho sob o regime do fundo, sem financiamento ativo no SFH e sem imóvel residencial urbano na cidade onde mora ou trabalha, incluídas limítrofes e região metropolitana (Caixa).</li>
+              <li>Imóvel residencial urbano, para moradia, avaliação até R$ 2,25 milhão e sem uso anterior de FGTS em aquisição há menos de 3 anos.</li>
+              <li>Não pode: imóvel comercial, rural, reforma ou terreno sem construção simultânea.</li>
+            </ul>
+          </details>
+          <details><summary>SAC ou Price: qual parcela cabe?</summary>
+            <p style="margin-top:.6rem">Na SAC, a parcela tende a começar maior e cair mês a mês. Na Price, tende a ficar constante, começando menor nas mesmas condições. Indexador, seguros MIP/DFI e tarifas mexem no encargo mensal: compare pelo CET e pela primeira e última parcela da simulação oficial.</p>
+          </details>
+          <details><summary>Custos além da parcela e documentos</summary>
+            <ul>
+              <li>Seguros MIP (morte e invalidez) e DFI (danos ao imóvel) fazem parte do financiamento habitacional e entram no CET; o prêmio varia.</li>
+              <li>Avaliação do imóvel pode ter tarifa, conforme o banco e a proposta.</li>
+              <li>Documentos usuais: identificação, comprovante de renda, última declaração de Imposto de Renda e recibo, além dos documentos do imóvel e do vendedor. A lista exata o banco passa na proposta.</li>
+            </ul>
+          </details>
+
+          <div class="panel-slate rounded-3xl p-6 sm:p-8" style="margin-top:2.2rem">
+            <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">MINHA CASA MINHA VIDA</span>
+            <h3 class="font-editorial text-3xl font-semibold text-[#f7f6f2] mt-1">Faixas vigentes, sem promessa de enquadramento</h3>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-2">Regras consultadas em fonte oficial em 28/12/2026. Enquadramento depende de renda, município, imóvel e análise do banco.</p>
+            <div class="lx-mcmv-grid">
+              <div class="lx-bank-card" style="flex:none"><h4 style="color:#f7f6f2;font-weight:700">Faixa 1</h4><p>Renda familiar até R$ 3.200/mês. Imóvel de R$ 210 mil a R$ 275 mil, conforme o município. Juros nominais de 4,00% a 5,25% ao ano, conforme renda, região e cotista do FGTS.</p></div>
+              <div class="lx-bank-card" style="flex:none"><h4 style="color:#f7f6f2;font-weight:700">Faixa 2</h4><p>Renda de R$ 3.200,01 a R$ 5.000/mês. Imóvel de R$ 210 mil a R$ 275 mil, conforme o município. Juros nominais de 4,75% a 7,00% ao ano, nas mesmas condições.</p></div>
+              <div class="lx-bank-card" style="flex:none"><h4 style="color:#f7f6f2;font-weight:700">Faixa 3</h4><p>Renda de R$ 5.000,01 a R$ 9.600/mês. Imóvel até R$ 400 mil. Juros nominais de 7,66% ao ano para cotista do FGTS e 8,16% para não cotista.</p></div>
+              <div class="lx-bank-card" style="flex:none"><h4 style="color:#f7f6f2;font-weight:700">Classe Média</h4><p>Renda até R$ 13.000/mês. Imóvel até R$ 600 mil. Juros nominais de 10,00% ao ano. Prazo máximo da linha financiada: 35 anos.</p></div>
+            </div>
+            <p class="text-sm font-light text-[#9aa5b6] leading-relaxed mt-4">Subsídio na linha financiada só para renda até R$ 5.000, de até R$ 55 mil, conforme renda e local de moradia, podendo reduzir a entrada. Quem tem outro imóvel residencial, financiamento FGTS/SFH ativo ou benefício similar nos últimos 10 anos, em regra, não pode participar. Mudanças anunciadas para 2027 ainda não são a regra vigente.</p>
+          </div>
+
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] leading-tight" style="margin-top:3rem">Trilha do financiamento</h3>
+          <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-2">Do primeiro cálculo até a chave na mão.</p>
+          <div class="lx-trail"><div class="lx-step"><span class="lx-step-num">1</span><h4>Simulação</h4><p>Compare bancos pelo CET (Custo Efetivo Total), não só pela taxa: ele reúne juros, seguros e tarifas. Simulação não é aprovação.</p></div><div class="lx-step"><span class="lx-step-num">2</span><h4>Análise de crédito</h4><p>O banco confere renda, documentos e comprometimento. Como referência divulgada, a Caixa fala em prestação de até 30% da renda familiar bruta; cada banco tem sua regra.</p></div><div class="lx-step"><span class="lx-step-num">3</span><h4>Avaliação do imóvel</h4><p>Um avaliador credenciado estima o valor de mercado. É sobre a avaliação, e não só sobre o preço anunciado, que a cota financiada costuma incidir. Pode haver tarifa de avaliação, conforme a proposta.</p></div><div class="lx-step"><span class="lx-step-num">4</span><h4>Aprovação e proposta</h4><p>Com crédito e imóvel aprovados, o banco emite a proposta com taxa, prazo, seguros MIP/DFI e CET. Leia tudo antes de assinar e confira se o FGTS entrou como combinado.</p></div><div class="lx-step"><span class="lx-step-num">5</span><h4>Contrato</h4><p>Assinatura do contrato de financiamento com alienação fiduciária: o imóvel fica como garantia do banco até a quitação, e você usa o imóvel normalmente.</p></div><div class="lx-step"><span class="lx-step-num">6</span><h4>ITBI</h4><p>Em Jundiaí, a alíquota geral é de 2,50%. No financiamento SFH/SFI em 60 ou mais prestações, são 1,50% sobre até R$ 120 mil do valor financiado e 2,50% sobre o restante (Prefeitura de Jundiaí). Paga-se antes do registro.</p></div><div class="lx-step"><span class="lx-step-num">7</span><h4>Registro no cartório</h4><p>O contrato é registrado na matrícula do imóvel. Na primeira aquisição residencial financiada pelo SFH, os emolumentos têm redução de 50% por lei; o valor final o cartório confirma.</p></div><div class="lx-step"><span class="lx-step-num">8</span><h4>Liberação</h4><p>Com o contrato registrado, o banco libera o valor ao vendedor. Aí é pegar as chaves e guardar contrato, matrícula atualizada e comprovantes.</p></div></div>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] leading-tight" style="margin-top:3rem">Trilha da compra à vista</h3>
+          <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-2">Sem banco no meio, mas com o mesmo cuidado no papel.</p>
+          <div class="lx-trail"><div class="lx-step"><span class="lx-step-num">1</span><h4>Proposta e reserva</h4><p>Proposta aceita por escrito, com valor, forma de pagamento e prazo. Sinal só com recibo e contrato assinado.</p></div><div class="lx-step"><span class="lx-step-num">2</span><h4>Documentos</h4><p>Conferência de matrícula atualizada, certidões do imóvel e dos vendedores, IPTU e documentos pessoais. É aqui que se evita dor de cabeça depois.</p></div><div class="lx-step"><span class="lx-step-num">3</span><h4>Escritura</h4><p>Lavrado em cartório de notas o instrumento de compra e venda, com o pagamento conforme o combinado.</p></div><div class="lx-step"><span class="lx-step-num">4</span><h4>ITBI</h4><p>Em Jundiaí, 2,50% em regra, sobre o valor de mercado, pago antes do registro (Prefeitura de Jundiaí). Em outra cidade, vale a regra do município do imóvel.</p></div><div class="lx-step"><span class="lx-step-num">5</span><h4>Registro</h4><p>A escritura é registrada na matrícula: é o registro que transfere a propriedade de verdade. Guarde a matrícula atualizada em seu nome.</p></div></div>
+          <p class="text-[11px] font-light text-[#9aa5b6] leading-relaxed" style="margin-top:1.6rem">Fontes oficiais consultadas em 28/12/2026: Caixa, Itaú, Bradesco, Santander, Banco do Brasil, Sicoob, Ministério das Cidades e Prefeitura de Jundiaí (ITBI). Condições divulgadas, sujeitas a análise. Simulação não é aprovação. Antes de decidir, compare o CET e confirme as condições no canal oficial do banco.</p>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 max-w-4xl">
           <div class="panel-slate rounded-2xl p-5"><div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Documentação</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Reserva orientativa de aproximadamente 5% do valor do imóvel.</p></div>
           <div class="panel-slate rounded-2xl p-5"><div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Financiamento</div><p class="text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Despesas aproximadas de R$ 2.000 quando há financiamento, variando por instituição e produto.</p></div>
@@ -673,7 +750,7 @@
             Bastidores da Compra: documentação &amp; custos
           </h2>
           <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
-            Entenda o que pesa além do valor do imóvel antes de fechar negócio. A conta detalhada fica na <a href="#calculadora" class="text-[#e3b074] underline">calculadora de custos</a>; para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
+            Entenda o que pesa além do valor do imóvel antes de fechar negócio. A conta detalhada fica na <a href="#calculadora" class="text-[#e3b074] underline">financiamento e compra</a>; para conhecer os setores da cidade, veja o <a href="#guia" class="text-[#e3b074] underline">Guia</a>.
           </p>
         </div>
 
@@ -1316,7 +1393,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" onclick="openCatalog()" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#sobre" class="hover:text-[#e3b074]">Sobre</a><a href="#vender" class="hover:text-[#e3b074]">Vender ou alugar</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar imóvel</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" onclick="openCatalog()" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Financiamento e compra</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#sobre" class="hover:text-[#e3b074]">Sobre</a><a href="#vender" class="hover:text-[#e3b074]">Vender ou alugar</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar imóvel</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
       <div class="flex items-center gap-4">
         <button
           type="button"
@@ -2067,9 +2144,27 @@
         const row = document.getElementById('catRow-' + cat.slug); if (!row) return;
         row.addEventListener('scroll', () => syncCatNav(cat.slug), { passive: true });
         requestAnimationFrame(() => syncCatNav(cat.slug));
-      });
+        renderMaisImoveis();
+    });
+      renderMaisImoveis();
     }
 
+
+    function renderMaisImoveis() {
+      const box = document.getElementById('maisImoveisBox'); if (!box) return;
+      const alloc = homeAllocation();
+      const shown = new Set([...alloc.featured.map((p) => p.id), ...[...alloc.categories.values()].flat().map((p) => p.id)]);
+      const vis = propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p));
+      const rest = vis.filter((p) => !shown.has(p.id));
+      const lead = document.getElementById('maisImoveisLead');
+      if (rest.length) {
+        if (lead) lead.textContent = rest.length + (rest.length === 1 ? ' imóvel da carteira ainda não apareceu nesta página.' : ' imóveis da carteira ainda não apareceram nesta página.');
+        box.innerHTML = `<div class="lx-cat-row" role="region" aria-label="Mais imóveis">${rest.map(cleanCard).join('')}</div><div class="text-center" style="margin-top:1.8rem"><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo (${vis.length} imóveis)</a></div>`;
+      } else {
+        if (lead) lead.textContent = 'Você já viu os ' + vis.length + ' imóveis da carteira nesta página, cada um uma única vez.';
+        box.innerHTML = `<div class="panel-slate rounded-3xl p-6 sm:p-8" style="text-align:center"><p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Quer comparar todos lado a lado, com filtro por bairro, tipo e valor?</p><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill" style="margin-top:1.2rem">Abrir catálogo completo (${vis.length} imóveis)</a></div>`;
+      }
+    }
     // Alterna a ordem entre secoes vizinhas para o visitante nao ver o mesmo
     // imovel repetido em sequencia: gira a lista e intercala pares/impares.
     // Com poucos imoveis, o conjunto pode se repetir, mas nunca na mesma ordem.
@@ -2289,7 +2384,7 @@
       const priceText = document.getElementById('costPriceReadout').textContent;
       const totalText = document.getElementById('outTotalExtra').textContent;
       openContactSheet({
-        origem: 'Calculadora de custos',
+        origem: 'Financiamento e compra',
         assunto: `Simulação para imóvel de ${priceText} • Reserva extra estimada em ${totalText}`
       });
     }

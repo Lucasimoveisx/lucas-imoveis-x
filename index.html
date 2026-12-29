@@ -1432,10 +1432,10 @@
             </button>
             <button
               type="button"
-              onclick="exportPortalFeed()"
+              onclick="opsOpen('xml')"
               class="px-4 py-2 rounded-full text-xs font-medium bg-white/10 text-[#f7f6f2] hover:bg-white/15 transition cursor-pointer"
             >
-              Exportar feed XML
+              Integrações com portais
             </button>
             <button
               type="button"
@@ -1447,7 +1447,7 @@
           </div>
         </div>
 
-        <div id="opsMenu" class="mb-8"><div class="text-xs font-medium tracking-[0.24em] uppercase text-[#e3b074] mb-3">O que você quer abrir?</div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><button type="button" onclick="opsOpen('properties')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Carteira de imóveis</b><span id="opsTile_properties" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('owners')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Proprietários</b><span id="opsTile_owners" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('docs')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Documentos e declarações</b><span id="opsTile_docs" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('commerces')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configuração do Guia (comércios)</b><span id="opsTile_commerces" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('visits')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Agenda e roteiro de visitas</b><span id="opsTile_visits" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('settings')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configurações do site e do corretor</b><span id="opsTile_settings" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('funnel')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Clientes e funil</b><span id="opsTile_funnel" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('proposals')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Propostas comerciais</b><span id="opsTile_proposals" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('dashboard')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Dashboard de desempenho</b><span id="opsTile_dashboard" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('xml')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Integração XML</b><span id="opsTile_xml" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button></div></div>
+        <div id="opsMenu" class="mb-8"><div class="text-xs font-medium tracking-[0.24em] uppercase text-[#e3b074] mb-3">O que você quer abrir?</div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><button type="button" onclick="opsOpen('properties')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Carteira de imóveis</b><span id="opsTile_properties" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('owners')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Proprietários</b><span id="opsTile_owners" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('docs')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Documentos e declarações</b><span id="opsTile_docs" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('commerces')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configuração do Guia (comércios)</b><span id="opsTile_commerces" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('visits')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Agenda e roteiro de visitas</b><span id="opsTile_visits" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('settings')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Configurações do site e do corretor</b><span id="opsTile_settings" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('funnel')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Clientes e funil</b><span id="opsTile_funnel" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('proposals')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Propostas comerciais</b><span id="opsTile_proposals" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('dashboard')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Dashboard de desempenho</b><span id="opsTile_dashboard" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button><button type="button" onclick="opsOpen('xml')" class="panel-slate rounded-2xl p-5 text-left hover:border-[#c48b47] transition cursor-pointer"><b class="block text-sm text-[#f7f6f2]">Integrações com portais</b><span id="opsTile_xml" class="block text-xs text-[#9aa5b6] mt-1.5"></span></button></div></div>
         <div class="mb-6">
           <label class="sr-only" for="globalSearch">Buscar no painel</label>
           <input id="globalSearch" type="search" placeholder="Buscar imóvel, proprietário, cliente, comércio ou documento…" oninput="globalSearch(this.value)" class="w-full px-4 py-3 rounded-2xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
@@ -1585,17 +1585,7 @@
           <button type="button" onclick="opsOpen('visits')">Agenda</button>
         </nav>
         <div id="opsXmlPanel" class="panel-slate rounded-2xl p-5 sm:p-6">
-          <h3 class="text-sm font-bold text-[#f7f6f2] mb-1">Feed XML para portais</h3>
-          <p class="text-xs text-[#9aa5b6] mb-3">Exporta os imóveis públicos em arquivo XML. A publicação em cada portal ainda depende da conta e do formato aceito por ele.</p>
-          <pre class="p-4 rounded-xl bg-black/55 border border-white/10 text-xs text-[#e3b074] overflow-x-auto"><code>&lt;imovel&gt;
-  &lt;codigo&gt;IMV-301&lt;/codigo&gt;
-  &lt;cidade&gt;Jundiaí&lt;/cidade&gt;
-  &lt;bairro&gt;Medeiros&lt;/bairro&gt;
-  &lt;finalidade&gt;Comprar&lt;/finalidade&gt;
-  &lt;valor&gt;1890000&lt;/valor&gt;
-  &lt;condominio&gt;940&lt;/condominio&gt;
-  &lt;iptu&gt;410&lt;/iptu&gt;
-&lt;/imovel&gt;</code></pre>
+          <div id="portalIntegrations"></div>
         </div>
       </div>
     </section>
@@ -2776,31 +2766,382 @@
       showToast(`Estágio atualizado para "${newStage}".`);
     }
 
+    // ===== INTEGRAÇÕES COM PORTAIS (só CRM/admin, nada público) =====
+    // Chaves na Mão lê um XML por URL uma vez por dia, depois do contrato e do
+    // e-mail de instruções do portal. ZAP/VivaReal/OLX (Grupo OLX) leem feed
+    // VRSync por URL cadastrada no Canal Pro. Este painel configura cada portal,
+    // guarda chave/URL só na parte interna (app_docs/KV, nunca na cópia pública)
+    // e gera o arquivo XML dos imóveis selecionados. Sem contrato/chave do
+    // portal não há envio automático: o passo fica explicado em cada card.
+    let portalIntegrations = null;
+    const PORTAL_DEFS = [
+      { key: 'chaves-na-mao', name: 'Chaves na Mão', format: 'chaves', featured: true,
+        hint: 'Depois de assinar o contrato, o portal manda um e-mail de instruções. Se pedirem o link XML, gere o feed aqui e envie o arquivo/link como o e-mail orientar (atendimento@chavesnamao.com.br). O portal lê o XML uma vez por dia; anúncio novo entra na próxima leitura, não na hora.' },
+      { key: 'zap', name: 'ZAP Imóveis', format: 'vrsync',
+        hint: 'Grupo OLX: com plano contratado, cadastre a URL do feed VRSync no Canal Pro. O portal lê o arquivo periodicamente; sem plano/URL cadastrada não há publicação automática.' },
+      { key: 'vivareal', name: 'VivaReal', format: 'vrsync',
+        hint: 'Grupo OLX: mesmo feed VRSync do ZAP/OLX, cadastrado no Canal Pro com plano contratado. Confira a cota do seu plano antes de ativar.' },
+      { key: 'olx', name: 'OLX', format: 'vrsync',
+        hint: 'Grupo OLX: mesmo feed VRSync, cadastrado no Canal Pro com plano contratado. A leitura pode levar mais tempo que ZAP/VivaReal.' },
+      { key: 'imovelweb', name: 'Imovelweb', format: 'generico',
+        hint: 'Ative quando contratar: o portal/integrador informa o formato e a URL/chave de integração. Cole aqui e gere o feed para conferir os imóveis selecionados.' }
+    ];
+    const portalDef = (it) => PORTAL_DEFS.find((d) => d.key === it.portalKey) || { key: it.portalKey || 'outro', name: it.name || 'Portal', format: it.format || 'generico', hint: 'Portal adicionado por você. Cole a chave/URL que o portal fornecer e gere o feed dos imóveis selecionados; o envio automático depende do contrato e do formato aceito por ele.' };
+    function normPortalIntegration(it) {
+      const d = portalDef(it || {});
+      return {
+        id: String((it && it.id) || ('portal-' + d.key)),
+        portalKey: String((it && it.portalKey) || d.key),
+        name: String((it && it.name) || d.name),
+        format: String((it && it.format) || d.format),
+        enabled: !!(it && it.enabled),
+        account: String((it && it.account) || ''),
+        credential: String((it && it.credential) || ''),
+        feedUrl: String((it && it.feedUrl) || ''),
+        planLimit: (it && it.planLimit !== '' && it.planLimit != null && Number.isFinite(Number(it.planLimit))) ? Number(it.planLimit) : '',
+        selectionMode: (it && it.selectionMode) === 'custom' ? 'custom' : 'all',
+        selectedIds: Array.isArray(it && it.selectedIds) ? [...new Set(it.selectedIds.map(String))] : [],
+        notes: String((it && it.notes) || ''),
+        lastFeedAt: String((it && it.lastFeedAt) || ''),
+        lastFeedCount: Number((it && it.lastFeedCount) || 0),
+        lastSyncAt: String((it && it.lastSyncAt) || ''),
+        lastSyncStatus: String((it && it.lastSyncStatus) || ''),
+        createdAt: String((it && it.createdAt) || new Date().toISOString()),
+        updatedAt: String((it && it.updatedAt) || '')
+      };
+    }
+    function ensurePortalIntegrations() {
+      if (Array.isArray(portalIntegrations)) { portalIntegrations = portalIntegrations.map(normPortalIntegration); return portalIntegrations; }
+      if (typeof settings !== 'undefined' && settings.portalIntegrationsInit) { portalIntegrations = []; return portalIntegrations; }
+      portalIntegrations = PORTAL_DEFS.map((d) => normPortalIntegration({ id: 'portal-' + d.key, portalKey: d.key, name: d.name, format: d.format }));
+      return portalIntegrations;
+    }
+    const portalById = (id) => ensurePortalIntegrations().find((x) => x.id === id);
+    function savePortalIntegrations(msg) {
+      ensurePortalIntegrations();
+      if (typeof settings !== 'undefined') settings.portalIntegrationsInit = true;
+      persist(); renderPortalIntegrations(); opsApply();
+      if (msg) showToast(msg);
+    }
+    // Só imóvel publicado real entra em feed: gate público + sem demo/modelo removido.
+    const portalEligible = () => propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x));
+    function portalSelected(it) {
+      const eligible = portalEligible();
+      if (!it || it.selectionMode !== 'custom') return eligible;
+      const wanted = new Set(it.selectedIds || []);
+      return eligible.filter((x) => wanted.has(String(x.id)));
+    }
+    const portalPhotos = (p) => {
+      const pub = (typeof sbPublicData === 'function') ? sbPublicData(p) : p;
+      const list = [...(Array.isArray(pub.photos) ? pub.photos : []), pub.photo].filter(Boolean);
+      return [...new Set(list)].map((u) => /^https:\/\//i.test(u) ? u : (LX_CONFIG.siteUrl.replace(/\/$/, '') + (u.startsWith('/') ? u : '/' + u))).slice(0, 30);
+    };
+    function portalIssues(it, p) {
+      const pub = (typeof sbPublicData === 'function') ? sbPublicData(p) : p;
+      const issues = [], rent = pub.finalidade === 'Locação' || pub.purpose === 'Alugar';
+      const price = rent ? (pub.rent || pub.price) : pub.price;
+      if (!price) issues.push('sem preço');
+      if (!pub.city || !pub.neighborhood) issues.push('sem cidade/bairro');
+      if (String(pub.description || '').trim().length < 50) issues.push('descrição curta');
+      const photos = portalPhotos(p);
+      if (!photos.length) issues.push('sem foto pública');
+      if (it.format === 'vrsync' && photos.filter((u) => /\.jpe?g(\?|$)/i.test(u)).length < 5) issues.push('menos de 5 fotos JPG (VRSync)');
+      if (String(pub.title || '').length > 100) issues.push('título passa de 100 caracteres (será cortado)');
+      return issues;
+    }
+    const escXml = (v) => String(v ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+    const xmlNum = (v) => (v === '' || v == null || !Number.isFinite(Number(v))) ? '' : String(Number(v));
+    const xmlInt = (v) => (v === '' || v == null || !Number.isFinite(Number(v))) ? '' : String(Math.round(Number(v)));
+    const portalRent = (pub) => pub.finalidade === 'Locação' || pub.purpose === 'Alugar';
+    const portalBoth = (pub) => pub.finalidade === 'Venda e locação';
+    function cnmType(pub) {
+      const t = normTxt(pub.type), commercial = /comercial|galpao|salao|sala/.test(normTxt([pub.categoria, pub.zone, pub.type].join(' ')));
+      if (/galpao/.test(t)) return ['CO', 'Galpão / Depósito'];
+      if (/salao|ponto/.test(t)) return ['CO', 'Ponto Comercial'];
+      if (/sala|conj/.test(t)) return ['CO', 'Conj. Comercial / Sala'];
+      if (/chacara|sitio/.test(t)) return ['RE', 'Sítio / Chácara'];
+      if (/fazenda/.test(t)) return ['CO', 'Fazenda'];
+      if (/terreno/.test(t)) return commercial ? ['CO', 'Terreno comercial'] : ['RE', /condominio/.test(t) ? 'Terreno em Condomínio' : 'Terreno / Lote'];
+      if (/cobertura/.test(t)) return ['RE', 'Cobertura'];
+      if (/apartamento|flat|loft|kitnet|studio/.test(t)) return ['RE', /flat/.test(t) ? 'Flat' : /loft/.test(t) ? 'Loft' : /kitnet|studio/.test(t) ? 'Kitnet / Stúdio' : 'Apartamento'];
+      return commercial ? ['CO', 'Casa / Sobrado Comercial'] : ['RE', /condominio/.test(t) || pub.condoName ? 'Casa / Sobrado em Condomínio' : 'Casa / Sobrado'];
+    }
+    function buildChavesFeed(list) {
+      const items = list.map((p) => {
+        const pub = sbPublicData(p), rent = portalRent(pub), both = portalBoth(pub), [fin, tipo] = cnmType(pub);
+        const photos = portalPhotos(p).filter((u) => /\.(jpe?g|webp)(\?|$)/i.test(u));
+        const upd = pub.updatedAt ? String(pub.updatedAt).slice(0, 19).replace('T', ' ') : '';
+        return `    <imovel>
+      <referencia>${escXml(pub.id)}</referencia>
+      <codigo_cliente>${escXml(pub.id)}</codigo_cliente>
+      <link_cliente>${escXml(propUrl(pub.id))}</link_cliente>
+      <titulo>${escXml(String(pub.title || '').slice(0, 100))}</titulo>
+      <transacao>${rent && !both ? 'L' : 'V'}</transacao>
+      <transacao2>${both ? 'L' : ''}</transacao2>
+      <finalidade>${fin}</finalidade>
+      <finalidade2></finalidade2>
+      <destaque>${pub.featured ? 1 : 0}</destaque>
+      <tipo>${escXml(tipo)}</tipo>
+      <tipo2></tipo2>
+      <valor>${xmlNum(rent && !both ? (pub.rent || pub.price) : pub.price)}</valor>
+      <valor_locacao>${both ? xmlNum(pub.rent) : ''}</valor_locacao>
+      <valor_iptu>${pub.iptuKnown ? xmlNum(pub.iptu) : ''}</valor_iptu>
+      <valor_condominio>${pub.condoKnown ? xmlNum(pub.condo) : ''}</valor_condominio>
+      <area_total>${xmlNum(pub.lotArea || pub.totalArea)}</area_total>
+      <area_util>${xmlNum(pub.builtArea || pub.totalArea)}</area_util>
+      <quartos>${xmlInt(pub.dorms || pub.roomsCount)}</quartos>
+      <suites>${xmlInt(pub.suites)}</suites>
+      <garagem>${xmlInt(pub.vagas || parseInt(pub.parking))}</garagem>
+      <banheiro>${xmlInt(pub.bathrooms)}</banheiro>
+      <estado>SP</estado>
+      <cidade>${escXml(pub.city)}</cidade>
+      <bairro>${escXml(pub.neighborhood)}</bairro>
+      <cep></cep>
+      <endereco></endereco>
+      <numero></numero>
+      <complemento></complemento>
+      <descritivo>${escXml(String(pub.description || '').slice(0, 3000))}</descritivo>
+      <fotos_imovel>${photos.map((u) => `\n        <foto><url>${escXml(u)}</url><data_atualizacao>${escXml(upd)}</data_atualizacao></foto>`).join('')}
+      </fotos_imovel>
+      <data_atualizacao>${escXml(upd)}</data_atualizacao>
+      <aceita_troca>${pub.barter && pub.barter.accepts ? 1 : 0}</aceita_troca>
+      <periodo_locacao>${rent || both ? 1 : ''}</periodo_locacao>
+      <esconder_endereco_imovel>1</esconder_endereco_imovel>
+    </imovel>`;
+      }).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<Document>\n  <imoveis>\n${items}\n  </imoveis>\n</Document>\n`;
+    }
+    function vrType(pub) {
+      const t = normTxt(pub.type);
+      if (/galpao/.test(t)) return 'Commercial / Industrial';
+      if (/sala|conj|salao|ponto/.test(t)) return 'Commercial / Business';
+      if (/terreno/.test(t)) return 'Residential / Land Lot';
+      if (/chacara|sitio|fazenda/.test(t)) return 'Residential / Farm Ranch';
+      if (/apartamento|cobertura|flat|loft|kitnet|studio/.test(t)) return 'Residential / Apartment';
+      return 'Residential / Home';
+    }
+    function buildVrsyncFeed(list) {
+      const items = list.map((p) => {
+        const pub = sbPublicData(p), rent = portalRent(pub), both = portalBoth(pub);
+        const photos = portalPhotos(p).filter((u) => /\.jpe?g(\?|$)/i.test(u));
+        return `    <Listing>
+      <ListingID>${escXml(pub.id)}</ListingID>
+      <Title>${escXml(String(pub.title || '').slice(0, 100))}</Title>
+      <TransactionType>${both ? 'Sale/Rent' : rent ? 'For Rent' : 'For Sale'}</TransactionType>
+      <DetailViewUrl>${escXml(propUrl(pub.id))}</DetailViewUrl>
+      <Media>${photos.map((u, i) => `\n        <Item medium="image"${i === 0 ? ' primary="true"' : ''}>${escXml(u)}</Item>`).join('')}
+      </Media>
+      <Details>
+        <PropertyType>${escXml(vrType(pub))}</PropertyType>
+        <Description>${escXml(String(pub.description || '').slice(0, 3000))}</Description>
+        ${!rent || both ? `<ListPrice currency="BRL">${xmlInt(pub.price)}</ListPrice>` : ''}
+        ${rent || both ? `<RentalPrice currency="BRL" period="Monthly">${xmlInt(pub.rent || pub.price)}</RentalPrice>` : ''}
+        ${pub.condoKnown ? `<PropertyAdministrationFee currency="BRL">${xmlInt(pub.condo)}</PropertyAdministrationFee>` : ''}
+        ${pub.iptuKnown ? `<YearlyTax currency="BRL">${xmlInt(pub.iptu)}</YearlyTax>` : ''}
+        <LivingArea unit="square metres">${xmlNum(pub.builtArea || pub.totalArea)}</LivingArea>
+        <LotArea unit="square metres">${xmlNum(pub.lotArea)}</LotArea>
+        <Bedrooms>${xmlInt(pub.dorms || pub.roomsCount)}</Bedrooms>
+        <Suites>${xmlInt(pub.suites)}</Suites>
+        <Bathrooms>${xmlInt(pub.bathrooms)}</Bathrooms>
+        <Garage>${xmlInt(pub.vagas || parseInt(pub.parking))}</Garage>
+      </Details>
+      <Location displayAddress="Neighborhood">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>${escXml(pub.city)}</City>
+        <Neighborhood>${escXml(pub.neighborhood)}</Neighborhood>
+      </Location>
+      <ContactInfo>
+        <Name>Lucas</Name>
+        <Email>${escXml((typeof settings !== 'undefined' && settings.email) || '')}</Email>
+        <Telephone>${escXml((typeof settings !== 'undefined' && settings.whats) || '(11) 97039-9561')}</Telephone>
+      </ContactInfo>
+    </Listing>`;
+      }).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.vivareal.com/schemas/1.0/VRSync http://xml.vivareal.com/vrsync.xsd">\n  <Header>\n    <Provider>Lucas</Provider>\n    <Email>${escXml((typeof settings !== 'undefined' && settings.email) || '')}</Email>\n    <ContactName>Lucas</ContactName>\n    <PublishDate>${new Date().toISOString()}</PublishDate>\n  </Header>\n  <Listings>\n${items}\n  </Listings>\n</ListingDataFeed>\n`;
+    }
+    function buildGenericFeed(it, list) {
+      const items = list.map((p) => {
+        const pub = sbPublicData(p), rent = portalRent(pub);
+        return `  <imovel>
+    <codigo>${escXml(pub.id)}</codigo>
+    <titulo>${escXml(String(pub.title || '').slice(0, 100))}</titulo>
+    <tipo>${escXml(pub.type)}</tipo>
+    <finalidade>${escXml(pub.finalidade || (rent ? 'Locação' : 'Venda'))}</finalidade>
+    <estado>SP</estado>
+    <cidade>${escXml(pub.city)}</cidade>
+    <bairro>${escXml(pub.neighborhood)}</bairro>
+    <preco>${xmlNum(rent ? (pub.rent || pub.price) : pub.price)}</preco>
+    <condominio_mensal>${pub.condoKnown ? xmlNum(pub.condo) : ''}</condominio_mensal>
+    <iptu>${pub.iptuKnown ? xmlNum(pub.iptu) : ''}</iptu>
+    <area_terreno_m2>${xmlNum(pub.lotArea)}</area_terreno_m2>
+    <area_construida_m2>${xmlNum(pub.builtArea)}</area_construida_m2>
+    <dormitorios>${xmlInt(pub.dorms || pub.roomsCount)}</dormitorios>
+    <suites>${xmlInt(pub.suites)}</suites>
+    <banheiros>${xmlInt(pub.bathrooms)}</banheiros>
+    <vagas>${xmlInt(pub.vagas || parseInt(pub.parking))}</vagas>
+    <descricao>${escXml(String(pub.description || '').slice(0, 3000))}</descricao>
+    <url>${escXml(propUrl(pub.id))}</url>
+    <fotos>${portalPhotos(p).map((u) => `\n      <foto>${escXml(u)}</foto>`).join('')}
+    </fotos>
+  </imovel>`;
+      }).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Feed ${escXml(it.name)} gerado em ${new Date().toISOString()} -->\n<imoveis>\n${items}\n</imoveis>\n`;
+    }
+    function buildPortalFeed(it) {
+      const list = portalSelected(it);
+      const xml = it.format === 'chaves' ? buildChavesFeed(list) : it.format === 'vrsync' ? buildVrsyncFeed(list) : buildGenericFeed(it, list);
+      return { list, xml };
+    }
+    function generatePortalFeed(id) {
+      const it = portalById(id); if (!it) return;
+      const { list, xml } = buildPortalFeed(it);
+      if (!list.length) { showToast('Nenhum imóvel publicado selecionado para ' + it.name + '.'); return; }
+      const slug = lxSlug(it.name) || 'portal';
+      saveFile(`feed-${slug}-lucas-imoveis-x.xml`, new Blob([xml], { type: 'application/xml;charset=utf-8' }));
+      it.lastFeedAt = new Date().toISOString(); it.lastFeedCount = list.length;
+      it.lastSyncStatus = 'Feed gerado (' + list.length + ' imóveis), aguardando leitura do portal';
+      it.updatedAt = it.lastFeedAt;
+      savePortalIntegrations('Feed XML de ' + it.name + ' gerado com ' + list.length + ' imóveis. A publicação depende do contrato/leitura do portal.');
+    }
+    // Botão antigo do topo continua funcionando: gera o feed geral.
     function exportPortalFeed() {
-      const escXml = (v) => String(v ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-      const items = propertiesList.filter(isPublic).map((p) => { normalizeProperty(p); return `  <imovel>
-    <codigo>${escXml(p.id)}</codigo>
-    <titulo>${escXml(p.title)}</titulo>
-    <tipo>${escXml(p.type)}</tipo>
-    <finalidade>${escXml(p.finalidade || (isRent(p) ? 'Locação' : 'Venda'))}</finalidade>
-    <cidade>${escXml(p.city)}</cidade>
-    <bairro>${escXml(p.neighborhood)}</bairro>
-    <preco>${isRent(p) ? (p.rent || p.price || 0) : (p.price || 0)}</preco>
-    <condominio_mensal>${p.condoKnown ? p.condo || 0 : ''}</condominio_mensal>
-    <iptu_mensal>${p.iptuKnown ? p.iptu || 0 : ''}</iptu_mensal>
-    <area_terreno_m2>${p.lotArea || ''}</area_terreno_m2>
-    <area_construida_m2>${p.builtArea || ''}</area_construida_m2>
-    <area_total_m2>${p.totalArea || ''}</area_total_m2>
-    <dormitorios>${p.dorms || p.roomsCount || ''}</dormitorios>
-    <suites>${p.suites || ''}</suites>
-    <banheiros>${p.bathrooms || ''}</banheiros>
-    <vagas>${p.vagas || parseInt(p.parking) || ''}</vagas>
-    <descricao>${escXml(p.description)}</descricao>
-    <url>${escXml(propUrl(p.id))}</url>
-  </imovel>`; }).join('\n');
-      const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<imoveis>\n${items}\n</imoveis>`], { type: 'application/xml;charset=utf-8' });
-      saveFile('imoveis-lucas-imoveis-x.xml', blob);
-      showToast('Feed XML exportado. A publicação no portal depende da conta e do formato de cada portal.');
+      const it = normPortalIntegration({ id: 'portal-geral', portalKey: 'geral', name: 'Portais', format: 'generico', selectionMode: 'all' });
+      const { list, xml } = buildPortalFeed(it);
+      saveFile('imoveis-lucas-imoveis-x.xml', new Blob([xml], { type: 'application/xml;charset=utf-8' }));
+      showToast('Feed XML exportado com ' + list.length + ' imóveis. A publicação em cada portal depende da conta e do formato de cada portal.');
+    }
+    function portalField(id, field, value) {
+      const it = portalById(id); if (!it) return;
+      if (field === 'enabled') it.enabled = !!value;
+      else if (field === 'planLimit') it.planLimit = value === '' ? '' : Math.max(0, Number(value) || 0);
+      else if (['name', 'account', 'credential', 'feedUrl', 'notes', 'selectionMode'].includes(field)) it[field] = String(value ?? '');
+      else return;
+      it.updatedAt = new Date().toISOString();
+      savePortalIntegrations(field === 'enabled' ? (it.name + (it.enabled ? ' ativado.' : ' desativado.')) : '');
+    }
+    function portalToggleProperty(id, propId, checked) {
+      const it = portalById(id); if (!it) return;
+      const set = new Set(it.selectionMode === 'custom' ? (it.selectedIds || []) : portalEligible().map((x) => String(x.id)));
+      if (checked) set.add(String(propId)); else set.delete(String(propId));
+      it.selectedIds = [...set]; it.selectionMode = 'custom'; it.updatedAt = new Date().toISOString();
+      savePortalIntegrations('');
+    }
+    function portalSelectAll(id, all) {
+      const it = portalById(id); if (!it) return;
+      it.selectionMode = 'custom';
+      it.selectedIds = all ? portalEligible().map((x) => String(x.id)) : [];
+      it.updatedAt = new Date().toISOString();
+      savePortalIntegrations(all ? 'Todos os publicados selecionados em ' + it.name + '.' : 'Seleção limpa em ' + it.name + '.');
+    }
+    function addPortalIntegration() {
+      const input = document.getElementById('newPortalName');
+      const name = String((input && input.value) || '').trim();
+      if (!name) { showToast('Digite o nome do portal.'); return; }
+      const id = 'portal-' + (lxSlug(name) || 'outro') + '-' + Date.now().toString(36);
+      ensurePortalIntegrations().push(normPortalIntegration({ id, portalKey: 'outro', name, format: 'generico' }));
+      savePortalIntegrations(name + ' adicionado. Cole a chave/URL quando o portal fornecer.');
+    }
+    async function deletePortalIntegration(id) {
+      if (roleBlock('delete')) return;
+      const it = portalById(id); if (!it) return;
+      if (!await askStrong(`Excluir a integração com ${it.name}?\nEla sai do painel e vai para a lixeira (dá para restaurar). A chave/URL salva vai junto, só na parte interna.`, it.name)) return;
+      toTrash('portal', it, 'Integração ' + it.name);
+      portalIntegrations = ensurePortalIntegrations().filter((x) => x.id !== id);
+      savePortalIntegrations(it.name + ' excluído e movido para a lixeira.');
+      renderTrash();
+    }
+    function markPortalSynced(id) {
+      const it = portalById(id); if (!it) return;
+      it.lastSyncAt = new Date().toISOString();
+      it.lastSyncStatus = 'Leitura confirmada por você';
+      it.updatedAt = it.lastSyncAt;
+      savePortalIntegrations('Leitura de ' + it.name + ' registrada.');
+    }
+    function togglePortalCredential(id) {
+      const input = document.getElementById('portalCred_' + jsId(id));
+      if (input) input.type = input.type === 'password' ? 'text' : 'password';
+    }
+    function renderPortalIntegrations() {
+      const box = document.getElementById('portalIntegrations'); if (!box) return;
+      const list = ensurePortalIntegrations();
+      const eligible = portalEligible();
+      const inputCls = 'w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]';
+      const labelCls = 'block text-[11px] font-semibold tracking-wide uppercase text-[#9aa5b6] mb-1';
+      const btnThin = 'px-4 py-2 rounded-full text-xs font-semibold border border-[#c48b47]/70 text-[#e3b074] bg-transparent cursor-pointer';
+      const btnGhost = 'px-4 py-2 rounded-full text-xs border border-white/20 text-[#f7f6f2] bg-transparent cursor-pointer';
+      const cards = list.map((it) => {
+        const def = portalDef(it), selected = portalSelected(it);
+        const withIssues = selected.map((p) => [p, portalIssues(it, p)]).filter(([, i]) => i.length);
+        const overLimit = it.planLimit !== '' && selected.length > it.planLimit;
+        const status = it.lastSyncStatus || (it.enabled ? 'Ativado, aguardando contrato/leitura do portal' : 'Desativado');
+        const last = it.lastSyncAt ? 'Última sincronização/leitura: ' + fmtDT(it.lastSyncAt) : it.lastFeedAt ? 'Último feed gerado: ' + fmtDT(it.lastFeedAt) + ' (' + it.lastFeedCount + ' imóveis)' : 'Nenhum feed gerado ainda';
+        const checks = eligible.map((p) => {
+          const checked = it.selectionMode !== 'custom' || (it.selectedIds || []).includes(String(p.id));
+          const issues = portalIssues(it, p);
+          return `<label class="flex items-start gap-2.5 rounded-xl border border-white/10 bg-black/25 px-3 py-2.5 cursor-pointer">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="portalToggleProperty('${jsId(it.id)}','${jsId(p.id)}',this.checked)" class="mt-0.5 w-4 h-4 shrink-0 accent-[#c48b47]">
+            <span class="min-w-0 text-xs leading-relaxed"><b class="text-[#f7f6f2]">${esc(p.id)}</b>&nbsp; <span class="text-[#9aa5b6]">${esc(p.neighborhood || '')} · ${esc(p.city || '')}</span><br><span class="text-[#f7f6f2]/85">${esc(String(p.title || '').slice(0, 90))}</span>${issues.length ? `<br><span class="text-amber-200">Conferir: ${esc(issues.join(', '))}</span>` : ''}</span>
+          </label>`;
+        }).join('');
+        return `<article class="rounded-2xl border ${def.featured ? 'border-[#c48b47]/60' : 'border-white/10'} bg-black/25 p-4 sm:p-5" style="min-width:0">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div style="min-width:0">
+              <h4 class="text-base font-bold text-[#f7f6f2]">${esc(it.name)}${def.featured ? ' <span class="text-[11px] font-semibold uppercase tracking-wider text-[#e3b074]">· foco agora</span>' : ''}</h4>
+              <p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed">${esc(def.hint)}</p>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-[#f7f6f2] cursor-pointer shrink-0">
+              <input type="checkbox" ${it.enabled ? 'checked' : ''} onchange="portalField('${jsId(it.id)}','enabled',this.checked)" class="w-5 h-5 accent-[#c48b47]"> ${it.enabled ? 'Ativado' : 'Desativado'}
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-3 text-[11px]">
+            <span class="px-2.5 py-1 rounded-full border border-white/15 text-[#f7f6f2]/90">${esc(status)}</span>
+            <span class="px-2.5 py-1 rounded-full border border-white/15 text-[#9aa5b6]">${esc(last)}</span>
+            <span class="px-2.5 py-1 rounded-full border ${overLimit ? 'border-red-400/50 text-red-200' : 'border-white/15 text-[#9aa5b6]'}">${selected.length} de ${eligible.length} publicados selecionados${it.planLimit !== '' ? ' · limite do plano: ' + it.planLimit : ''}</span>
+            ${withIssues.length ? `<span class="px-2.5 py-1 rounded-full border border-amber-300/40 text-amber-200">${withIssues.length} com ponto para conferir</span>` : ''}
+          </div>
+          ${overLimit ? '<p class="text-xs text-red-200 mt-2">Você selecionou mais imóveis que o limite do plano. Reduza a seleção ou ajuste o limite.</p>' : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="${labelCls}" for="portalName_${jsId(it.id)}">Nome do portal</label><input id="portalName_${jsId(it.id)}" value="${esc(it.name)}" onchange="portalField('${jsId(it.id)}','name',this.value)" class="${inputCls}"></div>
+            <div><label class="${labelCls}" for="portalAccount_${jsId(it.id)}">Conta / e-mail no portal</label><input id="portalAccount_${jsId(it.id)}" value="${esc(it.account)}" placeholder="e-mail ou usuário da conta" autocomplete="off" onchange="portalField('${jsId(it.id)}','account',this.value)" class="${inputCls}"></div>
+            <div><label class="${labelCls}" for="portalCred_${jsId(it.id)}">Chave / token (só interno)</label><div class="flex gap-2"><input id="portalCred_${jsId(it.id)}" type="password" value="${esc(it.credential)}" placeholder="cole se o portal fornecer" autocomplete="off" onchange="portalField('${jsId(it.id)}','credential',this.value)" class="${inputCls}"><button type="button" onclick="togglePortalCredential('${jsId(it.id)}')" class="${btnGhost} shrink-0">Ver</button></div></div>
+            <div><label class="${labelCls}" for="portalFeed_${jsId(it.id)}">URL do feed / integração</label><input id="portalFeed_${jsId(it.id)}" type="url" value="${esc(it.feedUrl)}" placeholder="URL do feed/integração" autocomplete="off" onchange="portalField('${jsId(it.id)}','feedUrl',this.value)" class="${inputCls}"></div>
+            <div><label class="${labelCls}" for="portalLimit_${jsId(it.id)}">Limite de anúncios do plano</label><input id="portalLimit_${jsId(it.id)}" type="number" min="0" value="${esc(it.planLimit)}" placeholder="ex.: 5" onchange="portalField('${jsId(it.id)}','planLimit',this.value)" class="${inputCls}"></div>
+            <div><label class="${labelCls}" for="portalMode_${jsId(it.id)}">Imóveis enviados</label><select id="portalMode_${jsId(it.id)}" onchange="portalField('${jsId(it.id)}','selectionMode',this.value)" class="${inputCls}"><option value="all" ${it.selectionMode !== 'custom' ? 'selected' : ''}>Todos os publicados reais</option><option value="custom" ${it.selectionMode === 'custom' ? 'selected' : ''}>Só os que eu marcar abaixo</option></select></div>
+            <div class="sm:col-span-2"><label class="${labelCls}" for="portalNotes_${jsId(it.id)}">Anotações (plano, contato, prazo)</label><textarea id="portalNotes_${jsId(it.id)}" rows="2" onchange="portalField('${jsId(it.id)}','notes',this.value)" class="${inputCls}">${esc(it.notes)}</textarea></div>
+          </div>
+          <details class="mt-4" ${it.selectionMode === 'custom' ? 'open' : ''}>
+            <summary class="text-xs font-semibold text-[#e3b074] cursor-pointer py-2">Escolher imóveis (${selected.length} selecionados)</summary>
+            <div class="flex flex-wrap gap-2 my-2">
+              <button type="button" onclick="portalSelectAll('${jsId(it.id)}',true)" class="${btnGhost}">Marcar todos</button>
+              <button type="button" onclick="portalSelectAll('${jsId(it.id)}',false)" class="${btnGhost}">Limpar seleção</button>
+            </div>
+            <p class="text-[11px] text-[#9aa5b6] mb-2">Só aparecem imóveis publicados reais. Segurado, oculto, modelo e vendido/alugado não entram. Proprietário e endereço completo nunca vão no feed.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" style="max-height:340px;overflow:auto;padding-right:2px">${checks || '<p class="text-xs text-[#9aa5b6]">Nenhum imóvel publicado no momento.</p>'}</div>
+          </details>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button type="button" onclick="generatePortalFeed('${jsId(it.id)}')" class="${btnThin}">Gerar feed XML</button>
+            <button type="button" onclick="markPortalSynced('${jsId(it.id)}')" class="${btnGhost}">Registrar leitura confirmada</button>
+            <button type="button" onclick="deletePortalIntegration('${jsId(it.id)}')" class="px-4 py-2 rounded-full text-xs border border-red-400/40 text-red-200 bg-transparent cursor-pointer">Excluir integração</button>
+          </div>
+        </article>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+          <div style="min-width:0">
+            <h3 class="text-base font-bold text-[#f7f6f2]">Integrações com portais</h3>
+            <p class="text-xs text-[#9aa5b6] mt-1 leading-relaxed" style="max-width:760px">Configure cada portal, escolha os imóveis e gere o feed XML. Chave, token e URL ficam só aqui dentro do painel, nunca no site público. Sem contrato e leitura do portal, nada é publicado automaticamente.</p>
+          </div>
+          <span class="text-[11px] px-2.5 py-1 rounded-full border border-[#c48b47]/50 text-[#e3b074] shrink-0">${eligible.length} publicados reais</span>
+        </div>
+        <div class="rounded-2xl border border-[#c48b47]/40 bg-[#c48b47]/10 px-4 py-3 mb-4 text-xs text-[#f7f6f2]/90 leading-relaxed">
+          <b class="text-[#e3b074]">Chaves na Mão:</b> feche o orçamento/contrato, leia o e-mail de instruções do portal, ative aqui, marque os imóveis e gere o feed. Se pedirem o link XML, envie como o e-mail orientar. A leitura é uma vez por dia.
+        </div>
+        <div class="space-y-4">${cards || '<p class="text-sm text-[#9aa5b6]">Nenhuma integração cadastrada. Adicione um portal abaixo.</p>'}</div>
+        <div class="flex flex-col sm:flex-row gap-2 mt-5">
+          <input id="newPortalName" placeholder="Nome de outro portal" class="${inputCls}" style="flex:1">
+          <button type="button" onclick="addPortalIntegration()" class="${btnThin} shrink-0">+ Adicionar portal</button>
+        </div>`;
     }
 
     // =========================================================================
@@ -3862,6 +4203,7 @@
         try {
           await KV.set('properties', propertiesList.map(storable)); await KV.set('owners', owners); await KV.set('settings', settings); await KV.set('commerces', dailyCommerceList); await KV.set('visits', visits); await KV.set('clients', crmLeads); await KV.set('proposals', proposals); await KV.set('trash', trashItems);
           await KV.set('signedDocs', signedDocs.map((d) => ({ ...d, pdfUrl: undefined })));
+          await KV.set('portalIntegrations', portalIntegrations);
           setStoreNote('Salvo neste navegador às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + (localStorage.getItem('lx_sb') ? '. Sincronizando com o banco...' : '. Sem sessão do banco neste navegador.'));
         } catch (e) { setStoreNote('Não foi possível salvar neste navegador: ' + (e && e.message ? e.message : 'erro desconhecido') + ' Tentando salvar direto no banco...'); }
         if (SB.on) setTimeout(sbPush, 0);
@@ -3869,7 +4211,7 @@
     }
     async function loadStore() {
       try {
-        const [pr, ow, se, sd, cm, vi, cl, pp, tr] = await Promise.all(['properties', 'owners', 'settings', 'signedDocs', 'commerces', 'visits', 'clients', 'proposals', 'trash'].map((k) => KV.get(k)));
+        const [pr, ow, se, sd, cm, vi, cl, pp, tr, pi] = await Promise.all(['properties', 'owners', 'settings', 'signedDocs', 'commerces', 'visits', 'clients', 'proposals', 'trash', 'portalIntegrations'].map((k) => KV.get(k)));
         if (Array.isArray(tr)) trashItems = tr;
         if (cm && cm.length) { dailyCommerceList.splice(0, dailyCommerceList.length, ...cm); dailyCommerceList.forEach(normCommerce); }
         if (pr && pr.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, pr.map(reviveUrls)));
@@ -3880,9 +4222,10 @@
         if (pp) proposals = pp;
         if (se) settings = { ...settings, ...se };
         if (sd) signedDocs = sd.map((d) => ({ ...d, pdfUrl: d.pdf ? URL.createObjectURL(d.pdf) : '' }));
+        if (Array.isArray(pi)) portalIntegrations = pi.map(normPortalIntegration);
         setStoreNote(pr ? 'Dados carregados deste navegador.' : 'Nenhum dado salvo ainda.');
       } catch (e) { storeOK = false; propertiesList.splice(0, propertiesList.length, ...ensureRealProperties(propertiesList)); setStoreNote('Armazenamento local indisponível neste navegador: nada será salvo.'); }
-      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm();
+      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); renderPortalIntegrations();
       if (document.body.dataset.view === 'imovel') renderImovelPage(curHash().slice(7));
       if (SB.on) sbLoadPublic();
     }
@@ -4629,12 +4972,12 @@
     }
 
     // ===== MENU DE BOTÕES DO PAINEL =====
-    const OPS_PANELS = { properties: ['opsPropertiesPanel', 'Carteira de imóveis'], owners: ['opsOwnersPanel', 'Proprietários'], docs: ['opsDocsPanel', 'Documentos e declarações'], commerces: ['opsCommercesPanel', 'Configuração do Guia (comércios)'], visits: ['opsVisitsPanel', 'Agenda e roteiro de visitas'], settings: ['opsSettingsPanel', 'Configurações do site e do corretor'], funnel: ['opsFunnelPanel', 'Clientes e funil de vendas'], proposals: ['opsProposalsPanel', 'Propostas comerciais'], dashboard: ['opsDashPanel', 'Dashboard de desempenho'], xml: ['opsXmlPanel', 'Integração XML'] };
+    const OPS_PANELS = { properties: ['opsPropertiesPanel', 'Carteira de imóveis'], owners: ['opsOwnersPanel', 'Proprietários'], docs: ['opsDocsPanel', 'Documentos e declarações'], commerces: ['opsCommercesPanel', 'Configuração do Guia (comércios)'], visits: ['opsVisitsPanel', 'Agenda e roteiro de visitas'], settings: ['opsSettingsPanel', 'Configurações do site e do corretor'], funnel: ['opsFunnelPanel', 'Clientes e funil de vendas'], proposals: ['opsProposalsPanel', 'Propostas comerciais'], dashboard: ['opsDashPanel', 'Dashboard de desempenho'], xml: ['opsXmlPanel', 'Integrações com portais'] };
     let opsView = '';
     function opsApply() {
       const hide = (id, h) => { const e = document.getElementById(id); if (e) e.classList.toggle('hidden', h); };
       Object.entries(OPS_PANELS).forEach(([k, v]) => hide(v[0], k !== opsView));
-      if (opsView === 'visits') renderVisits(); if (opsView === 'proposals') renderProposals(); if (opsView === 'dashboard') renderDashboard(); if (opsView === 'funnel') renderKanban();
+      if (opsView === 'xml') renderPortalIntegrations(); if (opsView === 'visits') renderVisits(); if (opsView === 'proposals') renderProposals(); if (opsView === 'dashboard') renderDashboard(); if (opsView === 'funnel') renderKanban();
       hide('opsMenu', !!opsView); hide('opsBack', !opsView); hide('opsKpis', !!opsView && opsView !== 'funnel');
       const bt = document.getElementById('opsBackTitle'); if (bt) bt.textContent = opsView ? OPS_PANELS[opsView][1] : '';
       const wait = signedDocs.filter((d) => !docSuperseded(d) && missingSigs(d.type, d.data).length).length;
@@ -4642,7 +4985,7 @@
       const tx = {
         properties: `${propertiesList.length} imóveis, ${propertiesList.filter(isPublic).length} no site`, owners: `${owners.length} cadastrados`,
         docs: `${signedDocs.length} documentos${wait ? ', ' + wait + ' aguardando assinatura' : ''}`, commerces: `${act} ativos, ${dailyCommerceList.length - act} inativos`,
-        visits: visitsTileText(), settings: 'Dados do corretor, CRECI e backup', funnel: `${crmLeads.filter((c) => (c.stageId || 1) < 11 && (c.stage || '') !== 'Fechado').length} clientes ativos`, proposals: `${proposals.filter((x) => PR_RUN.includes(x.status)).length} em andamento`, dashboard: 'Indicadores por período', xml: 'Integração com portais'
+        visits: visitsTileText(), settings: 'Dados do corretor, CRECI e backup', funnel: `${crmLeads.filter((c) => (c.stageId || 1) < 11 && (c.stage || '') !== 'Fechado').length} clientes ativos`, proposals: `${proposals.filter((x) => PR_RUN.includes(x.status)).length} em andamento`, dashboard: 'Indicadores por período', xml: `${ensurePortalIntegrations().filter((x) => x.enabled).length} ativos de ${ensurePortalIntegrations().length} portais`
       };
       Object.entries(tx).forEach(([k, v]) => { const e = document.getElementById('opsTile_' + k); if (e) e.textContent = v; });
     }
@@ -5395,7 +5738,7 @@
 
     // Lixeira: excluir move para ca (sincroniza como colecao 'trash'); restaurar devolve; apagar de vez pede confirmacao forte.
     let trashItems = [];
-    const TRASH_LABEL = { property: 'Imóvel', client: 'Cliente', owner: 'Proprietário', doc: 'Documento', commerce: 'Comércio' };
+    const TRASH_LABEL = { property: 'Imóvel', client: 'Cliente', owner: 'Proprietário', doc: 'Documento', commerce: 'Comércio', portal: 'Integração com portal' };
     function toTrash(kind, item, label) {
       trashItems.unshift({ id: 'TR-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind, label, deletedAt: nowIso(), deletedBy: SB.email || '', data: item });
     }
@@ -5413,8 +5756,9 @@
       else if (t.kind === 'owner' && !owners.some((x) => x.id === d.id)) owners.unshift(d);
       else if (t.kind === 'commerce' && !dailyCommerceList.some((x) => x.id === d.id)) { dailyCommerceList.unshift(d); normCommerce(d, 0); }
       else if (t.kind === 'doc' && !signedDocs.some((x) => x.id === d.id)) signedDocs.unshift({ ...d, pdfUrl: d.pdf ? URL.createObjectURL(d.pdf) : (d.pdfUrl || '') });
+      else if (t.kind === 'portal' && !ensurePortalIntegrations().some((x) => x.id === d.id)) { portalIntegrations.unshift(normPortalIntegration(d)); if (typeof settings !== 'undefined') settings.portalIntegrationsInit = true; }
       trashItems.splice(i, 1);
-      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); renderTrash();
+      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); renderTrash(); renderPortalIntegrations();
       showToast('Restaurado da lixeira.');
     }
     async function purgeTrash(id) {
@@ -5459,9 +5803,9 @@
       for (const d of signedDocs) { const { pdf, pdfUrl, ...r } = d; docs.push({ ...r, pdfDataUrl: pdf ? await blobToDataUrl(pdf) : '' }); }
       const data = {
         formato: 'lucas-imoveis-x-backup', versao: 2, exportadoEm: new Date().toISOString(),
-        observacao: 'Backup completo e restaurável. Contém dados pessoais (CPF, telefones): guarde como documento sigiloso. Fotos em URL/data URL e PDFs gerados vão incluídos; vídeos-arquivo e anexos de matrícula/IPTU vão só com metadados (nome/tamanho).',
+        observacao: 'Backup completo e restaurável. Contém dados pessoais (CPF, telefones) e chaves de portais: guarde como documento sigiloso. Fotos em URL/data URL e PDFs gerados vão incluídos; vídeos-arquivo e anexos de matrícula/IPTU vão só com metadados (nome/tamanho).',
         configuracoes: settings, proprietarios: owners, imoveis: propertiesList.map(storable), comercios: dailyCommerceList,
-        visitas: visits, clientes: crmLeads, propostas: proposals, documentosGerados: docs, lixeira: trashItems.map((t) => ({ ...t, data: t.kind === 'doc' ? { ...t.data, pdf: undefined, pdfUrl: undefined } : t.data }))
+        visitas: visits, clientes: crmLeads, propostas: proposals, integracoesPortais: ensurePortalIntegrations(), documentosGerados: docs, lixeira: trashItems.map((t) => ({ ...t, data: t.kind === 'doc' ? { ...t.data, pdf: undefined, pdfUrl: undefined } : t.data }))
       };
       saveFile(`backup-lucas-imoveis-x-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       showToast('Backup completo exportado. Guarde como documento sigiloso.');
@@ -5480,6 +5824,7 @@
       owners = owns; if (Array.isArray(data.comercios)) { dailyCommerceList.splice(0, dailyCommerceList.length, ...data.comercios); dailyCommerceList.forEach(normCommerce); }
       visits = data.visitas || []; crmLeads.splice(0, crmLeads.length, ...clients.map(normClient)); proposals = data.propostas || [];
       if (data.configuracoes) settings = { ...settings, ...data.configuracoes };
+      if (Array.isArray(data.integracoesPortais)) { portalIntegrations = data.integracoesPortais.map(normPortalIntegration); settings.portalIntegrationsInit = true; }
       trashItems = Array.isArray(data.lixeira) ? data.lixeira : trashItems;
       signedDocs = [];
       for (const d of data.documentosGerados || []) {
@@ -5488,7 +5833,7 @@
         const { pdfDataUrl, ...r } = d;
         signedDocs.push({ ...r, pdf, pdfUrl: pdf ? URL.createObjectURL(pdf) : '' });
       }
-      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); renderTrash();
+      persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); renderTrash(); renderPortalIntegrations();
       showToast('Backup restaurado.');
     }
 
@@ -5615,11 +5960,11 @@
       catch (err) { AUTH.fails += 1; if (AUTH.fails >= 5) { AUTH.lockUntil = Date.now() + 30000; AUTH.fails = 0; } showToast(err.message || 'Não foi possível entrar.'); return; }
       AUTH.fails = 0; isLoggedIn = true; closeModal('loginModal');
       const ws = document.getElementById('internalWorkspace'); ws.classList.remove('hidden');
-      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); syncCrmNav(); ws.scrollIntoView({ behavior: 'smooth' }); showToast('Acesso restrito liberado.'); sbPush();
+      refreshPublic(); renderDailyMarquee(); renderWorkspace(); fillSettingsForm(); renderPortalIntegrations(); syncCrmNav(); ws.scrollIntoView({ behavior: 'smooth' }); showToast('Acesso restrito liberado.'); sbPush();
     }
 
     // ---- dados ----
-    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo && !isRemovedProperty(x)), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems });
+    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo && !isRemovedProperty(x)), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems, portalIntegrations: Array.isArray(portalIntegrations) ? portalIntegrations : [] });
     const sbClean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof Blob !== 'undefined' && v instanceof Blob) || (typeof v === 'string' && v.startsWith('blob:')) ? undefined : v));
     async function sbPull() {
       const rows = await sbRest('app_docs?select=collection,id,data&deleted_at=is.null&limit=10000'); SB.synced = {};
@@ -5631,6 +5976,9 @@
         });
       });
       const st = (rows || []).find((r) => r.collection === 'settings'); if (st) settings = { ...settings, ...st.data };
+      const piRows = (rows || []).filter((r) => r.collection === 'portalIntegrations');
+      if (piRows.length) { portalIntegrations = piRows.map((r) => normPortalIntegration(r.data)); settings.portalIntegrationsInit = true; }
+      else if (settings.portalIntegrationsInit && !Array.isArray(portalIntegrations)) portalIntegrations = [];
       try {
         const web = await sbRest('site_leads?select=id,name,phone,message,origin,subject,created_at&order=created_at.desc&limit=200');
         (web || []).forEach((w) => {

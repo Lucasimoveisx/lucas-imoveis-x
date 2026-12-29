@@ -147,6 +147,33 @@
     .lx-guide-thumb.two{width:3.4rem;height:4rem}
     .lx-guide-placeholder{width:4rem;height:4rem;border-radius:.9rem;border:1px dashed rgba(196,139,71,.45);background:linear-gradient(135deg,rgba(196,139,71,.14),rgba(255,255,255,.03));color:#e3b074;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600}
     @media(max-width:639px){.lx-guide-thumb{width:3.4rem;height:3.4rem}.lx-guide-thumb.two{width:2.7rem;height:3.4rem}.lx-guide-placeholder{width:3.4rem;height:3.4rem}}
+
+    /* Servicos + respiro da home (28/12/2026): espacamento proprio, sem depender
+       de classes novas fora do CSS compilado. Nada encostando nas bordas. */
+    .lx-home-pad{padding-top:4.5rem;padding-bottom:4.5rem}
+    @media(min-width:640px){.lx-home-pad{padding-top:5.5rem;padding-bottom:5.5rem}}
+    .lx-home-wrap{max-width:1360px;margin-left:auto;margin-right:auto;padding-left:1.25rem;padding-right:1.25rem;box-sizing:border-box}
+    @media(min-width:640px){.lx-home-wrap{padding-left:2rem;padding-right:2rem}}
+    @media(min-width:1024px){.lx-home-wrap{padding-left:3rem;padding-right:3rem}}
+    .lx-home-title{font-size:clamp(2rem,8vw,3rem);line-height:1.12;overflow-wrap:break-word}
+    .lx-home-lead{margin-top:.85rem;max-width:36rem;font-size:.95rem;font-weight:300;line-height:1.7;color:#9aa5b6}
+    .lx-cta-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.75rem}
+    .lx-cta{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.85rem 1.75rem;border-radius:999px;font-size:.9rem;line-height:1.25;text-align:center;box-sizing:border-box}
+    .lx-services-row{display:flex;gap:1rem;overflow-x:auto;overflow-y:hidden;padding:.25rem .25rem 1rem;margin-top:2.25rem;scroll-snap-type:x proximity;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .lx-services-row::-webkit-scrollbar{display:none}
+    .lx-service-card{flex:0 0 min(78vw,19rem);scroll-snap-align:start;display:flex;flex-direction:column;gap:.8rem;min-height:13.5rem;padding:1.6rem;border-radius:1.5rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#f7f6f2;box-sizing:border-box;transition:border-color .2s ease,background .2s ease}
+    .lx-service-card:hover,.lx-service-card:focus-visible{border-color:rgba(196,139,71,.65);background:rgba(196,139,71,.07)}
+    .lx-service-num{font-size:.72rem;font-weight:700;letter-spacing:.24em;color:#e3b074}
+    .lx-service-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.65rem;font-weight:600;line-height:1.15}
+    .lx-service-card p{font-size:.9rem;font-weight:300;line-height:1.65;color:#9aa5b6}
+    .lx-service-link{margin-top:auto;padding-top:.5rem;font-size:.85rem;font-weight:600;color:#e3b074}
+    @media(min-width:1024px){.lx-services-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:.25rem 0 0}.lx-service-card{flex:none;min-width:0}}
+    @media(max-width:639px){
+      #imoveis,#novidades{padding-top:4.5rem!important;padding-bottom:4.5rem!important}
+      #guia-resumo .lx-home-wrap,#captacao .lx-home-wrap{display:block}
+      #guia-resumo .lx-cta,#captacao .lx-cta{width:100%}
+      #captacao .lx-cta-row{flex-direction:column;align-items:stretch}
+    }
   </style>
 </head>
 <body>
@@ -478,47 +505,61 @@
       </div>
     </section>
 
-    <section id="explore" class="home-only py-16 sm:py-20 border-b border-white/10" style="background-color: #090d14;" hidden>
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-2xl mb-8">
-          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">ONDE ESTÃO OS IMÓVEIS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Explore por bairro e condomínio</h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Só lugares onde há imóvel publicado agora, com a contagem real da carteira. Toque para ver os imóveis daquele bairro ou condomínio.</p>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <div id="exploreBairrosBox" class="panel-slate rounded-3xl p-5 sm:p-7">
-            <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-[#e3b074]">Bairros</h3>
-            <div id="exploreBairros" class="flex flex-wrap gap-2.5 mt-4"></div>
-          </div>
-          <div id="exploreCondominiosBox" class="panel-slate rounded-3xl p-5 sm:p-7" hidden>
-            <h3 class="text-xs font-bold uppercase tracking-[0.22em] text-[#e3b074]">Condomínios</h3>
-            <div id="exploreCondominios" class="flex flex-wrap gap-2.5 mt-4"></div>
-          </div>
+    <section id="servicos" class="home-only lx-home-pad border-b border-white/10" style="background-color:#090d14" aria-labelledby="servicosTitulo">
+      <div class="lx-home-wrap">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">NOSSOS SERVIÇOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+        <h2 id="servicosTitulo" class="font-editorial lx-home-title font-semibold">Cuidado em cada etapa</h2>
+        <p class="lx-home-lead">Venda, locação, administração e avaliação com atendimento direto de Lucas e seu time em Jundiaí e Itupeva.</p>
+        <div class="lx-services-row" aria-label="Serviços de Lucas Imóveis X">
+          <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Venda')">
+            <span class="lx-service-num">01</span>
+            <h3>Venda</h3>
+            <p>Foto real, divulgação e negociação acompanhada até a escritura.</p>
+            <span class="lx-service-link">Vender meu imóvel &rarr;</span>
+          </a>
+          <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Locação')">
+            <span class="lx-service-num">02</span>
+            <h3>Locação</h3>
+            <p>Anúncio, visitas e contrato claro para alugar com segurança.</p>
+            <span class="lx-service-link">Alugar meu imóvel &rarr;</span>
+          </a>
+          <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Administração')">
+            <span class="lx-service-num">03</span>
+            <h3>Administração de locações</h3>
+            <p>Vistoria, demonstrativos e gestão mês a mês da sua locação.</p>
+            <span class="lx-service-link">Administrar minha locação &rarr;</span>
+          </a>
+          <a class="lx-service-card" href="#vender">
+            <span class="lx-service-num">04</span>
+            <h3>Avaliação</h3>
+            <p>Preço com critério, com formação de perito judicial pelo CRECI-SP.</p>
+            <span class="lx-service-link">Como funciona &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="guia-resumo" class="home-only py-14 sm:py-16 border-b border-white/10" style="background-color:#090d14">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+    <section id="guia-resumo" class="home-only lx-home-pad border-b border-white/10" style="background-color:#090d14">
+      <div class="lx-home-wrap flex flex-col sm:flex-row sm:items-center justify-between gap-8">
         <div class="max-w-xl">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.06]">Conheça a cidade antes de morar nela</h2>
-          <p class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed">Comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes.</p>
+          <h2 class="font-editorial lx-home-title font-semibold">Conheça a cidade antes de morar nela</h2>
+          <p class="lx-home-lead">Comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes.</p>
         </div>
-        <a href="#guia" class="shrink-0 inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir o Guia</a>
+        <div class="lx-cta-row shrink-0"><a href="#guia" class="lx-cta font-semibold btn-amber-pill">Abrir o Guia</a></div>
       </div>
     </section>
 
-    <section id="captacao" class="home-only theme-light py-14 sm:py-16">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+    <section id="captacao" class="home-only theme-light lx-home-pad">
+      <div class="lx-home-wrap flex flex-col sm:flex-row sm:items-center justify-between gap-8">
         <div class="max-w-xl">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.06]">Quer vender ou alugar?</h2>
-          <p class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas e seu time.</p>
+          <h2 class="font-editorial lx-home-title font-semibold">Quer vender ou alugar?</h2>
+          <p class="lx-home-lead">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas e seu time.</p>
         </div>
-        <div class="shrink-0 flex flex-wrap gap-3">
-          <a href="#vender" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Como funciona</a>
-          <a href="#encomenda" onclick="presetOrder('Venda')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Falar com Lucas</a>
+        <div class="lx-cta-row shrink-0">
+          <a href="#vender" class="lx-cta font-semibold btn-amber-pill">Como funciona</a>
+          <a href="#encomenda" onclick="presetOrder('Venda')" class="lx-cta border border-black/20 hover:border-[#c48b47]">Falar com Lucas</a>
         </div>
       </div>
     </section>

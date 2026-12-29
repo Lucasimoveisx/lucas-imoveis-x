@@ -110,6 +110,20 @@
     /* Destaques: conteudo distribuido na altura, sem branco sobrando. */
     .lx-feature-copy{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;height:100%}
     .lx-feature-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08)}
+    /* Auditoria premium 28/12/2026: respiro, foco visivel e movimento suave, sem trocar identidade. */
+    body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    .font-editorial{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+    :focus-visible{outline:2px solid #e3b074;outline-offset:3px;border-radius:6px}
+    #carouselSlideContainer>*{animation:lxSlideIn .55s ease both}
+    #carouselSlideContainer[data-dir="-1"]>*{animation-name:lxSlideInL}
+    @keyframes lxSlideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+    @keyframes lxSlideInL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){#carouselSlideContainer>*{animation:none}}
+    .lx-guide-media{flex:0 0 auto;display:flex;gap:.4rem}
+    .lx-guide-thumb{width:4rem;height:4rem;border-radius:.9rem;object-fit:cover;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04)}
+    .lx-guide-thumb.two{width:3.4rem;height:4rem}
+    .lx-guide-placeholder{width:4rem;height:4rem;border-radius:.9rem;border:1px dashed rgba(196,139,71,.45);background:linear-gradient(135deg,rgba(196,139,71,.14),rgba(255,255,255,.03));color:#e3b074;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600}
+    @media(max-width:639px){.lx-guide-thumb{width:3.4rem;height:3.4rem}.lx-guide-thumb.two{width:2.7rem;height:3.4rem}.lx-guide-placeholder{width:3.4rem;height:3.4rem}}
   </style>
 </head>
 <body>
@@ -134,7 +148,7 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Calculadora</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="openContactSheet({ origem: 'Topo • Fale Conosco', assunto: 'Atendimento em Jundiaí e Itupeva' })"
@@ -150,7 +164,7 @@
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#encomenda" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Calculadora de custos</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a></nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -209,6 +223,7 @@
                 id="searchPurpose"
                 class="w-full bg-transparent text-sm font-normal text-[#f7f6f2] focus:outline-none cursor-pointer"
               >
+                <option value="Todos" class="bg-[#0d1117] text-[#f7f6f2]">Comprar e alugar</option>
                 <option value="Comprar" class="bg-[#0d1117] text-[#f7f6f2]">Comprar</option>
                 <option value="Alugar" class="bg-[#0d1117] text-[#f7f6f2]">Alugar</option>
                 <option value="Condominios" class="bg-[#0d1117] text-[#f7f6f2]">Condomínios</option>
@@ -401,7 +416,7 @@
               <button type="button" onclick="toggleLoops()" aria-label="Pausar movimento automático" class="loop-toggle w-8 h-8 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-[9px] transition cursor-pointer">&#10074;&#10074;</button>
               <button
                 type="button"
-                onclick="stepCarousel(-1)"
+                onclick="holdAuto('main',12000);stepCarousel(-1)"
                 aria-label="Slide anterior"
                 class="w-8 h-8 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-xs transition cursor-pointer"
               >
@@ -409,7 +424,7 @@
               </button>
               <button
                 type="button"
-                onclick="stepCarousel(1)"
+                onclick="holdAuto('main',12000);stepCarousel(1)"
                 aria-label="Próximo slide"
                 class="w-8 h-8 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-xs transition cursor-pointer"
               >
@@ -435,7 +450,7 @@
         </div>
         <!-- Categorias -->
         <div id="categorySections" aria-busy="true"><div class="mb-12"><div class="lx-skel" style="height:2.5rem;width:min(22rem,70%);margin-bottom:1.25rem"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem"><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div><div class="lx-skel" style="height:300px"></div></div></div><div class="lx-skel" style="height:300px"></div></div>
-        <div class="text-center mt-8"><a href="#boutique" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo de imóveis</a></div>
+        <div class="text-center mt-8"><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo de imóveis</a></div>
       </div>
     </section>
 
@@ -813,7 +828,7 @@
   <span class="text-xs font-medium tracking-[0.22em] uppercase text-[#e3b074]">Leitura prática</span>
   <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-1">Sem promessa de valorização. Com informação conferida.</h2>
   <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed mt-3 max-w-3xl">História, ranking e média de cidade ajudam a entender a região, mas nenhum deles avalia o seu imóvel. Na hora de comprar, vender ou alugar, o que decide é bairro, padrão, documentação, custos mensais e preço real de imóveis comparáveis. É essa leitura, caso a caso, que Lucas e seu time fazem com você.</p>
-  <div class="flex flex-wrap gap-3 mt-6"><a href="#boutique" class="inline-block px-6 py-3 rounded-full text-sm font-semibold btn-amber-pill">Ver imóveis disponíveis</a><a href="#calculadora" class="inline-block px-6 py-3 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Calcular custos da compra</a></div>
+  <div class="flex flex-wrap gap-3 mt-6"><a href="#boutique" onclick="openCatalog()" class="inline-block px-6 py-3 rounded-full text-sm font-semibold btn-amber-pill">Ver imóveis disponíveis</a><a href="#calculadora" class="inline-block px-6 py-3 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Calcular custos da compra</a></div>
 </section>
 <p class="region-source mt-6">Pesquisa feita em 28/12/2026. Rankings e dados de mercado mudam; confira ano e período junto de cada número. Valorização passada não garante retorno futuro.</p>
 </div>
@@ -913,7 +928,7 @@
           <div class="flex items-end justify-between gap-4 mb-4">
             <div><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">EM DESTAQUE NO GUIA</span>
               <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-1">Comércios selecionados</h2></div>
-            <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="toggleLoops()" aria-label="Pausar movimento automático" class="loop-toggle w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-[9px] transition cursor-pointer">&#10074;&#10074;</button><button type="button" onclick="scrollRow('guideFeaturedRow',-1)" aria-label="Anterior" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&larr;</button><button type="button" onclick="scrollRow('guideFeaturedRow',1)" aria-label="Próximo" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&rarr;</button></div>
+            <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="toggleLoops()" aria-label="Pausar movimento automático" class="loop-toggle w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-[9px] transition cursor-pointer">&#10074;&#10074;</button><button type="button" onclick="holdAuto('guideFeaturedRow',8000);scrollRow('guideFeaturedRow',-1)" aria-label="Anterior" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&larr;</button><button type="button" onclick="holdAuto('guideFeaturedRow',8000);scrollRow('guideFeaturedRow',1)" aria-label="Próximo" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&rarr;</button></div>
           </div>
           <div id="guideFeaturedRow" class="hscroll" aria-label="Comércios em destaque"></div>
           <p class="text-xs text-[#9aa5b6] mt-3">Quer o seu comércio aqui? <button type="button" onclick="openContactSheet({ origem: 'Guia • Destaque', assunto: 'Quero destacar meu comércio no Guia' })" class="text-[#e3b074] underline cursor-pointer">Fale com a gente</button></p>
@@ -1206,7 +1221,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#9aa5b6]"><a href="#regiao" class="hover:text-[#e3b074]">Região</a><a href="#boutique" onclick="openCatalog()" class="hover:text-[#e3b074]">Imóveis</a><a href="#calculadora" class="hover:text-[#e3b074]">Calculadora</a><a href="#guia" class="hover:text-[#e3b074]">Guia</a><a href="#encomenda" class="hover:text-[#e3b074]">Encomendar / Vender</a><a href="#privacidade" class="hover:text-[#e3b074]">Política de Privacidade</a><a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="hover:text-[#e3b074]">WhatsApp (11) 97039-9561</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="hover:text-[#e3b074]">Instagram @lucas.imoveisx</a></nav>
       <div class="flex items-center gap-4">
         <button
           type="button"
@@ -1738,7 +1753,8 @@
         // Comprar/Condominios/Lancamentos: so venda. Alugar: so locacao.
         // Vindo do Explore, a finalidade nao esconde imovel do bairro/condominio clicado.
         const purposeOk = (exploreFilter || categoryFilter) ? true :
-          purpose === 'Alugar' ? isRentable(item)
+          purpose === 'Todos' ? true
+          : purpose === 'Alugar' ? isRentable(item)
           : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || '') || !!item.condoName)
           : purpose === 'Lancamentos' ? isSale(item) && (item.launch || item.purpose === 'Lancamentos')
           : isSale(item);
@@ -1758,7 +1774,7 @@
     }
     // Financiamento/permuta so aparecem como filtro quando o campo existe nos publicados.
     function syncConditionalFilters() {
-      const pub = propertiesList.filter((x) => isPublic(x) && x.inBoutique !== false);
+      const pub = propertiesList.filter((x) => isPublic(x));
       const hasFin = pub.some((p) => p.financing === 'Sim' || p.financing === 'Não');
       const hasPer = pub.some((p) => propPermuta(p) === 'Sim' || propPermuta(p) === 'Não');
       [['filterFinancingWrap', hasFin, 'filterFinancing'], ['bqFinancingWrap', hasFin, 'bq_financing'],
@@ -2000,7 +2016,7 @@
           (_, idx) => `
         <button
           type="button"
-          onclick="goToSlide(${idx})"
+          onclick="holdAuto('main',12000);goToSlide(${idx})"
           aria-label="Slide ${idx + 1}"
           class="h-2 rounded-full transition-all cursor-pointer ${
             idx === currentSlide ? 'w-7 bg-[#c48b47]' : 'w-2 bg-white/25 hover:bg-white/45'
@@ -2084,7 +2100,8 @@
     function resetCatalogFilters() {
       activeCity = 'ALL';
       clearExploreFilter();
-      document.getElementById('searchPurpose').value = 'Comprar';
+      document.getElementById('searchPurpose').value = 'Todos';
+      bqFavOnly = false;
       document.getElementById('searchLocation').value = '';
       document.getElementById('filterCity').value = 'ALL';
       document.getElementById('filterType').value = 'ALL';
@@ -2101,6 +2118,13 @@
             : 'city-pill px-4 py-2 rounded-full text-xs font-normal text-[#f7f6f2] bg-[#0e131c] border border-white/15 hover:border-[#c48b47] transition cursor-pointer';
       });
       renderCatalog();
+    }
+    // Clicar em Catalogo/Imoveis abre a lista completa, sem filtro herdado.
+    function openCatalog() {
+      resetCatalogFilters();
+      if (location.hash.startsWith('#boutique-')) history.replaceState(null, '', '#boutique');
+      if (location.hash !== '#boutique') location.hash = 'boutique';
+      else { route(); window.scrollTo(0, 0); }
     }
 
     // =========================================================================
@@ -2333,6 +2357,12 @@
       return 'Outros';
     }
     function setGuideFilter(k, v) { if (k === 'city') guideCity = v; else guideCat = v; renderGuideDirectory(); }
+    // Guia: demais comercios com 1-2 fotos (logo/fachada); sem foto, placeholder digno com a inicial.
+    function guideMedia(c) {
+      const imgs = [...(Array.isArray(c.photos) ? c.photos : []), c.logo].map(safeUrl).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+      if (!imgs.length) return `<div class="lx-guide-media"><div class="lx-guide-placeholder" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div></div>`;
+      return `<div class="lx-guide-media">${imgs.map((src, i) => `<img src="${esc(src)}" alt="${i === 0 ? 'Logo ou fachada de ' : 'Foto de '}${esc(c.name)}" loading="lazy" decoding="async" class="lx-guide-thumb${imgs.length > 1 ? ' two' : ''}">`).join('')}</div>`;
+    }
     function renderGuideDirectory() {
       const grid = document.getElementById('guideDirectoryGrid');
       if (!grid) return;
@@ -2352,7 +2382,7 @@
           <h3 class="font-editorial text-2xl font-semibold text-[#e3b074] border-b border-[#c48b47]/50 pb-2">${esc(cat)} <span class="text-xs font-sans font-normal text-[#9aa5b6]">${items.length}</span></h3>
           ${items.map((c) => `
           <div class="py-3.5 border-b border-dotted border-white/20">
-            <div class="flex items-center gap-2.5">${safeUrl(c.logo) ? `<img src="${esc(safeUrl(c.logo))}" alt="Logo ${esc(c.name)}" loading="lazy" decoding="async" class="w-10 h-10 rounded-lg object-cover shrink-0">` : ''}
+            <div class="flex items-start gap-3.5">${guideMedia(c)}<div class="min-w-0 flex-1"><div class="flex items-center gap-2.5">
               <span class="text-xs tabular-nums text-[#c48b47]">${String(++gn).padStart(2, '0')}</span>
               <span class="font-editorial text-xl font-semibold text-[#f7f6f2]">${esc(c.name)}</span><i class="flex-1 border-b border-dotted border-white/25"></i>
               <span class="text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">${esc(c.city)}</span></div>
@@ -2363,7 +2393,7 @@
               ${c.whatsapp ? `<a href="${waUrl(c)}" target="_blank" rel="noopener" class="${link}">WhatsApp &#8599;</a>` : ''}
               <a href="${mapsUrl(c)}" target="_blank" rel="noopener" class="${link}">Ver no mapa &#8599;</a>
               <button type="button" onclick="openContactSheet({ origem: 'Guia', assunto: 'Interesse em ${esc(c.name).replace(/'/g, '')} (${esc(c.city)})' })" class="${link} cursor-pointer">Solicitar vantagem &rarr;</button>
-            </div>
+            </div></div>
           </div>`).join('')}
         </div>`).join('') || (activeCommerces().length ? '<p class="text-sm text-[#9aa5b6]">Nenhum comércio nesse filtro.</p>' : '<p class="text-sm text-[#9aa5b6]">Em breve, novos parceiros no Guia. Quer ser um deles? <button type="button" onclick="openContactSheet({ origem: \'Guia • Parceiro\', assunto: \'Quero ser parceiro do Guia\' })" class="text-[#e3b074] underline cursor-pointer">Fale com a gente</button>.</p>');
       document.getElementById('guideDirCounter').textContent = `${list.length} de ${all.length} estabelecimentos`;
@@ -2373,7 +2403,7 @@
       const list = activeCommerces().filter((c) => c.featured).slice(0, 5);
       document.getElementById('guideFeaturedBox').classList.toggle('hidden', !list.length);
       const html = list.map((c) => {
-        const bg = c.featPhoto || c.logo, link = 'px-4 py-2 rounded-full text-xs font-semibold';
+        const bg = c.featPhoto || (Array.isArray(c.photos) && c.photos[0]) || c.logo, link = 'px-4 py-2 rounded-full text-xs font-semibold';
         return `<article class="relative rounded-3xl overflow-hidden border border-[#c48b47]/40 h-[340px] sm:h-[400px] text-left" style="background:linear-gradient(135deg,#1c1510,#0b1019)">
           ${safeUrl(bg) ? `<img src="${esc(safeUrl(bg))}" alt="${esc(c.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">` : `<div class="absolute inset-0 flex items-center justify-center font-editorial text-[10rem] text-[#c48b47]/25" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
           <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(5,8,14,.05) 22%,rgba(5,8,14,.93) 100%)"></div>
@@ -2435,6 +2465,8 @@
     });
 
         function verImoveisCidade(c) {
+      document.getElementById('filterCity').value = 'ALL';
+      document.getElementById('searchPurpose').value = 'Todos';
       const b = document.querySelector(`[data-city-pill="${c}"]`);
       if (b) b.click();
       location.hash = 'boutique';
@@ -2985,7 +3017,7 @@
       if (loopPaused || reduceMotion || document.hidden || document.body.dataset.view !== 'home') return;
       const car = document.getElementById('carouselSlideContainer');
       if (inView(car) && !hoverAuto.main && !car.contains(document.activeElement) && Date.now() > (pauseAuto.main || 0) && !modalOpen()) stepCarousel(1);
-    }, 6000);
+    }, 5000);
     /* carrosséis em loop: ver LOOP abaixo */
 
     // ===== MOVIMENTO, SEO DINÂMICO E BARRA DO GUIA =====
@@ -3177,7 +3209,7 @@
       if (exploreFilter) n++;
       if (categoryFilter) n++;
       if (activeCity !== 'ALL') n++;
-      if (v('searchPurpose') && v('searchPurpose') !== 'Comprar') n++;
+      if (v('searchPurpose') && v('searchPurpose') !== 'Todos') n++;
       if (String(v('searchLocation') || '').trim()) n++;
       if (v('filterCity') && v('filterCity') !== 'ALL') n++;
       if (v('filterType') && v('filterType') !== 'ALL') n++;
@@ -3194,7 +3226,7 @@
       const box = document.getElementById('boutiqueList'); if (!box) return;
       bqPull(); updateFavCount();
       if (!propertiesList.some(isPublic)) { box.innerHTML = emptyBox('Em breve, novos imóveis', 'A nossa carteira está sendo atualizada. Fale com a gente para receber as novidades.'); document.getElementById('bqCounter').textContent = ''; return; }
-      const list = getFilteredProperties().filter((p) => (categoryFilter || p.inBoutique !== false) && (!bqFavOnly || isFav(p.id))).sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      const list = getFilteredProperties().filter((p) => (!bqFavOnly || isFav(p.id))).sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       document.getElementById('bqCounter').textContent = `${list.length} ${list.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
       window.__bqFilterCount = activeFilterCount(); bqToggleLabel();
       const activeBox = document.getElementById('bqExploreActive');
@@ -3211,7 +3243,7 @@
         } else { activeBox.hidden = true; activeBox.innerHTML = ''; }
       }
       box.innerHTML = list.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map((p) => cleanCard(p).replace('lx-clean-card ', '')).join('')}</div>` : `
-        <div class="panel-slate rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-[#f7f6f2]">Nenhum imóvel encontrado com os filtros selecionados.</p><p class="text-xs text-[#9aa5b6] mt-1">Ajuste a busca ou toque em “Limpar”.</p></div>`;
+        <div class="panel-slate rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-[#f7f6f2]">Nenhum imóvel encontrado com os filtros selecionados.</p><p class="text-xs text-[#9aa5b6] mt-1">Ajuste a busca, toque em “Limpar” ou me fala o que você procura.</p><div class="mt-4 flex flex-wrap justify-center gap-2"><button type="button" onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Ver todos os imóveis</button><a href="https://wa.me/5511970399561?text=${encodeURIComponent('Olá! Não achei no site o imóvel que procuro. Pode me ajudar?')}" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full text-xs border border-white/25 hover:border-[#c48b47] text-[#f7f6f2]">Pedir pelo WhatsApp</a></div></div>`;
     }
     // ===== FASE 1 · DEMONSTRAÇÃO LOCAL, PROPRIETÁRIOS, DOCUMENTOS E DECLARAÇÃO DE VENDA =====
     const PF_VISTA = ['Vista livre', 'Vista panorâmica', 'Vista para a cidade', 'Vista para a Serra do Japi', 'Vista para área verde', 'Vista para piscina', 'Vista interna', 'Vista permanente (confirmada)'];
@@ -3722,7 +3754,8 @@
       c.id = c.id || 'CM-' + String(i + 1).padStart(2, '0'); c.active = c.active !== false;
       c.logo = c.logo || ''; c.address = c.address || ''; c.whatsapp = c.whatsapp || '';
       c.coupon = c.coupon || null; c.planDay = c.planDay || 0; c.planValue = c.planValue || 0;
-      c.featured = c.featured === undefined ? i < 5 : !!c.featured; c.featPhoto = c.featPhoto || ''; c.featText = c.featText || c.perk || ''; return c;
+      c.featured = c.featured === undefined ? i < 5 : !!c.featured; c.featPhoto = c.featPhoto || ''; c.featText = c.featText || c.perk || '';
+      c.photos = (Array.isArray(c.photos) ? c.photos : []).filter(Boolean).slice(0, 2); return c;
     }
     dailyCommerceList.forEach(normCommerce);
     const activeCommerces = () => dailyCommerceList.filter((c) => c.active !== false);
@@ -3737,7 +3770,7 @@
       let d = mk(n.getFullYear(), n.getMonth()); if (d < n) d = mk(n.getFullYear(), n.getMonth() + 1);
       return { date: d, days: Math.round((d - n) / 864e5) };
     }
-    let cmLogo = '', cmFeat = '', cmEditing = null;
+    let cmLogo = '', cmFeat = '', cmPhotos = [], cmEditing = null;
     function renderOpsCommerces() {
       queueMicrotask(opsApply);
       const box = document.getElementById('opsCommercesList'); if (!box) return;
@@ -3747,7 +3780,7 @@
         const due = c.planDay ? nextDue(c.planDay) : null;
         const tg = c.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' : 'bg-white/5 text-[#9aa5b6] border-white/15';
         return `<div class="rounded-2xl border border-white/10 bg-black/30 p-3.5 flex flex-col lg:flex-row gap-3.5 lg:items-center ${c.active ? '' : 'opacity-60'}">
-          ${c.logo ? `<img src="${c.logo}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0">` : `<div class="w-14 h-14 rounded-xl btn-amber-pill flex items-center justify-center text-xl font-bold shrink-0">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
+          ${(c.logo || (c.photos && c.photos[0])) ? `<img src="${c.logo || c.photos[0]}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0">` : `<div class="w-14 h-14 rounded-xl btn-amber-pill flex items-center justify-center text-xl font-bold shrink-0">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
           <div class="min-w-0 flex-1">
             <div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(c.id)} &bull; ${esc(c.segment)} &bull; ${esc(c.city)}</div>
             <div class="text-sm font-semibold text-[#f7f6f2] truncate">${esc(c.name)}</div>
@@ -3788,6 +3821,8 @@
     }
     async function cmPickFeat(f) { if (f && f[0] && f[0].type.startsWith('image/')) { cmFeat = await cmShrinkFeat(f[0]); cmPaintFeat(); } }
     function cmPaintFeat() { const b = document.getElementById('cmFeatBox'); if (b) b.innerHTML = cmFeat ? `<img src="${cmFeat}" alt="Foto de destaque" class="w-32 h-20 rounded-xl object-cover"><button type="button" onclick="cmFeat='';cmPaintFeat()" class="text-xs text-red-300 underline cursor-pointer">remover</button>` : '<span class="text-xs text-[#9aa5b6]">Nenhuma imagem (usa a logo, se houver)</span>'; }
+    async function cmPickPhotos(f) { for (const file of [...(f || [])]) { if (cmPhotos.length >= 2) break; if (file.type.startsWith('image/')) cmPhotos.push(await cmShrinkFeat(file)); } cmPaintPhotos(); }
+    function cmPaintPhotos() { const b = document.getElementById('cmPhotosBox'); if (!b) return; b.innerHTML = cmPhotos.length ? cmPhotos.map((src, i) => `<span class="flex items-center gap-2"><img src="${src}" alt="Foto ${i + 1} do comércio" class="w-20 h-16 rounded-xl object-cover"><button type="button" onclick="cmPhotos.splice(${i},1);cmPaintPhotos()" class="text-xs text-red-300 underline cursor-pointer">remover</button></span>`).join('') : '<span class="text-xs text-[#9aa5b6]">Nenhuma foto ainda. Suba a logo ou a fachada (até 2 fotos).</span>'; }
     function cmPaintLogo() { document.getElementById('cmLogoBox').innerHTML = cmLogo ? `<img src="${cmLogo}" alt="Logo" class="w-16 h-16 rounded-xl object-cover"><button type="button" onclick="cmLogo='';cmPaintLogo()" class="text-xs text-red-300 underline cursor-pointer">remover</button>` : '<span class="text-xs text-[#9aa5b6]">Nenhuma imagem</span>'; }
     function cmLinks() {
       const addr = pfV('cm_addr'), wa = pfV('cm_wa').replace(/\D/g, '');
@@ -3798,13 +3833,15 @@
       document.getElementById('cmCouponBox').classList.toggle('hidden', !pfV('cm_cpon'));
     }
     function openCommerceForm(id) {
-      cmEditing = id || null; const c = id ? dailyCommerceList.find((x) => x.id === id) : null; cmLogo = (c && c.logo) || ''; cmFeat = (c && c.featPhoto) || '';
+      cmEditing = id || null; const c = id ? dailyCommerceList.find((x) => x.id === id) : null; cmLogo = (c && c.logo) || ''; cmFeat = (c && c.featPhoto) || ''; cmPhotos = (c && Array.isArray(c.photos)) ? c.photos.slice(0, 2) : [];
       document.getElementById('cmTitle').textContent = c ? `Editar ${c.id}` : 'Novo estabelecimento';
       const segs = ['Padaria & Café', 'Pizzaria', 'Hamburgueria', 'Confeitaria', 'Adega', 'Restaurante', 'Saúde & Movimento', 'Odontologia', 'Academia', 'Pet Shop', 'Conveniência', 'Estética Automotiva'];
       document.getElementById('cmFields').innerHTML = '<form id="cmForm" onsubmit="event.preventDefault();cmSave()" oninput="cmLinks()" onchange="cmLinks()">' +
         pfSec('Dados do estabelecimento',
           `<div class="sm:col-span-2"><div class="text-xs text-[#9aa5b6] mb-1">Foto ou logo</div><div class="flex items-center gap-3"><div id="cmLogoBox" class="flex items-center gap-3"></div></div>
-            <input type="file" accept="image/*" onchange="cmPickLogo(this.files);this.value=''" class="mt-2 block w-full text-xs text-[#9aa5b6] file:mr-3 file:px-4 file:py-2 file:rounded-full file:border-0 file:bg-[#c48b47] file:text-[#12100d] file:font-semibold file:cursor-pointer"></div>` +
+            <input type="file" accept="image/*" onchange="cmPickLogo(this.files);this.value=''" class="mt-2 block w-full text-xs text-[#9aa5b6] file:mr-3 file:px-4 file:py-2 file:rounded-full file:border-0 file:bg-[#c48b47] file:text-[#12100d] file:font-semibold file:cursor-pointer"></div>
+          <div class="sm:col-span-2"><div class="text-xs text-[#9aa5b6] mb-1">Fotos do comércio no Guia <span class="text-[11px] text-[#e3b074]">(até 2: logo ou fachada, aparecem no card)</span></div><div id="cmPhotosBox" class="flex flex-wrap items-center gap-3"></div>
+            <input type="file" accept="image/*" multiple onchange="cmPickPhotos(this.files);this.value=''" class="mt-2 block w-full text-xs text-[#9aa5b6] file:mr-3 file:px-4 file:py-2 file:rounded-full file:border-0 file:bg-[#c48b47] file:text-[#12100d] file:font-semibold file:cursor-pointer"></div>` +
           pfField('cm_name', 'Nome do comércio *', pfIn('cm_name'), '', true) +
           pfField('cm_segment', 'Segmento *', `<input id="pf_cm_segment" list="cmSegs" class="${PF_INPUT}"><datalist id="cmSegs">${segs.map((x) => `<option value="${x}">`).join('')}</datalist>`) +
           pfField('cm_city', 'Cidade *', pfSel('cm_city', ['Jundiaí', 'Itupeva'])) +
@@ -3828,7 +3865,7 @@
       set('cm_name', c && c.name); set('cm_segment', c && c.segment); set('cm_city', c && c.city); set('cm_addr', c && c.address); set('cm_wa', c && c.whatsapp);
       set('cm_perk', c && c.perk); set('cm_barter', c && c.barter); set('cm_cpon', c && c.coupon && c.coupon.code); set('cm_ccode', c && c.coupon && c.coupon.code);
       set('cm_cdesc', c && c.coupon && c.coupon.desc); set('cm_cuntil', c && c.coupon && c.coupon.until); set('cm_pday', c && c.planDay); set('cm_pval', c && c.planValue); set('cm_active', c ? c.active : true); set('cm_feat', c && c.featured); set('cm_ftext', c && (c.featText || c.perk));
-      cmPaintLogo(); cmPaintFeat(); cmLinks();
+      cmPaintLogo(); cmPaintPhotos(); cmPaintFeat(); cmLinks();
       document.getElementById('commerceFormModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
     }
     function closeCommerceForm() { document.getElementById('commerceFormModal').classList.add('hidden'); document.body.style.overflow = ''; }
@@ -3842,7 +3879,7 @@
       if (pfV('cm_feat') && pfV('cm_active') && dailyCommerceList.filter((x) => x.featured && x.active && x.id !== cmEditing).length >= 5) { showToast('Já existem 5 destaques ativos. Desmarque um antes de incluir outro.'); return; }
       const prev = dailyCommerceList.find((x) => x.id === cmEditing);
       const item = Object.assign(prev || {}, { name, segment, city: pfV('cm_city'), address: addr, whatsapp: pfV('cm_wa'), perk: pfV('cm_perk') || 'Vantagem para clientes Lucas Imóveis X', barter: pfV('cm_barter'), logo: cmLogo,
-        coupon: pfV('cm_cpon') ? { code: pfV('cm_ccode').toUpperCase(), desc: pfV('cm_cdesc'), until: pfV('cm_cuntil') } : null, planDay: pfV('cm_pday') ? day : 0, planValue: pfN('cm_pval'), active: pfV('cm_active'), featured: pfV('cm_feat'), featPhoto: cmFeat, featText: pfV('cm_ftext') });
+        coupon: pfV('cm_cpon') ? { code: pfV('cm_ccode').toUpperCase(), desc: pfV('cm_cdesc'), until: pfV('cm_cuntil') } : null, planDay: pfV('cm_pday') ? day : 0, planValue: pfN('cm_pval'), active: pfV('cm_active'), featured: pfV('cm_feat'), photos: cmPhotos.slice(0, 2), featPhoto: cmFeat, featText: pfV('cm_ftext') });
       if (!prev) { item.id = 'CM-' + String(Math.max(0, ...dailyCommerceList.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0)) + 1).padStart(2, '0'); dailyCommerceList.unshift(item); }
       persist(); closeCommerceForm(); renderOpsCommerces(); renderDailyMarquee(); showToast(`${name} salvo${item.active ? '' : ' (inativo, fora do Guia)'}.`);
     }
@@ -4420,7 +4457,7 @@
           <button type="button" onclick="shareProperty('${jsId(p.id)}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
           <button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
         </div>
-        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${formatCurrency(x.price)}</div></div></a>`).join('')}</div>` : ''}`;
+        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="p-4"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${displayPrice(x)}</div></div></a>`).join('')}</div>` : ''}`;
       const d = shortText(`${p.type} em ${p.neighborhood}, ${p.city} por ${displayPrice(p)}. ${p.description || ''}`, 155);
       setSeo(`${p.title} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
       const ld = document.getElementById('ldListings');
@@ -5044,7 +5081,7 @@
       try {
         let moved = false;
         for (const x of propertiesList) moved = (await sbOffload(x, ['photos', 'photo'], 'properties/' + x.id)) || moved;
-        for (const c of dailyCommerceList) moved = (await sbOffload(c, ['logo', 'featPhoto'], 'commerces/' + c.id)) || moved;
+        for (const c of dailyCommerceList) moved = (await sbOffload(c, ['logo', 'photos', 'featPhoto'], 'commerces/' + c.id)) || moved;
         const up = [], seen = new Set(), put = (collection, id, obj) => { const key = `${collection}/${id}`, j = JSON.stringify(sbClean(obj)); seen.add(key); if (SB.synced[key] !== j) up.push({ key, j, row: { collection, id: String(id), data: JSON.parse(j), deleted_at: null } }); };
         Object.entries(sbCols()).forEach(([name, arr]) => arr.forEach((x) => put(name, x.id, x))); put('settings', 'main', settings);
         for (let i = 0; i < up.length; i += 25) {
@@ -5067,7 +5104,7 @@
     // (condoName, ja citado nos titulos dos anuncios) e as datas do cadastro sao publicos
     // para o Explore por condominio e o "atualizado em" da ficha (decisao 28/12/2026).
     const PUBLIC_PROP_FIELDS = ['id', 'status', 'finalidade', 'categoria', 'type', 'title', 'description', 'city', 'neighborhood', 'condoName', 'zone', 'purpose', 'lotArea', 'builtArea', 'totalArea', 'area', 'bathrooms', 'ceilingHeight', 'dorms', 'suites', 'vagas', 'parking', 'parkCovered', 'parkOpen', 'roomsCount', 'roomsLabel', 'price', 'rent', 'iptu', 'iptuKnown', 'condo', 'condoKnown', 'photo', 'photos', 'featured', 'oportunidade', 'novidade', 'launch', 'exclusive', 'hidden', 'pub', 'inBoutique', 'inCarousel', 'priority', 'badge', 'baseBadge', 'realityNote', 'nearby', 'floor', 'view', 'sun', 'lightNotes', 'financing', 'createdAt', 'updatedAt'];
-    const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'whatsapp', 'perk', 'barter', 'logo', 'coupon', 'featured', 'featPhoto', 'featText', 'active'];
+    const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'whatsapp', 'perk', 'barter', 'logo', 'photos', 'coupon', 'featured', 'featPhoto', 'featText', 'active'];
     const pickFields = (o, fields) => { const d = {}; fields.forEach((k) => { if (o && o[k] !== undefined) d[k] = o[k]; }); return sbClean(d); };
     function sbPublicData(p) {
       const d = pickFields(p, PUBLIC_PROP_FIELDS);
@@ -5088,7 +5125,7 @@
     }
     function sbPublicCommerce(c) {
       const d = pickFields(c, PUBLIC_COMMERCE_FIELDS);
-      d.logo = safeUrl(d.logo); d.featPhoto = safeUrl(d.featPhoto); d.active = true;
+      d.logo = safeUrl(d.logo); d.photos = (Array.isArray(d.photos) ? d.photos : []).map(safeUrl).filter(Boolean).slice(0, 2); d.featPhoto = safeUrl(d.featPhoto); d.active = true;
       if (d.coupon) d.coupon = { code: String(d.coupon.code || '').replace(/[^A-Za-z0-9_-]/g, ''), desc: String(d.coupon.desc || ''), until: String(d.coupon.until || '') };
       return d;
     }

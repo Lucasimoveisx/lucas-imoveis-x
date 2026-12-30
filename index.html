@@ -3482,11 +3482,11 @@
         ['ALL', 'Jundiaí', 'Itupeva'].map((c) => tab('city', c, c === 'ALL' ? 'Todas as cidades' : c, guideCity === c)).join('') +
         '<span class="w-px h-4 bg-white/20"></span>' +
         cats.map((c) => tab('cat', c, c === 'ALL' ? 'Todas as categorias' : c, guideCat === c)).join('');
-      const list = all.filter((c) => (guideCity === 'ALL' || c.city === guideCity) && (guideCat === 'ALL' || catOf(c.segment) === guideCat));
+      const list = all.filter((c) => (c.name || '').trim() && (guideCity === 'ALL' || c.city === guideCity) && (guideCat === 'ALL' || catOf(c.segment) === guideCat));
       const groups = {}; let gn = 0;
       list.forEach((c) => { (groups[catOf(c.segment)] = groups[catOf(c.segment)] || []).push(c); });
       const link = 'text-[#e3b074] hover:underline';
-      grid.innerHTML = Object.entries(groups).map(([cat, items]) => `
+      grid.innerHTML = Object.entries(groups).filter(([, items]) => items.length).map(([cat, items]) => `
         <div class="mb-9 break-inside-avoid">
           <h3 class="font-editorial text-2xl font-semibold text-[#e3b074] border-b border-[#c48b47]/50 pb-2">${esc(cat)} <span class="text-xs font-sans font-normal text-[#9aa5b6]">${items.length}</span></h3>
           ${items.map((c) => `
@@ -3503,7 +3503,7 @@
               ${c.whatsapp ? `<a href="${waUrl(c)}" target="_blank" rel="noopener" class="${link}">WhatsApp &#8599;</a>` : ''}
               <a href="${mapsUrl(c)}" target="_blank" rel="noopener" class="${link}">Ver no mapa &#8599;</a>
               <button type="button" onclick="openContactSheet({ origem: 'Guia', assunto: 'Interesse em ${esc(c.name).replace(/'/g, '')} (${esc(c.city)})' })" class="${link} cursor-pointer">Solicitar vantagem &rarr;</button>
-            </div></div>
+            </div></div></div>
           </div>`).join('')}
         </div>`).join('') || (activeCommerces().length ? '<p class="text-sm text-[#9aa5b6]">Nenhum comércio nesse filtro.</p>' : '<p class="text-sm text-[#9aa5b6]">Em breve, novos parceiros no Guia. Quer ser um deles? <button type="button" onclick="openContactSheet({ origem: \'Guia • Parceiro\', assunto: \'Quero ser parceiro do Guia\' })" class="text-[#e3b074] underline cursor-pointer">Fale com a gente</button>.</p>');
       document.getElementById('guideDirCounter').textContent = `${list.length} de ${all.length} estabelecimentos`;

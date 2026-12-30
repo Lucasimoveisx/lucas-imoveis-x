@@ -159,7 +159,7 @@
       .btn-amber-pill:hover{transform:none!important}
     }
     .lx-guide-media{flex:0 0 auto;display:flex;gap:.4rem}
-    .lx-guide-thumb{width:4rem;height:4rem;border-radius:.9rem;object-fit:cover;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04)}
+    .lx-guide-thumb{width:4rem;height:4rem;border-radius:.9rem;object-fit:contain;padding:.3rem;box-sizing:border-box;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04)}
     .lx-guide-thumb.two{width:3.4rem;height:4rem}
     .lx-guide-placeholder{width:4rem;height:4rem;border-radius:.9rem;border:1px dashed rgba(196,139,71,.45);background:linear-gradient(135deg,rgba(196,139,71,.14),rgba(255,255,255,.03));color:#e3b074;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600}
     @media(max-width:639px){.lx-guide-thumb{width:3.4rem;height:3.4rem}.lx-guide-thumb.two{width:2.7rem;height:3.4rem}.lx-guide-placeholder{width:3.4rem;height:3.4rem}}
@@ -198,7 +198,7 @@
     .lx-guide-mini-row{gap:.85rem!important;padding:.25rem .25rem .85rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent)}
     .lx-guide-mini-row::-webkit-scrollbar{display:none}
     .lx-guide-mini-card{flex:0 0 7.5rem!important;width:7.5rem;text-align:center;color:#f7f6f2;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-    .lx-guide-mini-thumb{width:7.5rem;height:7.5rem;border-radius:1.25rem;object-fit:cover;display:block;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04);-webkit-user-drag:none;user-drag:none;transition:border-color .2s ease}
+    .lx-guide-mini-thumb{width:7.5rem;height:7.5rem;border-radius:1.25rem;object-fit:contain;padding:.55rem;box-sizing:border-box;background:#fff;display:block;border:1px solid rgba(196,139,71,.35);background:rgba(255,255,255,.04);-webkit-user-drag:none;user-drag:none;transition:border-color .2s ease}
     .lx-guide-mini-placeholder{width:7.5rem;height:7.5rem;border-radius:1.25rem;border:1px dashed rgba(196,139,71,.45);background:linear-gradient(135deg,rgba(196,139,71,.16),rgba(255,255,255,.03));color:#e3b074;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:2.7rem;font-weight:600;box-sizing:border-box;transition:border-color .2s ease}
     .lx-guide-mini-card:hover .lx-guide-mini-thumb,.lx-guide-mini-card:hover .lx-guide-mini-placeholder,.lx-guide-mini-card:focus-visible .lx-guide-mini-thumb,.lx-guide-mini-card:focus-visible .lx-guide-mini-placeholder{border-color:rgba(227,176,116,.85)}
     .lx-guide-mini-name{margin-top:.6rem;font-size:.82rem;font-weight:600;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
@@ -209,6 +209,36 @@
       .lx-guide-mini{margin-top:1.9rem}
     }
   
+    /* Foto do Lucas na captacao + condominios + entorno (29/12/2026) */
+    .lx-captacao-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+    @media(min-width:1024px){.lx-captacao-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem}}
+    .lx-captacao-photo{margin:0}
+    .lx-captacao-photo .lx-photo-frame{border-radius:1.5rem;overflow:hidden;border:1px solid rgba(196,139,71,.35);aspect-ratio:16/10;background:#0e131c}
+    @media(min-width:1024px){.lx-captacao-photo .lx-photo-frame{aspect-ratio:4/3}}
+    .lx-captacao-photo img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
+    .lx-captacao-photo figcaption{margin-top:.8rem;font-size:.78rem;letter-spacing:.06em;color:#6b7280}
+    .lx-captacao-photo figcaption b{color:#925f24;font-weight:600}
+    #captacao .lx-home-lead{color:#5d6675}
+    .lx-captacao-points{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem;padding:0;list-style:none}
+    .lx-captacao-points li{font-size:.8rem;font-weight:500;color:#2a2118;border:1px solid rgba(42,33,24,.28);border-radius:999px;padding:.5rem .9rem;background:rgba(255,255,255,.5)}
+    .lx-captacao-points li b{color:#925f24;font-weight:700;margin-right:.35rem}
+    .lx-condo-row{display:flex;gap:1rem;overflow-x:auto;overflow-y:hidden;padding:.25rem .25rem 1rem;margin-top:2.25rem;scroll-snap-type:x proximity;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .lx-condo-row::-webkit-scrollbar{display:none}
+    .lx-condo-card{flex:0 0 min(72vw,15.5rem);scroll-snap-align:start;border-radius:1.25rem;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#f7f6f2;text-decoration:none;box-sizing:border-box;transition:border-color .2s ease,background .2s ease}
+    .lx-condo-card:hover,.lx-condo-card:focus-visible{border-color:rgba(196,139,71,.65);background:rgba(196,139,71,.07)}
+    .lx-condo-photo{aspect-ratio:16/10;background:#0e131c;overflow:hidden}
+    .lx-condo-photo img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-drag:none}
+    .lx-condo-body{padding:1rem 1.1rem 1.15rem}
+    .lx-condo-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+    .lx-condo-meta{margin-top:.4rem;font-size:.78rem;font-weight:500;color:#e3b074}
+    .lx-entorno{margin-top:1.6rem;padding:1.25rem;border-radius:1rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+    .lx-entorno h3{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e3b074}
+    .lx-entorno p{margin-top:.55rem;font-size:.88rem;font-weight:300;line-height:1.65;color:#9aa5b6;max-width:38rem}
+    .lx-entorno p b{color:#f7f6f2;font-weight:600}
+    .lx-entorno-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+    .lx-entorno-row a{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.65rem 1.35rem;border-radius:999px;font-size:.85rem;font-weight:600;color:#f7f6f2;border:1px solid rgba(255,255,255,.25);text-decoration:none;box-sizing:border-box;transition:border-color .2s ease}
+    .lx-entorno-row a:hover,.lx-entorno-row a:focus-visible{border-color:#c48b47}
+
     /* Financiamento e compra (28/12/2026): selos tipograficos dos bancos,
        trilhas em linha do tempo e bloco MCMV. Sem logo copiado/deformado. */
     .lx-bank-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.25rem .25rem 1rem;scrollbar-width:none}
@@ -743,6 +773,15 @@
       </div>
     </section>
 
+    <section id="condominios-destaque" class="home-only lx-home-pad border-b border-white/10" style="background-color:#070a10" aria-labelledby="condominiosTitulo" hidden>
+      <div class="lx-home-wrap">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">CONDOMÍNIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+        <h2 id="condominiosTitulo" class="font-editorial lx-home-title font-semibold">Condomínios em destaque</h2>
+        <p class="lx-home-lead">Toque em um condomínio para ver só os imóveis dele no catálogo. <span id="condominiosCount"></span></p>
+        <div id="condominiosRow" class="lx-condo-row" role="region" aria-label="Condomínios com imóveis disponíveis"></div>
+      </div>
+    </section>
+
     <section id="servicos" class="home-only lx-home-pad border-b border-white/10" style="background-color:#090d14" aria-labelledby="servicosTitulo">
       <div class="lx-home-wrap">
         <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">NOSSOS SERVIÇOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
@@ -785,15 +824,26 @@
     </section>
 
     <section id="captacao" class="home-only theme-light lx-home-pad">
-      <div class="lx-home-wrap flex flex-col sm:flex-row sm:items-center justify-between gap-8">
-        <div class="max-w-xl">
-          <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-          <h2 class="font-editorial lx-home-title font-semibold">Quer vender, comprar ou alugar?</h2>
-          <p class="lx-home-lead">Avaliação com critério, foto real e acompanhamento do processo inteiro, direto com Lucas — para vender, comprar ou alugar.</p>
-        </div>
-        <div class="lx-cta-row shrink-0">
-          <a href="#vender" class="lx-cta font-semibold btn-amber-pill">Como funciona</a>
-          <a href="#encomenda" onclick="presetOrder('Venda')" class="lx-cta border border-black/20 hover:border-[#c48b47]">Falar com Lucas</a>
+      <div class="lx-home-wrap">
+        <div class="lx-captacao-grid">
+          <figure class="lx-captacao-photo">
+            <div class="lx-photo-frame"><picture><source srcset="/assets/images/lucas-chave.webp" type="image/webp" /><img src="/assets/images/lucas-chave.jpg" width="1000" height="667" alt="Lucas segurando a chave de um imóvel, pronto para entregar" loading="lazy" decoding="async" /></picture></div>
+            <figcaption><b>Lucas</b> &bull; CRECI-SP 284997-F &bull; Jundiaí e Itupeva</figcaption>
+          </figure>
+          <div>
+            <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
+            <h2 class="font-editorial lx-home-title font-semibold">Quer vender, comprar ou alugar?</h2>
+            <p class="lx-home-lead">Seu imóvel avaliado com critério, divulgado com foto real e negociado com acompanhamento de perto — direto com Lucas, do primeiro contato à entrega da chave.</p>
+            <ul class="lx-captacao-points">
+              <li><b>&#10003;</b>Avaliação com fundamento</li>
+              <li><b>&#10003;</b>Foto real, sem maquiagem</li>
+              <li><b>&#10003;</b>Processo claro até a chave</li>
+            </ul>
+            <div class="lx-cta-row">
+              <a href="#vender" class="lx-cta font-semibold btn-amber-pill">Como funciona</a>
+              <a href="https://wa.me/5511970399561?text=Ol%C3%A1%2C%20Lucas!%20Quero%20vender%2C%20comprar%20ou%20alugar%20um%20im%C3%B3vel.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener" class="lx-cta border border-black/20 hover:border-[#c48b47]" aria-label="Falar com Lucas no WhatsApp"><svg class="lx-wa-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.216 175.552"><defs><linearGradient id="wagh" x1="85.915" x2="86.535" y1="32.567" y2="137.092" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#57d163"/><stop offset="1" stop-color="#23b33a"/></linearGradient><filter id="wafh" width="1.115" height="1.114" x="-.057" y="-.057" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.531"/></filter></defs><path fill="#b3b3b3" d="m54.532 138.45 2.235 1.324c9.387 5.571 20.15 8.518 31.126 8.523h.023c33.707 0 61.139-27.426 61.153-61.135.006-16.335-6.349-31.696-17.895-43.251A60.75 60.75 0 0 0 87.94 25.983c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.558zm-40.811 23.544L24.16 123.88c-6.438-11.154-9.825-23.808-9.821-36.772.017-40.556 33.021-73.55 73.578-73.55 19.681.01 38.154 7.669 52.047 21.572s21.537 32.383 21.53 52.037c-.018 40.553-33.027 73.553-73.578 73.553h-.032c-12.313-.005-24.412-3.094-35.159-8.954zm0 0" filter="url(#wafh)"/><path fill="#fff" d="m12.966 161.238 10.439-38.114a73.42 73.42 0 0 1-9.821-36.772c.017-40.556 33.021-73.55 73.578-73.55 19.681.01 38.154 7.669 52.047 21.572s21.537 32.383 21.53 52.037c-.018 40.553-33.027 73.553-73.578 73.553h-.032c-12.313-.005-24.412-3.094-35.159-8.954z"/><path fill="url(#linearGradient1780)" d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.559 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.518 31.126 8.524h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.929z"/><path fill="url(#wagh)" d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.313-6.179 22.558 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.517 31.126 8.523h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.928z"/><path fill="#fff" fill-rule="evenodd" d="M68.772 55.603c-1.378-3.061-2.828-3.123-4.137-3.176l-3.524-.043c-1.226 0-3.218.46-4.902 2.3s-6.435 6.287-6.435 15.332 6.588 17.785 7.506 19.013 12.718 20.381 31.405 27.75c15.529 6.124 18.689 4.906 22.061 4.6s10.877-4.447 12.408-8.74 1.532-7.971 1.073-8.74-1.685-1.226-3.525-2.146-10.877-5.367-12.562-5.981-2.91-.919-4.137.921-4.746 5.979-5.819 7.206-2.144 1.381-3.984.462-7.76-2.861-14.784-9.124c-5.465-4.873-9.154-10.891-10.228-12.73s-.114-2.835.808-3.751c.825-.824 1.838-2.147 2.759-3.22s1.224-1.84 1.836-3.065.307-2.301-.153-3.22-4.032-10.011-5.666-13.647"/></svg><span>Falar com Lucas</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2250,7 +2300,7 @@
           : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || '') || !!item.condoName)
           : purpose === 'Lancamentos' ? isSale(item) && (item.launch || item.purpose === 'Lancamentos')
           : isSale(item);
-        const exploreOk = !exploreFilter || lxSlug(exploreFilter.kind === 'condominio' ? item.condoName : item.neighborhood) === exploreFilter.slug;
+        const exploreOk = !exploreFilter || lxSlug(exploreFilter.kind === 'condominio' ? condoDisplayName(item) : item.neighborhood) === exploreFilter.slug;
         const typeOk = drawerType === 'ALL' || item.type === drawerType;
         const roomsOk = (item.dorms || item.roomsCount || 0) >= minRooms;
         const vagasOk = propVagas(item) >= minVagas;
@@ -2289,7 +2339,86 @@
         });
         return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'pt-BR'));
       };
-      return { bairros: group('bairro', (p) => p.neighborhood), condominios: group('condominio', (p) => p.condoName) };
+      return { bairros: group('bairro', (p) => p.neighborhood), condominios: group('condominio', (p) => condoDisplayName(p)) };
+    }
+
+    // Nome publico do condominio: campo condoName quando existe; senao, o nome
+    // que o proprio titulo do anuncio ja traz (ex.: "Condomínio Botaniq").
+    // Bairro nao vira condominio: nome igual ao bairro e descartado.
+    function condoDisplayName(p) {
+      const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim()
+        .replace(/\s*[-–—|].*$/, '')
+        .replace(/(\s+(Jundiaí|Itupeva|Medeiros)(\/SP)?)+$/i, '')
+        .replace(/^(?:condom[ií]nio|cond\.?|residencial|res\.)\s+/i, '')
+        .trim();
+      let name = clean(p.condoName);
+      if (!name) {
+        const t = String(p.title || '');
+        const m = t.match(/condom[ií]nio\s+([^–—\-|]+)/i)
+          || t.match(/\bcond\.?\s+([^–—\-|]+)/i)
+          || t.match(/\bn[ao]\s+(?:residencial|res\.)\s+([^–—\-|]+)/i)
+          || t.match(/\bn[ao]\s+([A-ZÀ-Ú][^–—\-|]*?)(?:\s+(?:Jundiaí|Itupeva|Medeiros)\b|\s*[-–—|]|$)/);
+        name = m ? clean(m[1]) : '';
+      }
+      if (!name || name.length < 3) return '';
+      if (/^(bairro|jardim|vila|parque residencial|fazenda|centro)\b/i.test(name)) return '';
+      // Campo condoName preenchido e dado do cadastro: vale mesmo se o bairro
+      // tiver o mesmo nome (ex.: Parque dos Resedas). Titulo igual ao bairro, nao.
+      const nb = normTxt(p.neighborhood || ''), nn = normTxt(name);
+      if (!String(p.condoName || '').trim() && nb && (nb === nn || nb.startsWith(nn + ' ') || nn.startsWith(nb + ' '))) return '';
+      if (name === name.toUpperCase()) name = name.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+      name = name.replace(/\bVillagio\b/i, 'Villaggio').replace(/\bIbi-Aram\b/i, 'Ibi Aram');
+      return name;
+    }
+    function condoGroups() {
+      const pub = propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x));
+      const map = new Map();
+      pub.forEach((p) => {
+        const name = condoDisplayName(p); if (!name) return;
+        const key = lxSlug(name) + '|' + lxSlug(p.city);
+        if (!map.has(key)) map.set(key, { name, city: p.city || '', slug: lxSlug(name), count: 0, cover: p });
+        const g = map.get(key); g.count++;
+        if ((p.priority || 0) > (g.cover.priority || 0)) g.cover = p;
+      });
+      return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'pt-BR'));
+    }
+    // Segunda etapa (decisao do Lucas em 29/12/2026): ainda ha pouco imovel,
+    // entao a secao nao aparece na home. A logica de filtro por condominio
+    // continua ativa no catalogo; para exibir depois, basta voltar para true.
+    const SHOW_CONDOMINIOS_DESTAQUE = false;
+    function renderCondominios() {
+      const sec = document.getElementById('condominios-destaque'); if (!sec) return;
+      if (!SHOW_CONDOMINIOS_DESTAQUE) { sec.hidden = true; return; }
+      const list = condoGroups();
+      sec.hidden = list.length < 3;
+      if (sec.hidden) return;
+      const total = list.reduce((a, g) => a + g.count, 0);
+      document.getElementById('condominiosCount').textContent =
+        `São ${total} ${total === 1 ? 'imóvel' : 'imóveis'} em ${list.length} condomínios da carteira.`;
+      document.getElementById('condominiosRow').innerHTML = list.map((g) => {
+        const photo = (g.cover.photos && g.cover.photos[0]) || g.cover.photo || '';
+        return `<a class="lx-condo-card" href="#boutique-condominio-${g.slug}" aria-label="Ver ${g.count} ${g.count === 1 ? 'imóvel' : 'imóveis'} no condomínio ${esc(g.name)}${g.city ? ', ' + esc(g.city) : ''}">
+          <div class="lx-condo-photo"><img src="${esc(safeUrl(photo))}" alt="Foto de imóvel no condomínio ${esc(g.name)}${g.city ? ', ' + esc(g.city) : ''}" loading="lazy" decoding="async"></div>
+          <div class="lx-condo-body">
+            <span class="lx-condo-name">${esc(g.name)}</span>
+            <span class="lx-condo-meta block">${g.count} ${g.count === 1 ? 'imóvel' : 'imóveis'}${g.city ? ' &bull; ' + esc(g.city) : ''}</span>
+          </div>
+        </a>`;
+      }).join('');
+    }
+    // Localizacao e entorno da ficha: so bairro/cidade publicos e link de mapa.
+    // Endereco exato nao entra; distancia e ponto especifico nao sao inventados.
+    function entornoHtml(p) {
+      if (!p.neighborhood && !p.city) return '';
+      const q = encodeURIComponent([p.neighborhood, p.city, 'SP'].filter(Boolean).join(', '));
+      return `<div class="lx-entorno">
+        <h3>Localização e entorno</h3>
+        <p><b>${esc(p.neighborhood || p.city)}${p.neighborhood && p.city ? ', ' + esc(p.city) : ''}</b> — veja o bairro no mapa e monte sua rotina antes de conhecer. O endereço exato é passado na visita agendada, por segurança.</p>
+        <div class="lx-entorno-row">
+          <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Ver o bairro no mapa</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>`;
     }
     const exploreExpanded = { bairro: false, condominio: false };
     function toggleExploreGroup(kind) { exploreExpanded[kind] = !exploreExpanded[kind]; renderExplore(); }
@@ -2629,6 +2758,8 @@
             ${(p.nearby || []).map((n) => `<span class="px-3 py-1.5 rounded-full text-xs bg-black/40 border border-white/15 text-[#f7f6f2]/85">${esc(n)}</span>`).join('')}
           </div>
         </div>
+
+        ${entornoHtml(p)}
 
         <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
           <button
@@ -3290,6 +3421,7 @@
             ${c.address ? `<div class="text-xs text-[#9aa5b6] mt-0.5">${esc(c.address)}</div>` : ''}
             ${couponOn(c) ? `<div class="mt-1.5 text-xs"><span class="px-2 py-0.5 rounded-full border border-dashed border-[#c48b47]/60 text-[#e3b074]">Cupom <b>${esc(c.coupon.code)}</b>${c.coupon.desc ? ' &middot; ' + esc(c.coupon.desc) : ''}</span> <button type="button" onclick="copyCoupon('${esc(c.coupon.code)}')" class="${link} underline cursor-pointer ml-1">copiar</button></div>` : ''}
             <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium">
+              ${c.phone ? `<a href="tel:+55${String(c.phone).replace(/\D/g, '')}" class="${link}">${esc(c.phone)}</a>` : ''}
               ${c.whatsapp ? `<a href="${waUrl(c)}" target="_blank" rel="noopener" class="${link}">WhatsApp &#8599;</a>` : ''}
               <a href="${mapsUrl(c)}" target="_blank" rel="noopener" class="${link}">Ver no mapa &#8599;</a>
               <button type="button" onclick="openContactSheet({ origem: 'Guia', assunto: 'Interesse em ${esc(c.name).replace(/'/g, '')} (${esc(c.city)})' })" class="${link} cursor-pointer">Solicitar vantagem &rarr;</button>
@@ -3300,13 +3432,13 @@
     }
     function renderGuideFeatured() {
       const row = document.getElementById('guideFeaturedRow'); if (!row) return;
-      const list = activeCommerces().filter((c) => c.featured).slice(0, 5);
+      const list = activeCommerces().filter((c) => c.featured).slice(0, 10);
       document.getElementById('guideFeaturedBox').classList.toggle('hidden', !list.length);
       const html = list.map((c) => {
-        const bg = c.featPhoto || (Array.isArray(c.photos) && c.photos[0]) || c.logo, link = 'px-4 py-2 rounded-full text-xs font-semibold';
+        const bg = c.featPhoto || (Array.isArray(c.photos) && c.photos[0]) || c.logo, bgIsLogo = !c.featPhoto && !(Array.isArray(c.photos) && c.photos[0]) && !!c.logo, link = 'px-4 py-2 rounded-full text-xs font-semibold';
         return `<article class="relative rounded-3xl overflow-hidden border border-[#c48b47]/40 h-[340px] sm:h-[400px] text-left" style="background:linear-gradient(135deg,#1c1510,#0b1019)">
-          ${safeUrl(bg) ? `<img src="${esc(safeUrl(bg))}" alt="${esc(c.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">` : `<div class="absolute inset-0 flex items-center justify-center font-editorial text-[10rem] text-[#c48b47]/25" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
-          <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(5,8,14,.05) 22%,rgba(5,8,14,.93) 100%)"></div>
+          ${safeUrl(bg) ? (bgIsLogo ? `<div class="absolute inset-x-0 top-0 flex items-center justify-center p-8" style="height:54%;background:#fff"><img src="${esc(safeUrl(bg))}" alt="Logo de ${esc(c.name)}" loading="lazy" decoding="async" class="max-w-full max-h-full object-contain"></div>` : `<img src="${esc(safeUrl(bg))}" alt="${esc(c.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">`) : `<div class="absolute inset-0 flex items-center justify-center font-editorial text-[10rem] text-[#c48b47]/25" aria-hidden="true">${esc((c.name || '?').charAt(0).toUpperCase())}</div>`}
+          <div class="absolute inset-0" style="background:${bgIsLogo ? 'linear-gradient(180deg,rgba(5,8,14,0) 46%,rgba(5,8,14,.97) 62%)' : 'linear-gradient(180deg,rgba(5,8,14,.05) 22%,rgba(5,8,14,.93) 100%)'}"></div>
           <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] tracking-[0.2em] uppercase" style="background:rgba(0,0,0,.62);border:1px solid rgba(196,139,71,.55);color:#e3b074">Destaque</span>
           <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
             <div class="text-[11px] uppercase tracking-[0.2em] text-[#e3b074]">${esc(c.segment)} &bull; ${esc(c.city)}</div>
@@ -3314,6 +3446,7 @@
             <p class="text-sm font-light text-[#f7f6f2]/85 mt-2 line-clamp-2">${esc(c.featText)}</p>
             ${couponOn(c) ? `<div class="mt-2 text-xs"><span class="px-2 py-0.5 rounded-full border border-dashed border-[#c48b47]/60 text-[#e3b074]">Cupom <b>${esc(c.coupon.code)}</b></span></div>` : ''}
             <div class="mt-4 flex flex-wrap gap-2">
+              ${c.phone ? `<a href="tel:+55${String(c.phone).replace(/\D/g, '')}" class="${link} btn-amber-pill">${esc(c.phone)}</a>` : ''}
               ${c.whatsapp ? `<a href="${waUrl(c)}" target="_blank" rel="noopener" class="${link} btn-amber-pill">WhatsApp</a>` : ''}
               <a href="${mapsUrl(c)}" target="_blank" rel="noopener" class="${link}" style="border:1px solid rgba(255,255,255,.4);color:#f7f6f2">Ver no mapa</a>
             </div></div></article>`;
@@ -3327,7 +3460,7 @@
     function renderGuideMini() {
       const row = document.getElementById('guideMiniRow'); if (!row) return;
       const act = activeCommerces();
-      let list = act.filter((c) => c.featured).slice(0, 5);
+      let list = act.filter((c) => c.featured).slice(0, 10);
       const soDestaques = list.length >= 2;
       if (!soDestaques) list = act.slice(0, 10);
       document.getElementById('guideMiniBox').classList.toggle('hidden', !list.length);
@@ -3454,7 +3587,7 @@
       if (p.baseBadge === undefined) p.baseBadge = p.badge || 'Disponível';
       p.badge = p.status === 'Em negociação' || p.status === 'Reservado' ? p.status : p.oportunidade ? 'Oportunidade' : p.launch ? 'Lançamento' : p.exclusive ? 'Exclusivo' : p.novidade ? 'Novidade' : p.featured && p.baseBadge === 'Disponível' ? 'Destaque' : p.baseBadge;
     }
-    function refreshPublic() { normalizeProperties(propertiesList); renderCarousel(); renderFeatured(); renderCatalog(); renderExplore(); syncConditionalFilters(); updateStructuredData(); }
+    function refreshPublic() { normalizeProperties(propertiesList); renderCarousel(); renderFeatured(); renderCatalog(); renderExplore(); renderCondominios(); syncConditionalFilters(); updateStructuredData(); }
 
     const numOrNull = (v) => { if (v === '' || v == null) return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
     function normalizeProperty(p) {
@@ -4163,8 +4296,8 @@
           activeBox.hidden = false;
           activeBox.innerHTML = `<span class="lx-active-filter">Mostrando: <b>${esc(cat ? cat.label : categoryFilter)}</b><button type="button" onclick="resetCatalogFilters()">Limpar filtros</button></span>`;
         } else if (exploreFilter) {
-          const match = propertiesList.filter(isPublic).find((x) => lxSlug(exploreFilter.kind === 'condominio' ? x.condoName : x.neighborhood) === exploreFilter.slug);
-          const name = match ? (exploreFilter.kind === 'condominio' ? match.condoName : match.neighborhood) : exploreFilter.slug.replace(/-/g, ' ');
+          const match = propertiesList.filter(isPublic).find((x) => lxSlug(exploreFilter.kind === 'condominio' ? condoDisplayName(x) : x.neighborhood) === exploreFilter.slug);
+          const name = match ? (exploreFilter.kind === 'condominio' ? condoDisplayName(match) : match.neighborhood) : exploreFilter.slug.replace(/-/g, ' ');
           activeBox.hidden = false;
           activeBox.innerHTML = `<span class="lx-active-filter">Mostrando: <b>${esc(exploreFilter.kind === 'condominio' ? 'Condomínio ' : 'Bairro ')}${esc(name)}</b><button type="button" onclick="resetCatalogFilters()">Limpar filtros</button></span>`;
         } else { activeBox.hidden = true; activeBox.innerHTML = ''; }
@@ -4681,13 +4814,20 @@
     // ===== COMÉRCIOS DO GUIA (CRM) =====
     function normCommerce(c, i) {
       c.id = c.id || 'CM-' + String(i + 1).padStart(2, '0'); c.active = c.active !== false;
-      c.logo = c.logo || ''; c.address = c.address || ''; c.whatsapp = c.whatsapp || '';
+      c.logo = c.logo || ''; c.address = c.address || ''; c.whatsapp = c.whatsapp || ''; c.phone = c.phone || '';
       c.coupon = c.coupon || null; c.planDay = c.planDay || 0; c.planValue = c.planValue || 0;
+      c.planType = c.planType || (c.planValue >= 70 ? 'destaque' : c.planValue > 0 ? 'simples' : ''); c.planStart = c.planStart || ''; c.planEnd = c.planEnd || ''; c.planMonths = c.planMonths || 0;
       c.featured = c.featured === undefined ? i < 5 : !!c.featured; c.featPhoto = c.featPhoto || ''; c.featText = c.featText || c.perk || '';
       c.photos = (Array.isArray(c.photos) ? c.photos : []).filter(Boolean).slice(0, 2); return c;
     }
     dailyCommerceList.forEach(normCommerce);
-    const activeCommerces = () => dailyCommerceList.filter((c) => c.active !== false);
+    const commerceToday = () => new Date().toISOString().slice(0, 10);
+    const commerceExpired = (c) => !!(c.planEnd && c.planEnd < commerceToday());
+    const commerceScheduled = (c) => !!(c.planStart && c.planStart > commerceToday());
+    const commerceVisible = (c) => c.active !== false && !commerceExpired(c) && !commerceScheduled(c);
+    const activeCommerces = () => dailyCommerceList.filter(commerceVisible);
+    const planLabel = (c) => c.planType === 'gratis' ? 'Grátis' : c.planType === 'destaque' ? 'Destaque R$ 70/mês' : c.planType === 'simples' ? 'Simples R$ 40/mês' : '';
+    const fmtDateBR = (d) => d ? d.split('-').reverse().join('/') : '';
     const couponOn = (c) => c.coupon && c.coupon.code && (!c.coupon.until || c.coupon.until >= new Date().toISOString().slice(0, 10));
     const waDigits = (v) => { const d = String(v || '').replace(/\D/g, ''); return d.length <= 11 ? '55' + d : d; };
     const waUrl = (c) => `https://wa.me/${waDigits(c.whatsapp)}?text=${encodeURIComponent('Olá! Vi o ' + c.name + ' no Guia do Lucas.')}`;
@@ -4703,8 +4843,8 @@
     function renderOpsCommerces() {
       queueMicrotask(opsApply);
       const box = document.getElementById('opsCommercesList'); if (!box) return;
-      const on = dailyCommerceList.filter((c) => c.active !== false), plan = on.reduce((a, c) => a + (c.planValue || 0), 0);
-      document.getElementById('opsCommerceCounters').innerHTML = [`Destaques ativos: <b class="text-[#f7f6f2]">${on.filter((c) => c.featured).length}/5</b>`, `Ativos: <b class="text-[#f7f6f2]">${on.length}</b>`, `Inativos: <b class="text-[#f7f6f2]">${dailyCommerceList.length - on.length}</b>`, `Planos ativos: <b class="text-[#f7f6f2]">${formatCurrency(plan)}/mês</b>`].map((x) => `<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10">${x}</span>`).join('');
+      const on = dailyCommerceList.filter(commerceVisible), plan = on.reduce((a, c) => a + (c.planType === 'gratis' ? 0 : (c.planValue || 0)), 0);
+      document.getElementById('opsCommerceCounters').innerHTML = [`Destaques ativos: <b class="text-[#f7f6f2]">${on.filter((c) => c.featured).length}/10</b>`, `Ativos: <b class="text-[#f7f6f2]">${on.length}</b>`, `Fora da vitrine: <b class="text-[#f7f6f2]">${dailyCommerceList.length - on.length}</b>`, `Grátis ativos: <b class="text-[#f7f6f2]">${on.filter((c) => c.planType === 'gratis').length}</b>`, `Planos ativos: <b class="text-[#f7f6f2]">${formatCurrency(plan)}/mês</b>`].map((x) => `<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10">${x}</span>`).join('');
       box.innerHTML = dailyCommerceList.map((c) => {
         const due = c.planDay ? nextDue(c.planDay) : null;
         const tg = c.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' : 'bg-white/5 text-[#9aa5b6] border-white/15';
@@ -4713,8 +4853,8 @@
           <div class="min-w-0 flex-1">
             <div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(c.id)} &bull; ${esc(c.segment)} &bull; ${esc(c.city)}</div>
             <div class="text-sm font-semibold text-[#f7f6f2] truncate">${esc(c.name)}</div>
-            <div class="text-xs text-[#9aa5b6]">${c.address ? esc(c.address) : 'endereço não cadastrado'}${c.whatsapp ? ' &bull; ' + esc(c.whatsapp) : ''}</div>
-            <div class="text-xs text-[#9aa5b6] mt-0.5">${couponOn(c) ? 'Cupom ' + esc(c.coupon.code) + ' &bull; ' : ''}${due ? `Plano ${formatCurrency(c.planValue)}/mês, vence dia ${c.planDay} <span class="${due.days <= 5 ? 'text-[#e3b074] font-semibold' : ''}">(${due.days === 0 ? 'hoje' : 'em ' + due.days + ' dia' + (due.days > 1 ? 's' : '')})</span>` : 'Plano interno não informado'}</div>
+            <div class="text-xs text-[#9aa5b6]">${c.address ? esc(c.address) : 'endereço não cadastrado'}${c.phone ? ' &bull; ' + esc(c.phone) : ''}${c.whatsapp ? ' &bull; WhatsApp ' + esc(c.whatsapp) : ''}</div>
+            <div class="text-xs text-[#9aa5b6] mt-0.5">${couponOn(c) ? 'Cupom ' + esc(c.coupon.code) + ' &bull; ' : ''}${planLabel(c) ? 'Plano ' + planLabel(c) : 'Plano interno não informado'}${c.planStart || c.planEnd ? ' &bull; exibição ' + (c.planStart ? fmtDateBR(c.planStart) : 'agora') + ' até ' + (c.planEnd ? fmtDateBR(c.planEnd) : 'sem fim') : ''}${commerceExpired(c) ? ' &bull; <b class="text-red-300">expirado, fora da vitrine</b>' : commerceScheduled(c) ? ' &bull; <b class="text-[#e3b074]">agendado</b>' : ''}${due && c.planType !== 'gratis' ? ` &bull; vence dia ${c.planDay} <span class="${due.days <= 5 ? 'text-[#e3b074] font-semibold' : ''}">(${due.days === 0 ? 'hoje' : 'em ' + due.days + ' dia' + (due.days > 1 ? 's' : '')})</span>` : ''}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="toggleCommerce('${jsId(c.id)}')" aria-pressed="${c.active}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${tg}">${c.active ? 'Ativo' : 'Inativo'}</button>
@@ -4761,10 +4901,21 @@
       document.getElementById('cmWaLink').classList.toggle('hidden', wa.length < 10);
       document.getElementById('cmCouponBox').classList.toggle('hidden', !pfV('cm_cpon'));
     }
+    function cmPlanChange() {
+      const t = pfV('cm_ptype'), v = document.getElementById('pf_cm_pval'), f = document.getElementById('pf_cm_feat');
+      if (v) v.value = t === 'gratis' ? 0 : t === 'simples' ? 40 : t === 'destaque' ? 70 : v.value;
+      if (f && t === 'destaque') f.checked = true;
+      const st = document.getElementById('pf_cm_pstart'); if (st && !st.value && t) st.value = commerceToday();
+    }
+    function planEndFrom(start, months) {
+      if (!start || !months) return '';
+      const d = new Date(start + 'T12:00:00'); d.setMonth(d.getMonth() + months); d.setDate(d.getDate() - 1);
+      return d.toISOString().slice(0, 10);
+    }
     function openCommerceForm(id) {
       cmEditing = id || null; const c = id ? dailyCommerceList.find((x) => x.id === id) : null; cmLogo = (c && c.logo) || ''; cmFeat = (c && c.featPhoto) || ''; cmPhotos = (c && Array.isArray(c.photos)) ? c.photos.slice(0, 2) : [];
       document.getElementById('cmTitle').textContent = c ? `Editar ${c.id}` : 'Novo estabelecimento';
-      const segs = ['Padaria & Café', 'Pizzaria', 'Hamburgueria', 'Confeitaria', 'Adega', 'Restaurante', 'Saúde & Movimento', 'Odontologia', 'Academia', 'Pet Shop', 'Conveniência', 'Estética Automotiva'];
+      const segs = ['Padaria & Café', 'Pizzaria', 'Hamburgueria', 'Confeitaria', 'Adega', 'Restaurante', 'Farmácia', 'Hortifruti', 'Supermercado', 'Material de Construção', 'Saúde & Movimento', 'Odontologia', 'Academia', 'Pet Shop', 'Conveniência', 'Estética Automotiva'];
       document.getElementById('cmFields').innerHTML = '<form id="cmForm" onsubmit="event.preventDefault();cmSave()" oninput="cmLinks()" onchange="cmLinks()">' +
         pfSec('Dados do estabelecimento',
           `<div class="sm:col-span-2"><div class="text-xs text-[#9aa5b6] mb-1">Foto ou logo</div><div class="flex items-center gap-3"><div id="cmLogoBox" class="flex items-center gap-3"></div></div>
@@ -4776,23 +4927,26 @@
           pfField('cm_city', 'Cidade *', pfSel('cm_city', ['Jundiaí', 'Itupeva'])) +
           pfField('cm_addr', 'Endereço completo *', pfIn('cm_addr', 'text', 'Rua, número, bairro, CEP'), 'integrado ao Google Maps', true) +
           `<a id="cmMapLink" href="#" target="_blank" rel="noopener" class="hidden sm:col-span-2 text-xs text-[#e3b074] underline">Conferir endereço no Google Maps &#8599;</a>` +
-          pfField('cm_wa', 'WhatsApp *', pfIn('cm_wa', 'text', '(11) 99999-9999'), 'integrado ao WhatsApp', true) +
+          pfField('cm_phone', 'Telefone do comércio', pfIn('cm_phone', 'text', '(11) 3333-3333'), 'aparece no Guia, toque para ligar') + pfField('cm_wa', 'WhatsApp (se tiver)', pfIn('cm_wa', 'text', '(11) 99999-9999'), 'só se o número tiver WhatsApp') +
           `<a id="cmWaLink" href="#" target="_blank" rel="noopener" class="hidden sm:col-span-2 text-xs text-[#e3b074] underline">Testar no WhatsApp &#8599;</a>` +
           pfField('cm_perk', 'Vantagem para clientes', pfIn('cm_perk', 'text', 'Ex: 10% OFF no balcão'), 'aparece no Guia', true) +
           `<div class="sm:col-span-2 flex flex-wrap gap-x-6 gap-y-2">${pfChk('cm_barter', 'Parceiro de permuta')}${pfChk('cm_cpon', 'Oferece cupom')}</div>` +
           `<div id="cmCouponBox" class="hidden sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-black/30 p-4">${pfField('cm_ccode', 'Código do cupom', pfIn('cm_ccode', 'text', 'LUCAS10'))}${pfField('cm_cdesc', 'Descrição', pfIn('cm_cdesc', 'text', '10% de desconto'))}${pfField('cm_cuntil', 'Válido até', pfIn('cm_cuntil', 'date'))}</div>`) +
-        pfSec('Destaque premium no Guia (carrossel, até 5)',
+        pfSec('Destaque no Guia (carrossel, até 10)',
           `<div class="sm:col-span-2">${pfChk('cm_feat', 'Destacar no carrossel do Guia')}</div>
            <div class="sm:col-span-2"><div class="text-xs text-[#9aa5b6] mb-1">Foto de destaque <span class="text-[11px] text-[#e3b074]">(horizontal, aparece grande)</span></div><div id="cmFeatBox" class="flex items-center gap-3"></div>
              <input type="file" accept="image/*" onchange="cmPickFeat(this.files);this.value=''" class="mt-2 block w-full text-xs text-[#9aa5b6] file:mr-3 file:px-4 file:py-2 file:rounded-full file:border-0 file:bg-[#c48b47] file:text-[#12100d] file:font-semibold file:cursor-pointer"></div>` +
           pfField('cm_ftext', 'Texto do destaque', `<textarea id="pf_cm_ftext" rows="2" maxlength="140" class="${PF_INPUT}"></textarea>`, 'até 140 caracteres', true)) +
-        pfSec('Plano (interno, não aparece no site)',
-          pfField('cm_pday', 'Dia do vencimento', pfIn('cm_pday', 'number', '1 a 31')) + pfField('cm_pval', 'Valor do plano (R$/mês)', pfIn('cm_pval', 'number'))) +
+        pfSec('Plano e tempo de exibição (interno, valor não aparece no site)',
+          pfField('cm_ptype', 'Plano', `<select id="pf_cm_ptype" class="${PF_INPUT}" onchange="cmPlanChange()"><option value="">Sem plano definido</option><option value="gratis">Grátis</option><option value="simples">Simples — R$ 40/mês</option><option value="destaque">Destaque — R$ 70/mês</option></select>`, 'grátis expira sozinho no fim do prazo') +
+          pfField('cm_pmonths', 'Tempo de exibição (meses)', pfIn('cm_pmonths', 'number', 'Ex: 1, 3, 6, 12'), 'preenche o fim a partir do início', true) +
+          pfField('cm_pstart', 'Início da exibição', pfIn('cm_pstart', 'date')) + pfField('cm_pend', 'Fim da exibição', pfIn('cm_pend', 'date'), 'depois dessa data some da vitrine') +
+          pfField('cm_pday', 'Dia do vencimento (plano pago)', pfIn('cm_pday', 'number', '1 a 31')) + pfField('cm_pval', 'Valor do plano (R$/mês)', pfIn('cm_pval', 'number'))) +
         pfSec('Situação', `<div class="sm:col-span-2">${pfChk('cm_active', 'Ativo (aparece no Guia)')}</div>`) +
         `<div class="sticky bottom-0 -mx-5 sm:-mx-6 mt-6 px-5 sm:px-6 py-3 flex justify-end gap-2 border-t border-white/10 bg-[#0d1117] rounded-b-3xl"><button type="button" onclick="closeCommerceForm()" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar estabelecimento</button></div></form>`;
       const set = (k, v) => { const e = document.getElementById('pf_' + k); if (!e) return; if (e.type === 'checkbox') e.checked = !!v; else e.value = v || ''; };
       set('cm_name', c && c.name); set('cm_segment', c && c.segment); set('cm_city', c && c.city); set('cm_addr', c && c.address); set('cm_wa', c && c.whatsapp);
-      set('cm_perk', c && c.perk); set('cm_barter', c && c.barter); set('cm_cpon', c && c.coupon && c.coupon.code); set('cm_ccode', c && c.coupon && c.coupon.code);
+      set('cm_phone', c && c.phone); set('cm_ptype', c && c.planType); set('cm_pmonths', c && c.planMonths); set('cm_pstart', c && c.planStart); set('cm_pend', c && c.planEnd); set('cm_perk', c && c.perk); set('cm_barter', c && c.barter); set('cm_cpon', c && c.coupon && c.coupon.code); set('cm_ccode', c && c.coupon && c.coupon.code);
       set('cm_cdesc', c && c.coupon && c.coupon.desc); set('cm_cuntil', c && c.coupon && c.coupon.until); set('cm_pday', c && c.planDay); set('cm_pval', c && c.planValue); set('cm_active', c ? c.active : true); set('cm_feat', c && c.featured); set('cm_ftext', c && (c.featText || c.perk));
       cmPaintLogo(); cmPaintPhotos(); cmPaintFeat(); cmLinks();
       document.getElementById('commerceFormModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -4802,13 +4956,19 @@
       if (isAlice() && pfV('cm_active')) { const prevC = dailyCommerceList.find((x) => x.id === cmEditing); if (!prevC || !prevC.active) { roleBlock('publish'); return; } }
       const name = pfV('cm_name'), segment = pfV('cm_segment'), addr = pfV('cm_addr'), wa = pfV('cm_wa').replace(/\D/g, ''), day = Math.round(pfN('cm_pday'));
       if (!name || !segment || !addr) { showToast('Preencha nome, segmento e endereço completo.'); return; }
-      if (wa.length < 10 || wa.length > 13) { showToast('Informe um WhatsApp válido, com DDD.'); return; }
+      const phoneD = pfV('cm_phone').replace(/\D/g, '');
+      if (phoneD.length < 10 && wa.length < 10) { showToast('Informe o telefone do comércio, com DDD.'); return; }
+      if (wa && (wa.length < 10 || wa.length > 13)) { showToast('WhatsApp inválido. Confira o DDD ou deixe em branco.'); return; }
+      const pType = pfV('cm_ptype'), pMonths = Math.max(0, Math.round(pfN('cm_pmonths'))), pStart = pfV('cm_pstart') || (pType ? commerceToday() : '');
+      let pEnd = pfV('cm_pend'); if (!pEnd && pMonths) pEnd = planEndFrom(pStart, pMonths);
+      if (pType === 'gratis' && !pEnd) { showToast('Plano grátis precisa de tempo de exibição: informe os meses ou a data final.'); return; }
+      if (pStart && pEnd && pEnd < pStart) { showToast('O fim da exibição está antes do início.'); return; }
       if (pfV('cm_cpon') && !pfV('cm_ccode')) { showToast('Informe o código do cupom ou desmarque a opção.'); return; }
       if (pfV('cm_pday') && (day < 1 || day > 31)) { showToast('O dia do vencimento deve ficar entre 1 e 31.'); return; }
-      if (pfV('cm_feat') && pfV('cm_active') && dailyCommerceList.filter((x) => x.featured && x.active && x.id !== cmEditing).length >= 5) { showToast('Já existem 5 destaques ativos. Desmarque um antes de incluir outro.'); return; }
+      if (pfV('cm_feat') && pfV('cm_active') && dailyCommerceList.filter((x) => x.featured && commerceVisible(x) && x.id !== cmEditing).length >= 10) { showToast('Já existem 10 destaques ativos. Desmarque um antes de incluir outro.'); return; }
       const prev = dailyCommerceList.find((x) => x.id === cmEditing);
-      const item = Object.assign(prev || {}, { name, segment, city: pfV('cm_city'), address: addr, whatsapp: pfV('cm_wa'), perk: pfV('cm_perk') || 'Vantagem para clientes do Lucas', barter: pfV('cm_barter'), logo: cmLogo,
-        coupon: pfV('cm_cpon') ? { code: pfV('cm_ccode').toUpperCase(), desc: pfV('cm_cdesc'), until: pfV('cm_cuntil') } : null, planDay: pfV('cm_pday') ? day : 0, planValue: pfN('cm_pval'), active: pfV('cm_active'), featured: pfV('cm_feat'), photos: cmPhotos.slice(0, 2), featPhoto: cmFeat, featText: pfV('cm_ftext') });
+      const item = Object.assign(prev || {}, { name, segment, city: pfV('cm_city'), address: addr, phone: pfV('cm_phone'), whatsapp: pfV('cm_wa'), perk: pfV('cm_perk') || 'Vantagem para clientes do Lucas', barter: pfV('cm_barter'), logo: cmLogo,
+        coupon: pfV('cm_cpon') ? { code: pfV('cm_ccode').toUpperCase(), desc: pfV('cm_cdesc'), until: pfV('cm_cuntil') } : null, planType: pType, planMonths: pMonths, planStart: pStart, planEnd: pEnd, planDay: pType === 'gratis' ? 0 : (pfV('cm_pday') ? day : 0), planValue: pType === 'gratis' ? 0 : pfN('cm_pval'), active: pfV('cm_active'), featured: pfV('cm_feat'), photos: cmPhotos.slice(0, 2), featPhoto: cmFeat, featText: pfV('cm_ftext') });
       if (!prev) { item.id = 'CM-' + String(Math.max(0, ...dailyCommerceList.map((x) => Number(String(x.id).replace(/\D/g, '')) || 0)) + 1).padStart(2, '0'); dailyCommerceList.unshift(item); }
       persist(); closeCommerceForm(); renderOpsCommerces(); renderDailyMarquee(); showToast(`${name} salvo${item.active ? '' : ' (inativo, fora do Guia)'}.`);
     }
@@ -5380,6 +5540,7 @@
         ${propExtrasHtml(p)}
         ${p.realityNote ? `<div class="mt-5 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35"><div class="text-xs font-semibold uppercase tracking-wider text-[#e3b074]">Leitura honesta do processo</div><p class="text-sm font-light text-[#f7f6f2]/90 mt-1">${esc(p.realityNote)}</p></div>` : ''}
         ${(p.nearby || []).length ? `<div class="mt-5"><div class="text-xs font-semibold uppercase tracking-wider text-[#9aa5b6] mb-2">Por perto na rotina</div><div class="flex flex-wrap gap-2">${p.nearby.map(chip).join('')}</div></div>` : ''}
+        ${entornoHtml(p)}
         <div class="mt-8 pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-4 gap-3">
           <a href="${siteWaUrl(waTpl('contato', vars))}" target="_blank" rel="noopener" class="${btn} btn-amber-pill">Quero saber mais</a>
           <a href="${siteWaUrl(waTpl('agendar', vars))}" target="_blank" rel="noopener" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Agendar visita</a>
@@ -6038,7 +6199,7 @@
     // (condoName, ja citado nos titulos dos anuncios) e as datas do cadastro sao publicos
     // para o Explore por condominio e o "atualizado em" da ficha (decisao 28/12/2026).
     const PUBLIC_PROP_FIELDS = ['id', 'status', 'finalidade', 'categoria', 'type', 'title', 'description', 'city', 'neighborhood', 'condoName', 'zone', 'purpose', 'lotArea', 'builtArea', 'totalArea', 'area', 'bathrooms', 'ceilingHeight', 'dorms', 'suites', 'vagas', 'parking', 'parkCovered', 'parkOpen', 'roomsCount', 'roomsLabel', 'price', 'rent', 'iptu', 'iptuKnown', 'condo', 'condoKnown', 'photo', 'photos', 'featured', 'oportunidade', 'novidade', 'launch', 'exclusive', 'hidden', 'pub', 'inBoutique', 'inCarousel', 'priority', 'badge', 'baseBadge', 'realityNote', 'nearby', 'floor', 'view', 'sun', 'lightNotes', 'financing', 'createdAt', 'updatedAt'];
-    const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'whatsapp', 'perk', 'barter', 'logo', 'photos', 'coupon', 'featured', 'featPhoto', 'featText', 'active'];
+    const PUBLIC_COMMERCE_FIELDS = ['id', 'name', 'segment', 'city', 'address', 'phone', 'whatsapp', 'perk', 'barter', 'logo', 'photos', 'coupon', 'featured', 'featPhoto', 'featText', 'active', 'planType', 'planStart', 'planEnd'];
     const pickFields = (o, fields) => { const d = {}; fields.forEach((k) => { if (o && o[k] !== undefined) d[k] = o[k]; }); return sbClean(d); };
     function sbPublicData(p) {
       const d = pickFields(p, PUBLIC_PROP_FIELDS);
@@ -6063,7 +6224,7 @@
       if (d.coupon) d.coupon = { code: String(d.coupon.code || '').replace(/[^A-Za-z0-9_-]/g, ''), desc: String(d.coupon.desc || ''), until: String(d.coupon.until || '') };
       return d;
     }
-    const publicSnapshot = () => ({ geradoEm: new Date().toISOString(), properties: propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x)).map(sbPublicData), commerces: dailyCommerceList.filter((c) => c.active !== false).map(sbPublicCommerce) });
+    const publicSnapshot = () => ({ geradoEm: new Date().toISOString(), properties: propertiesList.filter((x) => isPublic(x) && !x.demo && !isRemovedProperty(x)).map(sbPublicData), commerces: dailyCommerceList.filter(commerceVisible).map(sbPublicCommerce) });
     function exportReserveSnapshot() {
       saveFile('catalogo-reserva.json', new Blob([JSON.stringify(publicSnapshot(), null, 2)], { type: 'application/json' }));
       showToast('Cópia de reserva gerada. Substitua assets/catalogo-reserva.json por este arquivo no próximo deploy.');
@@ -6094,7 +6255,7 @@
     async function sbPublishPublic() {
       const rows = [
         ...propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p)).map((p) => ({ collection: 'properties', id: String(p.id), data: sbPublicData(p) })),
-        ...dailyCommerceList.filter((c) => c.active !== false).map((c) => ({ collection: 'commerces', id: String(c.id), data: sbPublicCommerce(c) }))
+        ...dailyCommerceList.filter(commerceVisible).map((c) => ({ collection: 'commerces', id: String(c.id), data: sbPublicCommerce(c) }))
       ];
       const cur = await sbRest('public_catalog?select=collection,id&limit=5000');
       for (let i = 0; i < rows.length; i += 25) {

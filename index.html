@@ -38,6 +38,10 @@
     #orderForm input[type="checkbox"],#contactModalForm input[type="checkbox"]{width:20px!important;height:20px!important;min-height:20px;flex:0 0 20px;margin-top:1px}
     .theme-light #orderForm input,.theme-light #orderForm select,.theme-light #orderForm textarea{color:#1a1612;background:rgba(26,22,18,.05)}
     .theme-light #orderForm input::placeholder,.theme-light #orderForm textarea::placeholder{color:#6b7280;opacity:1}
+    .lx-field-error{display:none;margin-top:.35rem;font-size:.78rem;line-height:1.35;color:#fca5a5}
+    .theme-light .lx-field-error{color:#b91c1c;font-weight:600}
+    .lx-field-error.on{display:block}
+    input.lx-invalid{border-color:#f87171!important;box-shadow:0 0 0 1px rgba(248,113,113,.55)}
     @media (max-width:639px){
       #orderForm input,#orderForm select,#orderForm textarea,#contactModalForm input,#contactModalForm select,#contactModalForm textarea{font-size:16px!important;line-height:1.35}
       #orderForm label,#contactModalForm label{font-size:.85rem}
@@ -238,6 +242,9 @@
     .lx-entorno-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
     .lx-entorno-row a{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.65rem 1.35rem;border-radius:999px;font-size:.85rem;font-weight:600;color:#f7f6f2;border:1px solid rgba(255,255,255,.25);text-decoration:none;box-sizing:border-box;transition:border-color .2s ease}
     .lx-entorno-row a:hover,.lx-entorno-row a:focus-visible{border-color:#c48b47}
+    .lx-entorno-map{margin-top:1rem;border-radius:.85rem;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0d1117;max-width:100%}
+    .lx-entorno-map iframe{display:block;width:100%;max-width:100%;height:320px;border:0}
+    @media (max-width:640px){.lx-entorno{padding:1rem}.lx-entorno-map iframe{height:260px}}
 
 
     /* Auditoria de layout 29/12/2026 (noite): correcoes sem mudar identidade. */
@@ -1234,7 +1241,7 @@
         <h2 id="privacyHeading" data-page-heading="privacidade" class="font-editorial text-5xl sm:text-6xl font-semibold leading-none">Política de Privacidade</h2>
         <p class="mt-4 text-sm text-[#9aa5b6]">Última atualização: dezembro de 2026.</p>
         <div class="mt-8">
-          <div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">1. Quem é o responsável</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Lucas é o responsável pelo atendimento direto, em Jundiaí e Itupeva (CRECI-SP 284997-F). Para qualquer assunto sobre seus dados, fale com Lucas pelo WhatsApp (11) 97039-9561.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">2. Quais dados tratamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Nome, telefone ou WhatsApp, mensagem e informações do imóvel ou da busca, quando você preenche um formulário ou fala conosco. No atendimento, também podem ser tratados dados de proprietários e clientes (como CPF e documentos do imóvel), apenas quando necessários à negociação.</p><p>O site não usa cookies de publicidade nem ferramentas de rastreamento.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">3. Para que usamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Responder ao seu contato, apresentar imóveis, agendar visitas, intermediar compra, venda e locação, elaborar documentos do atendimento (como declaração de visita e autorização de venda) e cumprir obrigações legais.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">4. Bases legais</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Consentimento, quando você preenche os formulários; procedimentos preliminares relacionados a contrato, a pedido do titular; cumprimento de obrigação legal ou regulatória; e legítimo interesse, quando aplicável, sempre com o mínimo de dados necessário.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">5. Com quem compartilhamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Os formulários do site abrem o WhatsApp com a sua mensagem já preenchida. Nada é enviado até você tocar em enviar, e a conversa passa a seguir as regras do WhatsApp (Meta). Os links de mapa abrem o Google Maps.</p><p>Compartilhamos dados apenas com as partes envolvidas na negociação, com prestadores de infraestrutura (hospedagem, banco de dados e armazenamento) e com autoridades, quando a lei exigir. Não vendemos dados pessoais.</p><p>As fontes e bibliotecas visuais do site são carregadas do próprio domínio. Serviços de infraestrutura, como hospedagem e banco de dados, podem registrar dados técnicos de acesso, como o endereço IP do visitante.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">6. Segurança e guarda</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados, com documentos sensíveis em armazenamento privado e acesso restrito. Guardamos os dados pelo tempo necessário ao atendimento e às obrigações legais e, depois, eliminamos ou anonimizamos.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">7. Seus direitos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Você pode pedir confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento, conforme o art. 18 da LGPD. Envie o pedido pelo WhatsApp (11) 97039-9561.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">8. Crianças e adolescentes</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>O site não é direcionado a menores de 18 anos.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">9. Alterações</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Podemos atualizar esta política. A data da última atualização fica no topo desta página.</p></div></div>
+          <div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">1. Quem é o responsável</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Lucas é o responsável pelo atendimento direto, em Jundiaí e Itupeva (CRECI-SP 284997-F). Para qualquer assunto sobre seus dados, fale com Lucas pelo WhatsApp (11) 97039-9561.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">2. Quais dados tratamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Nome, telefone ou WhatsApp, mensagem e informações do imóvel ou da busca, quando você preenche um formulário ou fala conosco. No atendimento, também podem ser tratados dados de proprietários e clientes (como CPF e documentos do imóvel), apenas quando necessários à negociação.</p><p>O site não usa cookies de publicidade nem ferramentas de rastreamento.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">3. Para que usamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Responder ao seu contato, apresentar imóveis, agendar visitas, intermediar compra, venda e locação, elaborar documentos do atendimento (como declaração de visita e autorização de venda) e cumprir obrigações legais.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">4. Bases legais</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Consentimento, quando você preenche os formulários; procedimentos preliminares relacionados a contrato, a pedido do titular; cumprimento de obrigação legal ou regulatória; e legítimo interesse, quando aplicável, sempre com o mínimo de dados necessário.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">5. Com quem compartilhamos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Os formulários do site abrem o WhatsApp com a sua mensagem já preenchida. Nada é enviado até você tocar em enviar, e a conversa passa a seguir as regras do WhatsApp (Meta). A ficha de cada imóvel mostra um mapa embutido do Google Maps apenas com bairro e cidade, e os links de mapa abrem o Google Maps; ao carregar esse mapa, o Google pode registrar dados técnicos de acesso, como o endereço IP.</p><p>Compartilhamos dados apenas com as partes envolvidas na negociação, com prestadores de infraestrutura (hospedagem, banco de dados e armazenamento) e com autoridades, quando a lei exigir. Não vendemos dados pessoais.</p><p>As fontes e bibliotecas visuais do site são carregadas do próprio domínio. Serviços de infraestrutura, como hospedagem e banco de dados, podem registrar dados técnicos de acesso, como o endereço IP do visitante.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">6. Segurança e guarda</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados, com documentos sensíveis em armazenamento privado e acesso restrito. Guardamos os dados pelo tempo necessário ao atendimento e às obrigações legais e, depois, eliminamos ou anonimizamos.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">7. Seus direitos</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Você pode pedir confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento, conforme o art. 18 da LGPD. Envie o pedido pelo WhatsApp (11) 97039-9561.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">8. Crianças e adolescentes</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>O site não é direcionado a menores de 18 anos.</p></div></div><div class="py-6 border-t border-white/10"><h3 class="font-editorial text-2xl font-semibold text-[#f7f6f2]">9. Alterações</h3><div class="mt-2 text-sm font-light text-[#9aa5b6] leading-relaxed space-y-2"><p>Podemos atualizar esta política. A data da última atualização fica no topo desta página.</p></div></div>
         </div>
       </div>
     </section>
@@ -1350,7 +1357,7 @@
               <option value="Permuta">Estudar uma permuta</option>
             </select>
           </div>
-          <div><label for="orderName" class="block text-xs mb-1">Seu nome</label><input id="orderName" type="text" autocomplete="name" required placeholder="Nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div><label for="orderName" class="block text-xs mb-1">Seu nome *</label><input id="orderName" type="text" autocomplete="name" required minlength="2" aria-describedby="orderNameError" placeholder="Como posso te chamar?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /><p id="orderNameError" class="lx-field-error" role="alert">Coloque seu nome para o Lucas saber com quem está falando.</p></div>
           <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
           <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura (tipo, região, valor)</label>
             <textarea id="orderDetails" rows="2" required placeholder="Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
@@ -1903,8 +1910,9 @@
       <form id="contactModalForm" class="space-y-3.5">
         <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
         <div>
-          <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome</label>
-          <input id="contactName" type="text" autocomplete="name" required placeholder="Seu nome completo" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
+          <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome *</label>
+          <input id="contactName" type="text" autocomplete="name" required minlength="2" aria-describedby="contactNameError" placeholder="Como posso te chamar?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" />
+          <p id="contactNameError" class="lx-field-error" role="alert">Coloque seu nome para o Lucas saber com quem está falando.</p>
         </div>
         <div>
           <label for="contactPhone" class="block text-xs text-[#f7f6f2]/85 mb-1">WhatsApp ou telefone</label>
@@ -2450,6 +2458,7 @@
       return `<div class="lx-entorno">
         <h3>Localização e entorno</h3>
         <p><b>${esc(p.neighborhood || p.city)}${p.neighborhood && p.city ? ', ' + esc(p.city) : ''}</b> — veja o bairro no mapa e monte sua rotina antes de conhecer. O endereço exato é passado na visita agendada, por segurança.</p>
+        <div class="lx-entorno-map"><iframe title="Mapa do bairro ${esc(p.neighborhood || p.city)}${p.neighborhood && p.city ? ', ' + esc(p.city) : ''}" src="https://www.google.com/maps?q=${q}&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         <div class="lx-entorno-row">
           <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Ver o bairro no mapa</a>
           <a href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Como chegar</a>
@@ -3347,9 +3356,30 @@
         persist(); renderWorkspace();
       }
     }
+    const leadNameOk = (inputId, errorId) => {
+      const input = document.getElementById(inputId), error = document.getElementById(errorId);
+      const name = input.value.trim().replace(/\s+/g, ' ');
+      const ok = name.length >= 2 && /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(name);
+      input.value = name;
+      input.classList.toggle('lx-invalid', !ok);
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (error) error.classList.toggle('on', !ok);
+      if (!ok) { input.focus({ preventScroll: false }); showToast('Coloque seu nome para continuar.'); }
+      return ok ? name : '';
+    };
+    ['contactName', 'orderName'].forEach((id) => {
+      const input = document.getElementById(id);
+      if (input) input.addEventListener('input', () => {
+        if (input.value.trim().length >= 2) {
+          input.classList.remove('lx-invalid'); input.setAttribute('aria-invalid', 'false');
+          const error = document.getElementById(id + 'Error'); if (error) error.classList.remove('on');
+        }
+      });
+    });
     document.getElementById('contactModalForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('contactName').value.trim();
+      const name = leadNameOk('contactName', 'contactNameError');
+      if (!name) return;
       const phone = document.getElementById('contactPhone').value.trim();
       const message = document.getElementById('contactMessage').value.trim();
       const origin = contactContextMeta.origem, subject = contactContextMeta.assunto || '';
@@ -3359,7 +3389,7 @@
       }
       closeModal('contactModal');
       e.target.reset();
-      window.open(siteWaUrl(`Olá! Sou ${name}. Meu contato: ${phone}.\n${message || 'Gostaria de atendimento.'}\n(${origin})`), '_blank', 'noopener');
+      window.open(siteWaUrl(`Olá, Lucas! Meu nome é ${name}.\n${subject ? `Tenho interesse em: ${subject}.\n` : ''}${message || 'Gostaria de atendimento.'}\nMeu contato: ${phone}\n(${origin})`), '_blank', 'noopener');
       showToast('Abrindo o WhatsApp para você enviar a mensagem.');
     });
 
@@ -3629,7 +3659,8 @@
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const tipo = document.getElementById('orderType').value;
-      const name = document.getElementById('orderName').value.trim();
+      const name = leadNameOk('orderName', 'orderNameError');
+      if (!name) return;
       const phone = document.getElementById('orderPhone').value.trim();
       const details = document.getElementById('orderDetails').value.trim();
       const origin = `Formulário • ${tipo}`;
@@ -3638,7 +3669,7 @@
         sbSendLead({ name, phone, message: details, origin, subject: copy.subject, consent: true });
         registerLead({ name, phone, message: details, origin, subject: tipo });
       }
-      const waOrder = siteWaUrl(`Olá! Quero ${copy.wa}.\nNome: ${name}\nWhatsApp: ${phone}\n${details}`);
+      const waOrder = siteWaUrl(`Olá, Lucas! Meu nome é ${name}. Quero ${copy.wa}.\n${details}\nMeu WhatsApp: ${phone}\n(${origin})`);
       e.target.reset(); window.__orderTouchedAt = 0;
       window.open(waOrder, '_blank', 'noopener');
       showToast('Abrindo o WhatsApp para você enviar o pedido.');

@@ -92,17 +92,18 @@
     .lx-cat-row .lx-clean-card{flex:0 0 calc(100% - 3.25rem)}
     @media(min-width:640px){.lx-cat-row .lx-clean-card{flex-basis:calc((100% - 1.25rem)/2.35)}}
     @media(min-width:1024px){.lx-cat-row .lx-clean-card{flex-basis:calc((100% - 3.75rem)/4.35)}}
-    /* 1 imovel: card largo ocupando a fileira, foto maior ao lado do titulo/valor. */
+    /* 1 imovel: card largo ocupando a fileira. Celular: foto inteira em cima,
+       titulo/valor embaixo (foto ao lado cobria o texto, 30/12/2026). */
     .lx-cat-row--one{overflow-x:visible}
-    .lx-cat-row--one .lx-wide-card{flex:0 0 100%;grid-template-columns:42% 58%}
-    .lx-cat-row--one .lx-wide-photo{aspect-ratio:auto;min-height:190px;height:100%}
+    .lx-cat-row--one .lx-wide-card{flex:0 0 100%;grid-template-columns:minmax(0,1fr)}
+    .lx-cat-row--one .lx-wide-photo{aspect-ratio:16/10;min-height:0;height:auto}
     .lx-cat-row--one .lx-card-body{padding:.9rem;min-width:0}
     .lx-cat-row--one .lx-clean-title{font-size:1rem;overflow-wrap:break-word;-webkit-line-clamp:3}
     .lx-cat-row--one .lx-wide-price{font-size:1.1rem}
-    @media(min-width:768px){.lx-cat-row--one .lx-wide-card{grid-template-columns:58% 42%}.lx-cat-row--one .lx-card-body{padding:1.4rem 1.5rem}.lx-cat-row--one .lx-clean-title{font-size:1.6rem}.lx-cat-row--one .lx-wide-price{font-size:1.5rem}}
+    @media(min-width:768px){.lx-cat-row--one .lx-wide-card{grid-template-columns:minmax(0,58%) minmax(0,42%)}.lx-cat-row--one .lx-wide-photo{aspect-ratio:auto;min-height:300px;height:100%}.lx-cat-row--one .lx-card-body{padding:1.4rem 1.5rem}.lx-cat-row--one .lx-clean-title{font-size:1.6rem}.lx-cat-row--one .lx-wide-price{font-size:1.5rem}}
     .lx-wide-card{display:grid;grid-template-columns:1fr}
-    .lx-wide-card .lx-wide-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:rgba(0,0,0,.5)}
-    .lx-wide-card .lx-card-body{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.5rem}
+    .lx-wide-card .lx-wide-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:rgba(0,0,0,.5);min-width:0;width:100%}
+    .lx-wide-card .lx-card-body{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.5rem;min-width:0}
     @media(min-width:768px){
       .lx-wide-card{grid-template-columns:58% 42%}
       .lx-wide-card .lx-wide-photo{aspect-ratio:auto;min-height:300px;height:100%}
@@ -386,6 +387,8 @@
       border:1px solid rgba(255,255,255,.22);cursor:pointer;box-sizing:border-box;
       transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
     button[class*="w-6"][class*="h-6"]{width:2rem;height:2rem;min-width:2rem;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+    /* Favoritar/compartilhar sobre foto: fundo escuro, icone legivel (30/12/2026) */
+    .ph-host>button[class*="w-9"][class*="h-9"]{background:rgba(0,0,0,.6);padding:0}
     /* Busca do hero: botao quadrado acompanha o raio do campo */
     button[class*="w-14"][class*="h-14"]{border-radius:1.05rem;min-width:3.5rem}
     /* Rodape e social: mesma altura, icone alinhado ao texto */

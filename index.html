@@ -521,19 +521,50 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#boutique" onclick="openCatalogPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 xl:gap-7 text-[14px]">
+<a href="#boutique" onclick="openCatalogPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Comprar</a>
+<a href="#boutique" onclick="openCatalogPurpose('Alugar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Alugar</a>
+<a href="#encomenda" onclick="presetOrder('Venda')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Anunciar</a>
+<div class="relative group">
+<button type="button" id="servicesBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleServicesMenu(event)" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Serviços <span aria-hidden="true">▾</span></button>
+<div id="servicesMenu" class="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50">
+<div class="rounded-2xl border border-white/12 p-2 shadow-2xl" style="background:rgba(7,10,16,.97);min-width:270px" role="menu">
+<a role="menuitem" href="#encomenda" onclick="presetOrder('Administração');closeServicesMenu()" class="block px-4 py-2.5 rounded-xl text-[#f7f6f2]/90 hover:bg-white/5 hover:text-[#e3b074]">Administração de imóveis</a>
+<a role="menuitem" href="#encomenda" onclick="presetOrder('Avaliação');closeServicesMenu()" class="block px-4 py-2.5 rounded-xl text-[#f7f6f2]/90 hover:bg-white/5 hover:text-[#e3b074]">Avaliação imobiliária</a>
+<a role="menuitem" href="#calculadora" onclick="closeServicesMenu()" class="block px-4 py-2.5 rounded-xl text-[#f7f6f2]/90 hover:bg-white/5 hover:text-[#e3b074]">Financiamento e simulação</a>
+<a role="menuitem" href="#encomenda" onclick="presetOrder('Permuta');closeServicesMenu()" class="block px-4 py-2.5 rounded-xl text-[#f7f6f2]/90 hover:bg-white/5 hover:text-[#e3b074]">Permuta</a>
+</div></div></div>
+<a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Região</a>
+<a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Guia Local</a>
+<a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer whitespace-nowrap">Sobre mim</a>
+</nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="window.open('https://wa.me/5511970399561?text=Ol%C3%A1%2C%20Lucas!%20Vim%20pelo%20site%20e%20quero%20atendimento.','_blank')"
-        class="hidden sm:inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-[14px] font-normal text-[#f7f6f2] border border-[#f7f6f2]/35 hover:border-[#c48b47] backdrop-blur-md transition cursor-pointer shrink-0"
-        style="background-color: rgba(13, 17, 23, 0.42);"
+        class="hidden sm:inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-[14px] font-normal text-[#f7f6f2] text-white font-semibold transition cursor-pointer shrink-0"
+        style="background-color:#1faa55;"
       >
         <svg class="lx-wa-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175.216 175.552"><defs><linearGradient id="wagh" x1="85.915" x2="86.535" y1="32.567" y2="137.092" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#57d163"/><stop offset="1" stop-color="#23b33a"/></linearGradient><filter id="wafh" width="1.115" height="1.114" x="-.057" y="-.057" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.531"/></filter></defs><path fill="#b3b3b3" d="m54.532 138.45 2.235 1.324c9.387 5.571 20.15 8.518 31.126 8.523h.023c33.707 0 61.139-27.426 61.153-61.135.006-16.335-6.349-31.696-17.895-43.251A60.75 60.75 0 0 0 87.94 25.983c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.558zm-40.811 23.544L24.16 123.88c-6.438-11.154-9.825-23.808-9.821-36.772.017-40.556 33.021-73.55 73.578-73.55 19.681.01 38.154 7.669 52.047 21.572s21.537 32.383 21.53 52.037c-.018 40.553-33.027 73.553-73.578 73.553h-.032c-12.313-.005-24.412-3.094-35.159-8.954zm0 0" filter="url(#wafh)"/><path fill="#fff" d="m12.966 161.238 10.439-38.114a73.42 73.42 0 0 1-9.821-36.772c.017-40.556 33.021-73.55 73.578-73.55 19.681.01 38.154 7.669 52.047 21.572s21.537 32.383 21.53 52.037c-.018 40.553-33.027 73.553-73.578 73.553h-.032c-12.313-.005-24.412-3.094-35.159-8.954z"/><path fill="url(#linearGradient1780)" d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.312-6.179 22.559 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.518 31.126 8.524h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.929z"/><path fill="url(#wagh)" d="M87.184 25.227c-33.733 0-61.166 27.423-61.178 61.13a60.98 60.98 0 0 0 9.349 32.535l1.455 2.313-6.179 22.558 23.146-6.069 2.235 1.324c9.387 5.571 20.15 8.517 31.126 8.523h.023c33.707 0 61.14-27.426 61.153-61.135a60.75 60.75 0 0 0-17.895-43.251 60.75 60.75 0 0 0-43.235-17.928z"/><path fill="#fff" fill-rule="evenodd" d="M68.772 55.603c-1.378-3.061-2.828-3.123-4.137-3.176l-3.524-.043c-1.226 0-3.218.46-4.902 2.3s-6.435 6.287-6.435 15.332 6.588 17.785 7.506 19.013 12.718 20.381 31.405 27.75c15.529 6.124 18.689 4.906 22.061 4.6s10.877-4.447 12.408-8.74 1.532-7.971 1.073-8.74-1.685-1.226-3.525-2.146-10.877-5.367-12.562-5.981-2.91-.919-4.137.921-4.746 5.979-5.819 7.206-2.144 1.381-3.984.462-7.76-2.861-14.784-9.124c-5.465-4.873-9.154-10.891-10.228-12.73s-.114-2.835.808-3.751c.825-.824 1.838-2.147 2.759-3.22s1.224-1.84 1.836-3.065.307-2.301-.153-3.22-4.032-10.011-5.666-13.647"/></svg><span>Fale com Lucas</span>
       </button>
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#boutique" onclick="openCatalogPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Instagram @lucas.imoveisx</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-5 pt-1 flex-col gap-1 text-[15px] max-h-[calc(100vh-72px)] overflow-y-auto" style="background:rgba(7,10,16,.97)">
+<a href="#boutique" onclick="openCatalogPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a>
+<a href="#boutique" onclick="openCatalogPurpose('Alugar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Alugar</a>
+<a href="#encomenda" onclick="presetOrder('Venda');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Anunciar</a>
+<button type="button" aria-expanded="false" onclick="toggleMobileServices(this)" class="text-left text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer py-1">Serviços <span aria-hidden="true">▾</span></button>
+<div id="mobileServices" class="hidden flex-col gap-1 pl-4 border-l border-white/10 ml-1">
+<a href="#encomenda" onclick="presetOrder('Administração');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Administração de imóveis</a>
+<a href="#encomenda" onclick="presetOrder('Avaliação');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Avaliação imobiliária</a>
+<a href="#calculadora" onclick="toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Financiamento e simulação</a>
+<a href="#encomenda" onclick="presetOrder('Permuta');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Permuta</a>
+</div>
+<a href="#regiao" onclick="toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a>
+<a href="#guia" onclick="toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia Local</a>
+<a href="#sobre" onclick="toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre mim</a>
+<a href="https://wa.me/5511970399561?text=Ol%C3%A1%2C%20Lucas!%20Vim%20pelo%20site%20e%20quero%20atendimento." target="_blank" rel="noopener" onclick="toggleMobileMenu()" class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold text-white" style="background:#1faa55">🟢 Fale com Lucas</a>
+</nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -1373,6 +1404,7 @@
               <option value="Venda">Anunciar meu imóvel para vender</option>
               <option value="Locação">Anunciar meu imóvel para alugar</option>
               <option value="Administração">Administrar minha locação</option>
+              <option value="Avaliação">Avaliar meu imóvel</option>
               <option value="Permuta">Estudar uma permuta</option>
             </select>
           </div>
@@ -1777,7 +1809,7 @@
             <div class="lx-portal-col"><h3>Contato</h3><ul>
               <li><a href="https://wa.me/5511970399561" target="_blank" rel="noopener">WhatsApp (11) 97039-9561</a></li>
               <li><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener">Instagram @lucas.imoveisx</a></li>
-              <li><button type="button" onclick="openContactSheet({ origem: 'Rodapé • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="cursor-pointer">Fale conosco</button></li>
+              <li><button type="button" onclick="openContactSheet({ origem: 'Rodapé • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="cursor-pointer">Fale com Lucas</button></li>
               <li><a href="#privacidade">Política de Privacidade</a></li>
             </ul></div>
           </div>
@@ -3703,6 +3735,7 @@
       'Venda': { kicker: 'ANUNCIAR PARA VENDER', heading: 'Quer anunciar seu imóvel?', intro: 'Conte do seu imóvel. Lucas avalia com critério e retorna pelo WhatsApp.', label: 'Conte mais do seu imóvel', ph: 'Ex: apartamento 3 dormitórios, 1 vaga, quitado', subject: 'Quer anunciar para vender', wa: 'anunciar o meu imóvel para vender', submit: 'Quero anunciar meu imóvel', captacao: true },
       'Locação': { kicker: 'ANUNCIAR PARA ALUGAR', heading: 'Quer anunciar seu imóvel para alugar?', intro: 'Conte do seu imóvel. Lucas retorna pelo WhatsApp.', label: 'Conte mais do seu imóvel', ph: 'Ex: casa 3 dormitórios, quintal, garagem para 2 carros', subject: 'Quer anunciar para alugar', wa: 'anunciar o meu imóvel para alugar', submit: 'Quero anunciar meu imóvel', captacao: true },
       'Administração': { kicker: 'ADMINISTRAÇÃO DE LOCAÇÕES', heading: 'Quer administrar sua locação?', intro: 'Conte a situação atual. Lucas retorna com a proposta pelo WhatsApp.', label: 'Situação atual da locação', ph: 'Ex: apartamento alugado, contrato vencendo em março', subject: 'Quer administração de locação', wa: 'falar sobre administração da minha locação', submit: 'Solicitar proposta de administração', captacao: true },
+      'Avaliação': { kicker: 'AVALIAÇÃO IMOBILIÁRIA', heading: 'Quer avaliar seu imóvel?', intro: 'Conte do seu imóvel. Avaliamos com critério e retornamos pelo WhatsApp.', label: 'Conte mais do seu imóvel', ph: 'Ex: casa 3 dormitórios no Retiro, 180 m²', subject: 'Quer avaliação imobiliária', wa: 'avaliar o meu imóvel', submit: 'Solicitar avaliação', captacao: true },
       'Permuta': { kicker: 'PERMUTA', heading: 'Quer estudar uma permuta?', intro: 'Conte o seu imóvel e o que você procura na troca.', label: 'Seu imóvel e o que você procura na troca', ph: 'Ex: apartamento no Retiro, quero casa em condomínio em Itupeva', subject: 'Quer estudar uma permuta', wa: 'estudar uma permuta de imóvel', submit: 'Enviar para Lucas', captacao: false }
     };
     function syncOrderCopy() {
@@ -3716,6 +3749,12 @@
       document.getElementById('orderSubmit').textContent = copy.submit;
       ['orderCityWrap','orderNeighborhoodWrap','orderPropertyTypeWrap','orderValueWrap'].forEach((id) => { document.getElementById(id).hidden = !copy.captacao; });
     }
+
+    function toggleServicesMenu(e){e.stopPropagation();const m=document.getElementById('servicesMenu');const open=m.classList.contains('hidden');m.classList.toggle('hidden',!open);m.classList.toggle('block',open);document.getElementById('servicesBtn').setAttribute('aria-expanded',String(open));}
+    function closeServicesMenu(){const m=document.getElementById('servicesMenu');if(m){m.classList.add('hidden');m.classList.remove('block');}const b=document.getElementById('servicesBtn');if(b)b.setAttribute('aria-expanded','false');}
+    document.addEventListener('click',closeServicesMenu);
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeServicesMenu();});
+    function toggleMobileServices(btn){const m=document.getElementById('mobileServices');const open=m.classList.contains('hidden');m.classList.toggle('hidden',!open);m.classList.toggle('flex',open);btn.setAttribute('aria-expanded',String(open));}
     function presetOrder(tipo) {
       const sel = document.getElementById('orderType');
       if (sel && ORDER_COPY[tipo]) { sel.value = tipo; sel.dispatchEvent(new Event('change')); }

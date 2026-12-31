@@ -199,6 +199,16 @@
     /* Carrossel miniatura do Guia na home (29/12/2026): quadradinhos em
        looping infinito embaixo do botao Abrir o Guia, pausa no toque. */
     .lx-guide-mini{margin-top:2.25rem}
+    .lx-req{color:#e3b074;font-weight:700}
+    .lx-form-note{font-size:.75rem;color:#9aa5b6}
+    .lx-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:1.5rem}
+    .lx-ficha-bar{display:none}
+    @media(max-width:767px){
+      .lx-ficha-bar{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:46;padding:.6rem;border-radius:1.1rem;background:rgba(7,10,16,.94);border:1px solid rgba(196,139,71,.45);box-shadow:0 16px 36px -10px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
+      .lx-ficha-bar a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:.85rem;font-weight:600;text-align:center}
+      body[data-view="imovel"] .lx-wa-float{display:none!important}
+      body[data-view="imovel"] #imovelPage{padding-bottom:6.5rem}
+    }
     .lx-guide-mini-label{font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e3b074;margin-bottom:.9rem}
     .lx-guide-mini-row{gap:.85rem!important;padding:.25rem .25rem .85rem;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent)}
     .lx-guide-mini-row::-webkit-scrollbar{display:none}
@@ -828,7 +838,7 @@
           <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Venda')">
             <span class="lx-service-num">01</span>
             <h3>Venda</h3>
-            <p>Lucas acompanha todos os detalhes com segurança, para quem vende e para quem compra. À vista: escritura e registro sem enrolação. Financiado: banco, avaliação e cartório acompanhados passo a passo até a chave. Preço defendido com comparável do bairro e foto real sem maquiagem.</p>
+            <p>Lucas acompanha todos os detalhes com segurança, para quem vende e para quem compra. À vista: escritura e registro direto ao ponto. Financiado: banco, avaliação e cartório acompanhados passo a passo até a chave. Preço defendido com comparável do bairro e foto real sem maquiagem.</p>
             <span class="lx-service-link">Vender meu imóvel &rarr;</span>
           </a>
           <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Locação')">
@@ -840,13 +850,13 @@
           <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Administração')">
             <span class="lx-service-num">03</span>
             <h3>Administração de locações</h3>
-            <p>Processo, não improviso: cobrança com demonstrativo discriminado, chamado de manutenção classificado e direcionado a quem deve resolver, e você sabendo de tudo sem precisar cobrar.</p>
+            <p>Demonstrativo discriminado, prazos e reajustes acompanhados, documentos organizados e chamado de manutenção recebido, classificado e direcionado a quem deve resolver. O aluguel vai direto para você.</p>
             <span class="lx-service-link">Administrar minha locação &rarr;</span>
           </a>
           <a class="lx-service-card" href="#vender">
             <span class="lx-service-num">04</span>
             <h3>Avaliação</h3>
-            <p>Valor com fundamento, não com achismo: comparáveis reais da região e formação de perito judicial pelo CRECI-SP. Serve pra vender, comprar, inventário ou garantia.</p>
+            <p>Valor com fundamento: comparáveis reais da região e formação de perito judicial pelo CRECI-SP. Serve pra vender, comprar, inventário ou garantia.</p>
             <span class="lx-service-link">Como funciona &rarr;</span>
           </a>
           <a class="lx-service-card" href="#encomenda" onclick="presetOrder('Permuta')">
@@ -869,10 +879,10 @@
           </figure>
           <div>
             <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">PARA PROPRIETÁRIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
-            <h2 class="font-editorial lx-home-title font-semibold">Quer vender, comprar ou alugar?</h2>
-            <p class="lx-home-lead">Seu imóvel avaliado com critério, divulgado com foto real e negociado com acompanhamento de perto — direto com Lucas, do primeiro contato à entrega da chave.</p>
+            <h2 class="font-editorial lx-home-title font-semibold">Prazer, sou Lucas, corretor de imóveis em Jundiaí e Itupeva</h2>
+            <p class="lx-home-lead">Especialista em todo o processo, do primeiro encontro à entrega das chaves. Veja meus imóveis e me chama no WhatsApp.</p>
             <ul class="lx-captacao-points">
-              <li><b>&#10003;</b>Avaliação com fundamento</li>
+              <li><b>&#10003;</b>Curadoria completa, imóvel a imóvel</li><li><b>&#10003;</b>Avaliação com fundamento</li>
               <li><b>&#10003;</b>Foto real, sem maquiagem</li>
               <li><b>&#10003;</b>Processo claro até a chave</li>
             </ul>
@@ -890,7 +900,7 @@
         <div class="max-w-xl">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
           <h2 class="font-editorial lx-home-title font-semibold">Conheça a cidade antes de morar nela</h2>
-          <p class="lx-home-lead">Comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes.</p>
+          <p class="lx-home-lead">Comércios e serviços selecionados de Jundiaí e Itupeva, com contato direto.</p>
         </div>
         <div class="lx-cta-row"><a href="#guia" class="lx-cta font-semibold btn-amber-pill">Abrir o Guia</a></div>
         <div id="guideMiniBox" class="lx-guide-mini hidden">
@@ -1266,11 +1276,11 @@
             </div>
 
             <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.05]">
-              Lucas — clareza, critério e presença em Jundiaí e Itupeva
+              Prazer, sou Lucas, corretor de imóveis em Jundiaí e Itupeva
             </h2>
 
             <p class="text-sm sm:text-base font-light text-[#f7f6f2]/85 leading-relaxed">
-              Sou <strong class="font-semibold text-[#f7f6f2]">Lucas</strong>. Há anos vivo o mercado imobiliário de <strong class="font-semibold text-[#f7f6f2]">Jundiaí e Itupeva</strong> por dentro — captação, avaliação, negociação, venda, permuta, locação e administração. Essa experiência vira <strong class="font-semibold text-[#f7f6f2]">curadoria completa</strong>: cada imóvel que entra aqui passa pelo meu critério de preço, documentação, bairro e estado real, com foto sem maquiagem e informação conferida antes de chegar até você.
+              Especialista e estrategista há 8 anos no ramo imobiliário, vivo o mercado de <strong class="font-semibold text-[#f7f6f2]">Jundiaí e Itupeva</strong> por dentro — captação, avaliação, negociação, venda, permuta, locação e administração. Essa experiência vira <strong class="font-semibold text-[#f7f6f2]">curadoria completa</strong>: cada imóvel que entra aqui passa pelo meu critério de preço, documentação, bairro e estado real, com foto sem maquiagem e informação conferida antes de chegar até você.
             </p>
 
             <p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
@@ -1332,35 +1342,52 @@
           <a href="#encomenda" onclick="presetOrder('Locação')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Quero alugar meu imóvel</a>
           <a href="#encomenda" onclick="presetOrder('Administração')" class="inline-block px-7 py-3.5 rounded-full text-sm border border-white/20 hover:border-[#c48b47]">Administração de locação</a>
         </div>
-        <p class="text-xs text-[#9aa5b6] mt-4">Conte pelo formulário e retornamos pelo WhatsApp. Sem compromisso: primeiro a conversa e a avaliação, depois você decide.</p>
+        <div class="mt-10 border-t border-white/10 pt-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Administração de locações</div>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] mt-2">Seu imóvel administrado com transparência</h3>
+          <div class="lx-admin-grid">
+            <div class="panel-slate rounded-2xl p-5"><b class="text-[#f7f6f2]">Demonstrativo claro</b><p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Aluguel e encargos discriminados item a item, antes do vencimento, para você conferir sem precisar cobrar.</p></div>
+            <div class="panel-slate rounded-2xl p-5"><b class="text-[#f7f6f2]">Prazos e reajustes</b><p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Vencimento, reajuste anual e renovação acompanhados no prazo do contrato.</p></div>
+            <div class="panel-slate rounded-2xl p-5"><b class="text-[#f7f6f2]">Documentos organizados</b><p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">Contrato, vistoria, comprovantes e registros guardados e acessíveis quando você precisar.</p></div>
+            <div class="panel-slate rounded-2xl p-5"><b class="text-[#f7f6f2]">Dinheiro direto para você</b><p class="text-xs sm:text-sm font-light text-[#9aa5b6] mt-2 leading-relaxed">O locatário paga direto na sua conta. Lucas recebe a solicitação, classifica e direciona a quem a lei e o contrato apontam.</p></div>
+          </div>
+          <a href="#encomenda" onclick="presetOrder('Administração')" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill mt-6">Solicitar proposta de administração</a>
+        </div>
+        <p class="text-xs text-[#9aa5b6] mt-4">Conte pelo formulário e Lucas retorna pelo WhatsApp. Sem compromisso: primeiro a conversa e a avaliação, depois você decide.</p>
       </div>
     </section>
 
     <section id="encomenda" data-subview="encomenda" class="subview theme-light pt-28 pb-16 sm:pb-20">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-8">
-          <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">ENCOMENDE OU VENDA COM A GENTE</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mt-2">Não achou o imóvel? Ou quer vender o seu?</h2>
-          <p class="text-sm font-light text-[#9aa5b6] mt-2">Conte rapidamente o que você precisa e retornaremos pelo WhatsApp.</p>
+          <span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]" id="orderKicker">COMPRAR, VENDER OU ALUGAR</span>
+          <h2 id="orderHeading" class="font-editorial text-3xl sm:text-4xl font-semibold mt-2">Qual imóvel você procura?</h2>
+          <p id="orderIntro" class="text-sm font-light text-[#9aa5b6] mt-2">Conte o que você procura e Lucas retorna pelo WhatsApp.</p>
         </div>
         <form id="orderForm" class="panel-slate rounded-3xl p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="orderWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
           <div class="sm:col-span-2">
-            <label for="orderType" class="block text-xs mb-1">Eu quero</label>
+            <label for="orderType" class="block text-xs mb-1">Eu quero <span class="lx-req" aria-hidden="true">*</span></label>
             <select id="orderType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]">
-              <option value="Encomenda">Encomendar um imóvel</option>
-              <option value="Venda">Vender meu imóvel</option>
-              <option value="Locação">Alugar meu imóvel</option>
+              <option value="Encomenda">Comprar um imóvel</option>
+              <option value="AlugarProcura">Alugar um imóvel</option>
+              <option value="Venda">Anunciar meu imóvel para vender</option>
+              <option value="Locação">Anunciar meu imóvel para alugar</option>
               <option value="Administração">Administrar minha locação</option>
               <option value="Permuta">Estudar uma permuta</option>
             </select>
           </div>
-          <div><label for="orderName" class="block text-xs mb-1">Seu nome *</label><input id="orderName" type="text" autocomplete="name" required minlength="2" aria-describedby="orderNameError" placeholder="Como posso te chamar?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /><p id="orderNameError" class="lx-field-error" role="alert">Coloque seu nome para o Lucas saber com quem está falando.</p></div>
-          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp</label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
-          <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura (tipo, região, valor)</label>
+          <div><label for="orderName" class="block text-xs mb-1">Seu nome <span class="lx-req" aria-hidden="true">*</span></label><input id="orderName" type="text" autocomplete="name" required minlength="2" aria-describedby="orderNameError" placeholder="Como posso te chamar?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /><p id="orderNameError" class="lx-field-error" role="alert">Coloque seu nome para o Lucas saber com quem está falando.</p></div>
+          <div><label for="orderPhone" class="block text-xs mb-1">WhatsApp <span class="lx-req" aria-hidden="true">*</span></label><input id="orderPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div id="orderCityWrap" hidden><label for="orderCity" class="block text-xs mb-1">Cidade do imóvel</label><select id="orderCity" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"><option value="">Selecione</option><option>Jundiaí</option><option>Itupeva</option><option>Outra</option></select></div>
+          <div id="orderNeighborhoodWrap" hidden><label for="orderNeighborhood" class="block text-xs mb-1">Bairro</label><input id="orderNeighborhood" type="text" placeholder="Ex: Retiro" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div id="orderPropertyTypeWrap" hidden><label for="orderPropertyType" class="block text-xs mb-1">Tipo do imóvel</label><select id="orderPropertyType" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"><option value="">Selecione</option><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Comercial</option><option>Outro</option></select></div>
+          <div id="orderValueWrap" hidden><label for="orderValue" class="block text-xs mb-1">Valor pretendido (opcional)</label><input id="orderValue" type="text" inputmode="numeric" placeholder="Ex: R$ 650 mil" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+          <div class="sm:col-span-2"><label id="orderDetailsLabel" for="orderDetails" class="block text-xs mb-1">O imóvel que você procura <span class="lx-req" aria-hidden="true">*</span></label>
             <textarea id="orderDetails" rows="2" required placeholder="Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></textarea></div>
-          <div class="sm:col-span-2"><label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="orderConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" class="underline text-[#e3b074]">Política de Privacidade</a>.</span></label></div>
-          <button type="submit" class="sm:col-span-2 py-3 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer">Enviar</button>
+          <div class="sm:col-span-2"><label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="orderConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" class="underline text-[#e3b074]">Política de Privacidade</a>. <span class="lx-req" aria-hidden="true">*</span></span></label></div>
+          <p class="lx-form-note sm:col-span-2"><span class="lx-req">*</span> Campo obrigatório. Seus dados vão só para o atendimento com Lucas. Prefere direto? <a href="https://wa.me/5511970399561" target="_blank" rel="noopener" class="underline text-[#e3b074]">Chame no WhatsApp</a>.</p>
+          <button id="orderSubmit" type="submit" class="sm:col-span-2 py-3 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer">Enviar para Lucas</button>
         </form>
       </div>
     </section>
@@ -1422,7 +1449,7 @@
         <h2 id="guideHeading" data-page-heading="guia" class="font-editorial text-6xl sm:text-8xl font-semibold leading-none mt-3">O Guia</h2>
         <p class="font-editorial italic text-xl sm:text-2xl text-[#e3b074] mt-2">Jundiaí &amp; Itupeva</p>
         <div class="mx-auto mt-6 h-px w-24 bg-[#c48b47]/60"></div>
-        <p class="mt-6 text-sm sm:text-base font-light text-[#9aa5b6] max-w-xl mx-auto leading-relaxed">Os comércios e serviços por perto, a rotina de cada cidade e as vantagens para clientes, reunidos para quem está escolhendo onde morar em Jundiaí e Itupeva.</p>
+        <p class="mt-6 text-sm sm:text-base font-light text-[#9aa5b6] max-w-xl mx-auto leading-relaxed">Os comércios e serviços por perto, a rotina de cada cidade e o contato direto, reunidos para quem está escolhendo onde morar em Jundiaí e Itupeva.</p>
         <div class="mt-8 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 border-y border-[#c48b47]/40 text-sm">
           <div class="py-4 sm:border-r border-[#c48b47]/30"><span class="text-[#e3b074]">&#9670;</span> <b class="font-editorial text-lg">Jundiaí</b><div class="text-xs text-[#9aa5b6] mt-1">443 mil habitantes &middot; 57 km de São Paulo</div></div>
           <div class="py-4"><span class="text-[#e3b074]">&#9670;</span> <b class="font-editorial text-lg">Itupeva</b><div class="text-xs text-[#9aa5b6] mt-1">70,6 mil habitantes &middot; 17 km de Jundiaí</div></div>
@@ -1451,19 +1478,19 @@
             <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="toggleLoops()" aria-label="Pausar movimento automático" class="loop-toggle w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-[9px] transition cursor-pointer">&#10074;&#10074;</button><button type="button" onclick="holdAuto('guideFeaturedRow',8000);scrollRow('guideFeaturedRow',-1)" aria-label="Anterior" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&larr;</button><button type="button" onclick="holdAuto('guideFeaturedRow',8000);scrollRow('guideFeaturedRow',1)" aria-label="Próximo" class="w-9 h-9 rounded-full border border-white/20 hover:border-[#c48b47] text-[#f7f6f2] flex items-center justify-center text-sm transition cursor-pointer">&rarr;</button></div>
           </div>
           <div id="guideFeaturedRow" class="hscroll" aria-label="Comércios em destaque"></div>
-          <p class="text-xs text-[#9aa5b6] mt-3">Quer o seu comércio aqui? <button type="button" onclick="openContactSheet({ origem: 'Guia • Destaque', assunto: 'Quero destacar meu comércio no Guia' })" class="text-[#e3b074] underline cursor-pointer">Fale com a gente</button></p>
+          <p class="text-xs text-[#9aa5b6] mt-3">Quer o seu comércio aqui? <button type="button" onclick="openContactSheet({ origem: 'Guia • Destaque', assunto: 'Quero destacar meu comércio no Guia' })" class="text-[#e3b074] underline cursor-pointer">Fale com Lucas</button></p>
         </div>
         </div>
       </div>
 
       <div id="guia-comercios" class="py-16 sm:py-20" style="background-color:#070a10">
         <div class="max-w-[1100px] mx-auto px-5 sm:px-8">
-          <div class="chap"><span class="chap-n">I</span><div><div class="text-[11px] tracking-[0.3em] uppercase text-[#e3b074]">Capítulo I</div><h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">Comércios &amp; serviços</h2><p class="text-sm font-light text-[#9aa5b6] mt-1 max-w-xl">Endereços por perto, com vantagens para quem é cliente de Lucas.</p></div></div>
+          <div class="chap"><span class="chap-n">I</span><div><div class="text-[11px] tracking-[0.3em] uppercase text-[#e3b074]">Capítulo I</div><h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">Comércios &amp; serviços</h2><p class="text-sm font-light text-[#9aa5b6] mt-1 max-w-xl">Endereços por perto, com endereço e contato direto.</p></div></div>
           <div id="guideFilters" class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8"></div>
           <div id="guideDirectoryGrid" class="lg:grid lg:grid-cols-2 lg:gap-x-14 items-start"></div>
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#9aa5b6]">
             <p id="guideDirCounter"></p>
-            <p><span class="text-[#e3b074]">&#9670;</span> vantagem para clientes &nbsp;&middot;&nbsp; &#8599; abre o Google Maps</p>
+            <p><span class="text-[#e3b074]">&#9670;</span> endereço e contato conferidos &nbsp;&middot;&nbsp; &#8599; abre o Google Maps</p>
             <button type="button" onclick="openContactSheet({ origem: 'Guia • Quero participar', assunto: 'Quero incluir meu comércio no Guia' })" class="px-4 py-2 rounded-full text-xs text-[#e3b074] border border-[#c48b47]/50 hover:border-[#c48b47] cursor-pointer">Quero meu comércio no Guia</button>
           </div>
         </div>
@@ -1487,12 +1514,12 @@
         <div class="lg:col-span-7">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">SOBRE O GUIA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
           <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Um guia para conhecer a cidade antes de morar nela</h2>
-          <p class="mt-4 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">O Guia reúne comércios e serviços selecionados de Jundiaí e Itupeva, com vantagens para clientes, cupons, WhatsApp e acesso direto ao Google Maps.</p>
+          <p class="mt-4 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">O Guia reúne comércios e serviços selecionados de Jundiaí e Itupeva, com contato direto, cupons, WhatsApp e acesso direto ao Google Maps.</p>
           <a href="#guia" class="inline-block mt-6 px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir o Guia</a>
         </div>
         <ul class="lg:col-span-5 space-y-3 text-sm">
           <li class="panel-slate guide-index-card rounded-2xl p-5"><span class="text-[11px] tracking-[0.22em] uppercase text-[#e3b074]">Seleção local</span><br><b class="font-editorial text-2xl text-[#f7f6f2]">Comércios em destaque</b><br><span class="text-[#9aa5b6] font-light">Parceiros escolhidos para a rotina de quem mora, compra ou aluga na região.</span></li>
-          <li class="panel-slate guide-index-card rounded-2xl p-5"><span class="text-[11px] tracking-[0.22em] uppercase text-[#e3b074]">Diretório</span><br><b class="font-editorial text-2xl text-[#f7f6f2]">Comércios e serviços</b><br><span class="text-[#9aa5b6] font-light">Busque por cidade e categoria, compare vantagens e fale direto pelo WhatsApp.</span></li>
+          <li class="panel-slate guide-index-card rounded-2xl p-5"><span class="text-[11px] tracking-[0.22em] uppercase text-[#e3b074]">Diretório</span><br><b class="font-editorial text-2xl text-[#f7f6f2]">Comércios e serviços</b><br><span class="text-[#9aa5b6] font-light">Busque por cidade e categoria, encontre o contato e fale direto pelo WhatsApp.</span></li>
           <li class="panel-slate guide-index-card rounded-2xl p-5"><span class="text-[11px] tracking-[0.22em] uppercase text-[#e3b074]">Localização</span><br><b class="font-editorial text-2xl text-[#f7f6f2]">Mapa e rotina</b><br><span class="text-[#9aa5b6] font-light">Veja onde cada comércio fica e entenda o entorno antes de escolher o bairro.</span></li>
         </ul>
       </div>
@@ -1909,17 +1936,17 @@
       <form id="contactModalForm" class="space-y-3.5">
         <div class="hp-field" aria-hidden="true" hidden><label aria-hidden="true">Não preencha<input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
         <div>
-          <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome *</label>
+          <label for="contactName" class="block text-xs text-[#f7f6f2]/85 mb-1">Seu nome <span class="lx-req" aria-hidden="true">*</span></label>
           <input id="contactName" type="text" autocomplete="name" required minlength="2" aria-describedby="contactNameError" placeholder="Como posso te chamar?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" />
           <p id="contactNameError" class="lx-field-error" role="alert">Coloque seu nome para o Lucas saber com quem está falando.</p>
         </div>
         <div>
-          <label for="contactPhone" class="block text-xs text-[#f7f6f2]/85 mb-1">WhatsApp ou telefone</label>
+          <label for="contactPhone" class="block text-xs text-[#f7f6f2]/85 mb-1">WhatsApp ou telefone <span class="lx-req" aria-hidden="true">*</span></label>
           <input id="contactPhone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none" />
         </div>
         <div>
           <label for="contactMessage" class="block text-xs text-[#f7f6f2]/85 mb-1">Mensagem</label>
-          <textarea id="contactMessage" rows="3" placeholder="Como podemos ajudar em Jundiaí ou Itupeva?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none"></textarea>
+          <textarea id="contactMessage" rows="3" placeholder="Como posso te ajudar em Jundiaí ou Itupeva?" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none"></textarea>
         </div>
         <label class="flex items-start gap-2 text-xs text-[#f7f6f2]/85 cursor-pointer"><input id="contactConsent" type="checkbox" required class="mt-0.5 accent-[#c48b47] w-4 h-4 shrink-0"><span>Li e concordo com a <a href="#privacidade" onclick="closeModal('contactModal')" class="underline text-[#e3b074]">Política de Privacidade</a>.</span></label>
         <button type="submit" class="w-full py-3 rounded-full text-sm font-semibold btn-amber-pill cursor-pointer">
@@ -2518,6 +2545,12 @@
       t = t.replace(/à venda/gi, '').replace(/para locação/gi, '').replace(/\s{2,}/g, ' ');
       t = t.replace(/\s*[-–—]\s*(Jundiaí|Itupeva)(\/SP)?\s*$/i, '').replace(/\s+(Jundiaí|Itupeva)\/SP\s*$/i, '').trim();
       t = t.replace(/\s*[-–—]\s*$/, '').trim();
+      t = t.replace(/\b(Jundiaí|Itupeva)\/SP\b/gi, '$1').replace(/\s*\|\s*$/, '')
+           .replace(/\bCond\.?\s+/gi, 'Condomínio ').replace(/\bApê\b/gi, 'Apartamento').replace(/\bRes\.\s+/gi, 'Residencial ')
+           .replace(/^(Casa|Apartamento|Sobrado|Terreno) Condomínio\b/i, '$1 no Condomínio')
+           .replace(/\s*\/\s*/g, ' e ').replace(/\bDi\s+(?=[A-ZÀ-Ú])/g, 'di ').replace(/\s*[-–—]\s*\d[\d.]*\s*m²\s*$/i, '')
+           .replace(/([A-Za-zÀ-ÿ])\s*[-–—]\s*(Bairro|Jardim|Vila|Centro|Medeiros|Corrupira|Parque)/g, '$1 – $2')
+           .replace(/\s+(em|no|na|de)\s*$/i, '').replace(/\s{2,}/g, ' ').trim();
       if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
       return t || p.type || 'Imóvel';
     }
@@ -2702,7 +2735,7 @@
     function renderCarousel() {
       let slides = featuredPool(5, 1);
       if (currentSlide >= slides.length) currentSlide = 0;
-      if (!slides.length) { document.getElementById('carouselSlideContainer').innerHTML = emptyBox('Novos imóveis chegando em breve', 'Fale com a gente e receba as oportunidades em primeira mão.'); return; }
+      if (!slides.length) { document.getElementById('carouselSlideContainer').innerHTML = emptyBox('Novos imóveis chegando em breve', 'Fale com Lucas e receba as oportunidades em primeira mão.'); return; }
       currentSlide = ((currentSlide % slides.length) + slides.length) % slides.length;
       const item = slides[currentSlide];
       document.getElementById('carouselSlideContainer').dataset.propertyId = item.id;
@@ -2786,7 +2819,7 @@
 
     function renderFeaturedRaw() { if (!document.getElementById('featuredPropertiesGrid')) return;
       const featured = featuredPool(8, 1);
-      if (!featured.length) { document.getElementById('featuredPropertiesGrid').innerHTML = emptyBox('Novos destaques em breve', 'Fale com a gente e receba as melhores oportunidades em primeira mão.'); return; }
+      if (!featured.length) { document.getElementById('featuredPropertiesGrid').innerHTML = emptyBox('Novos destaques em breve', 'Fale com Lucas e receba as melhores oportunidades em primeira mão.'); return; }
       document.getElementById('featuredPropertiesGrid').innerHTML = featured.map(cleanCard).join('');
     }
 
@@ -3550,15 +3583,16 @@
               <span class="text-[11px] uppercase tracking-[0.18em] text-[#e3b074]">${esc(c.city)}</span></div>
             <div class="text-xs font-light text-[#9aa5b6] mt-1"><span class="text-[#e3b074]">&#9670;</span> ${esc(c.perk)} &middot; ${esc(c.segment)}${c.barter ? ' &middot; Permuta' : ''}</div>
             ${c.address ? `<div class="text-xs text-[#9aa5b6] mt-0.5">${esc(c.address)}</div>` : ''}
+            ${(c.hours || c.planEnd) ? `<div class="text-xs text-[#9aa5b6] mt-0.5">${c.hours ? esc(c.hours) : ''}${c.hours && c.planEnd ? ' &middot; ' : ''}${c.planEnd ? 'No Guia até ' + fmtDateBR(c.planEnd) : ''}</div>` : ''}
             ${couponOn(c) ? `<div class="mt-1.5 text-xs"><span class="px-2 py-0.5 rounded-full border border-dashed border-[#c48b47]/60 text-[#e3b074]">Cupom <b>${esc(c.coupon.code)}</b>${c.coupon.desc ? ' &middot; ' + esc(c.coupon.desc) : ''}</span> <button type="button" onclick="copyCoupon('${esc(c.coupon.code)}')" class="${link} underline cursor-pointer ml-1">copiar</button></div>` : ''}
             <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium">
               ${c.phone ? `<a href="tel:+55${String(c.phone).replace(/\D/g, '')}" class="${link}">${esc(c.phone)}</a>` : ''}
               ${c.whatsapp ? `<a href="${waUrl(c)}" target="_blank" rel="noopener" class="${link}">WhatsApp &#8599;</a>` : ''}
               <a href="${mapsUrl(c)}" target="_blank" rel="noopener" class="${link}">Ver no mapa &#8599;</a>
-              <button type="button" onclick="openContactSheet({ origem: 'Guia', assunto: 'Interesse em ${esc(c.name).replace(/'/g, '')} (${esc(c.city)})' })" class="${link} cursor-pointer">Solicitar vantagem &rarr;</button>
+              <button type="button" onclick="openContactSheet({ origem: 'Guia', assunto: 'Interesse em ${esc(c.name).replace(/'/g, '')} (${esc(c.city)})' })" class="${link} cursor-pointer">Falar com Lucas &rarr;</button>
             </div></div></div>
           </div>`).join('')}
-        </div>`).join('') || (activeCommerces().length ? '<p class="text-sm text-[#9aa5b6]">Nenhum comércio nesse filtro.</p>' : '<p class="text-sm text-[#9aa5b6]">Em breve, novos parceiros no Guia. Quer ser um deles? <button type="button" onclick="openContactSheet({ origem: \'Guia • Parceiro\', assunto: \'Quero ser parceiro do Guia\' })" class="text-[#e3b074] underline cursor-pointer">Fale com a gente</button>.</p>');
+        </div>`).join('') || (activeCommerces().length ? '<p class="text-sm text-[#9aa5b6]">Nenhum comércio nesse filtro.</p>' : '<p class="text-sm text-[#9aa5b6]">Em breve, novos parceiros no Guia. Quer ser um deles? <button type="button" onclick="openContactSheet({ origem: \'Guia • Parceiro\', assunto: \'Quero ser parceiro do Guia\' })" class="text-[#e3b074] underline cursor-pointer">Fale com Lucas</button>.</p>');
       document.getElementById('guideDirCounter').textContent = `${list.length} de ${all.length} estabelecimentos`;
     }
     function renderGuideFeatured() {
@@ -3576,6 +3610,8 @@
             <div class="text-[11px] uppercase tracking-[0.2em] text-[#e3b074]">${esc(c.segment)} &bull; ${esc(c.city)}</div>
             <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#f7f6f2] mt-1 leading-tight">${esc(c.name)}</h3>
             <p class="text-sm font-light text-[#f7f6f2]/85 mt-2 line-clamp-2">${esc(c.featText)}</p>
+            ${c.address ? `<p class="text-xs text-[#9aa5b6] mt-1.5">${esc(c.address)}</p>` : ''}
+            ${(c.hours || c.planEnd) ? `<p class="text-xs text-[#9aa5b6] mt-1">${c.hours ? esc(c.hours) : ''}${c.hours && c.planEnd ? ' &middot; ' : ''}${c.planEnd ? 'No Guia até ' + fmtDateBR(c.planEnd) : ''}</p>` : ''}
             ${couponOn(c) ? `<div class="mt-2 text-xs"><span class="px-2 py-0.5 rounded-full border border-dashed border-[#c48b47]/60 text-[#e3b074]">Cupom <b>${esc(c.coupon.code)}</b></span></div>` : ''}
             <div class="mt-auto pt-4 flex flex-wrap gap-2">
               ${c.phone ? `<a href="tel:+55${String(c.phone).replace(/\D/g, '')}" class="${link} btn-amber-pill">${esc(c.phone)}</a>` : ''}
@@ -3626,6 +3662,7 @@
     }
     function route() {
       const h = curHash();
+      if (!h.startsWith('imovel-')) document.querySelectorAll('body > .lx-ficha-bar').forEach((el) => el.remove());
       if (h.startsWith('imovel-')) { document.body.dataset.view = 'imovel'; setPageHeading('imovel'); document.getElementById('siteBar').classList.add('solid'); renderImovelPage(h.slice(7)); window.scrollTo(0, 0); return; }
       const exploreMatch = h.match(/^boutique-(bairro|condominio)-(.+)$/);
       const categoryMatch = h.match(/^boutique-categoria-(.+)$/);
@@ -3662,21 +3699,30 @@
       location.hash = 'boutique';
     }
     const ORDER_COPY = {
-      'Encomenda': { label: 'O imóvel que você procura (tipo, região, valor)', ph: 'Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão', subject: 'Encomenda de imóvel', wa: 'encomendar um imóvel' },
-      'Venda': { label: 'Seu imóvel (tipo, bairro, valor desejado)', ph: 'Ex: apartamento 3 dormitórios no Anhangabaú, R$ 650 mil', subject: 'Quer vender o imóvel', wa: 'vender o meu imóvel' },
-      'Locação': { label: 'Seu imóvel (tipo, bairro, valor de locação desejado)', ph: 'Ex: casa 3 dormitórios no Retiro, R$ 3.500/mês', subject: 'Quer alugar o imóvel', wa: 'alugar o meu imóvel' },
-      'Administração': { label: 'Seu imóvel (tipo, bairro, situação atual da locação)', ph: 'Ex: apartamento alugado no Anhangabaú, contrato vencendo em março', subject: 'Quer administração de locação', wa: 'falar sobre administração da minha locação' },
-      'Permuta': { label: 'Seu imóvel e o que você procura na troca', ph: 'Ex: apartamento no Retiro, quero casa em condomínio em Itupeva', subject: 'Quer estudar uma permuta', wa: 'estudar uma permuta de imóvel' }
+      'Encomenda': { kicker: 'COMPRAR', heading: 'Qual imóvel você procura?', intro: 'Conte o que você procura e Lucas retorna pelo WhatsApp.', label: 'O imóvel que você procura (tipo, região, valor)', ph: 'Ex: casa em condomínio em Jundiaí, até R$ 1,5 milhão', subject: 'Quer comprar um imóvel', wa: 'comprar um imóvel', submit: 'Enviar para Lucas', captacao: false },
+      'AlugarProcura': { kicker: 'ALUGAR', heading: 'Qual imóvel você quer alugar?', intro: 'Conte o que você procura e Lucas retorna pelo WhatsApp.', label: 'O imóvel que você procura (tipo, região, valor mensal)', ph: 'Ex: apartamento 2 dormitórios no Retiro, até R$ 3 mil/mês', subject: 'Quer alugar um imóvel', wa: 'alugar um imóvel', submit: 'Enviar para Lucas', captacao: false },
+      'Venda': { kicker: 'ANUNCIAR PARA VENDER', heading: 'Quer anunciar seu imóvel?', intro: 'Conte do seu imóvel. Lucas avalia com critério e retorna pelo WhatsApp.', label: 'Conte mais do seu imóvel', ph: 'Ex: apartamento 3 dormitórios, 1 vaga, quitado', subject: 'Quer anunciar para vender', wa: 'anunciar o meu imóvel para vender', submit: 'Quero anunciar meu imóvel', captacao: true },
+      'Locação': { kicker: 'ANUNCIAR PARA ALUGAR', heading: 'Quer anunciar seu imóvel para alugar?', intro: 'Conte do seu imóvel. Lucas retorna pelo WhatsApp.', label: 'Conte mais do seu imóvel', ph: 'Ex: casa 3 dormitórios, quintal, garagem para 2 carros', subject: 'Quer anunciar para alugar', wa: 'anunciar o meu imóvel para alugar', submit: 'Quero anunciar meu imóvel', captacao: true },
+      'Administração': { kicker: 'ADMINISTRAÇÃO DE LOCAÇÕES', heading: 'Quer administrar sua locação?', intro: 'Conte a situação atual. Lucas retorna com a proposta pelo WhatsApp.', label: 'Situação atual da locação', ph: 'Ex: apartamento alugado, contrato vencendo em março', subject: 'Quer administração de locação', wa: 'falar sobre administração da minha locação', submit: 'Solicitar proposta de administração', captacao: true },
+      'Permuta': { kicker: 'PERMUTA', heading: 'Quer estudar uma permuta?', intro: 'Conte o seu imóvel e o que você procura na troca.', label: 'Seu imóvel e o que você procura na troca', ph: 'Ex: apartamento no Retiro, quero casa em condomínio em Itupeva', subject: 'Quer estudar uma permuta', wa: 'estudar uma permuta de imóvel', submit: 'Enviar para Lucas', captacao: false }
     };
+    function syncOrderCopy() {
+      const tipo = document.getElementById('orderType').value;
+      const copy = ORDER_COPY[tipo] || ORDER_COPY['Encomenda'];
+      document.getElementById('orderKicker').textContent = copy.kicker;
+      document.getElementById('orderHeading').textContent = copy.heading;
+      document.getElementById('orderIntro').textContent = copy.intro;
+      document.getElementById('orderDetailsLabel').innerHTML = copy.label + ' <span class="lx-req" aria-hidden="true">*</span>';
+      document.getElementById('orderDetails').placeholder = copy.ph;
+      document.getElementById('orderSubmit').textContent = copy.submit;
+      ['orderCityWrap','orderNeighborhoodWrap','orderPropertyTypeWrap','orderValueWrap'].forEach((id) => { document.getElementById(id).hidden = !copy.captacao; });
+    }
     function presetOrder(tipo) {
       const sel = document.getElementById('orderType');
       if (sel && ORDER_COPY[tipo]) { sel.value = tipo; sel.dispatchEvent(new Event('change')); }
     }
-    document.getElementById('orderType').addEventListener('change', (e) => {
-      const copy = ORDER_COPY[e.target.value] || ORDER_COPY['Encomenda'];
-      document.getElementById('orderDetailsLabel').textContent = copy.label;
-      document.getElementById('orderDetails').placeholder = copy.ph;
-    });
+    document.getElementById('orderType').addEventListener('change', syncOrderCopy);
+    syncOrderCopy();
     window.__orderOpenedAt = Date.now();
     document.getElementById('orderForm').addEventListener('focusin', () => { if (!window.__orderTouchedAt) window.__orderTouchedAt = Date.now(); });
     document.getElementById('orderForm').addEventListener('submit', (e) => {
@@ -3685,7 +3731,12 @@
       const name = leadNameOk('orderName', 'orderNameError');
       if (!name) return;
       const phone = document.getElementById('orderPhone').value.trim();
-      const details = document.getElementById('orderDetails').value.trim();
+      let details = document.getElementById('orderDetails').value.trim();
+      const copy0 = ORDER_COPY[tipo] || ORDER_COPY['Encomenda'];
+      if (copy0.captacao) {
+        const extra = [['Cidade', document.getElementById('orderCity').value], ['Bairro', document.getElementById('orderNeighborhood').value.trim()], ['Tipo', document.getElementById('orderPropertyType').value], ['Valor pretendido', document.getElementById('orderValue').value.trim()]].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+        if (extra) details = extra + '\n' + details;
+      }
       const origin = `Formulário • ${tipo}`;
       const copy = ORDER_COPY[tipo] || ORDER_COPY['Encomenda'];
       if (!leadSpam('orderWebsite', window.__orderTouchedAt || window.__orderOpenedAt)) {
@@ -4181,7 +4232,7 @@
     async function shareProperty(id) {
       const p = propertiesList.find((x) => x.id === id); if (!p) return;
       const url = propUrl(id);
-      const text = waTpl('compartilhar', { codigo: p.id, titulo: p.title, bairro: p.neighborhood, cidade: p.city, preco: displayPrice(p), link: url });
+      const text = waTpl('compartilhar', { codigo: p.id, titulo: cleanTitle(p), bairro: p.neighborhood, cidade: p.city, preco: displayPrice(p), link: url });
       if (navigator.share) {
         try { await navigator.share({ title: p.title, text: text.replace(url, '').trim(), url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
       }
@@ -4428,7 +4479,7 @@
     function renderBoutique() {
       const box = document.getElementById('boutiqueList'); if (!box) return;
       bqPull(); updateFavCount();
-      if (!propertiesList.some(isPublic)) { box.innerHTML = emptyBox('Em breve, novos imóveis', 'A nossa carteira está sendo atualizada. Fale com a gente para receber as novidades.'); document.getElementById('bqCounter').textContent = ''; return; }
+      if (!propertiesList.some(isPublic)) { box.innerHTML = emptyBox('Em breve, novos imóveis', 'A carteira está sendo atualizada. Fale com Lucas para receber as novidades.'); document.getElementById('bqCounter').textContent = ''; return; }
       const list = getFilteredProperties().filter((p) => (!bqFavOnly || isFav(p.id))).sort((a, b) => byPriority(a, b) || (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       document.getElementById('bqCounter').textContent = `${list.length} ${list.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
       window.__bqFilterCount = activeFilterCount(); bqToggleLabel();
@@ -5657,11 +5708,11 @@
       const body = document.getElementById('imovelPageBody'); if (!body) return;
       const p = propertiesList.find((x) => x.id === id && isPublic(x));
       if (!p) {
-        body.innerHTML = `<a href="#boutique" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar aos imóveis</a><div class="mt-10 text-center">${emptyBox('Imóvel não encontrado', 'Ele pode ter sido vendido ou retirado do site. Veja outros imóveis disponíveis ou fale com a gente.')}</div>`;
+        body.innerHTML = `<a href="#boutique" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar aos imóveis</a><div class="mt-10 text-center">${emptyBox('Imóvel não encontrado', 'Ele pode ter sido vendido ou retirado do site. Veja outros imóveis disponíveis ou fale com Lucas.')}</div>`;
         setSeo('Imóvel não encontrado | Lucas Imóveis X', SEO0.desc); return;
       }
       const ph = p.photos && p.photos.length ? p.photos : [p.photo], link = propUrl(p.id);
-      const vars = { codigo: p.id, titulo: p.title, bairro: p.neighborhood, cidade: p.city, preco: displayPrice(p), link };
+      const vars = { codigo: p.id, titulo: cleanTitle(p), bairro: p.neighborhood, cidade: p.city, preco: displayPrice(p), link };
       const bar = p.barter || {}, cond = [];
       if (financingLabel(p)) cond.push(financingLabel(p));
       if (bar.accepts) cond.push(bar.accepts === 'Sim' ? 'Aceita permuta' + (bar.types && bar.types.length ? ` (${bar.types.join(', ').toLowerCase()})` : '') : 'Não aceita permuta');
@@ -5697,11 +5748,17 @@
           <button type="button" onclick="shareProperty('${jsId(p.id)}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
           <button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
         </div>
+        <div class="lx-ficha-bar" aria-label="Contato sobre este imóvel">
+          <a href="${siteWaUrl(waTpl('contato', vars))}" target="_blank" rel="noopener" class="btn-amber-pill">WhatsApp</a>
+          <a href="${siteWaUrl(waTpl('agendar', vars))}" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,.35);color:#f7f6f2">Agendar visita</a>
+        </div>
         ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="lx-sim-body"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(cleanTitle(x))}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${displayPrice(x)}</div></div></a>`).join('')}</div>` : ''}`;
+      document.querySelectorAll('body > .lx-ficha-bar').forEach((el) => el.remove());
+      const fichaBar = body.querySelector('.lx-ficha-bar'); if (fichaBar) document.body.appendChild(fichaBar);
       const d = shortText(`${p.type} em ${p.neighborhood}, ${p.city} por ${displayPrice(p)}. ${p.description || ''}`, 155);
-      setSeo(`${p.title} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
+      setSeo(`${cleanTitle(p)} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
       const ld = document.getElementById('ldListings');
-      if (ld) ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: p.title, description: d, url: link, offers: { '@type': 'Offer', price: isRent(p) ? (p.rent || p.price) : p.price, priceCurrency: 'BRL', availability: 'https://schema.org/InStock' }, spatialCoverage: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: p.city, addressRegion: 'SP', addressCountry: 'BR' } } });
+      if (ld) ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: cleanTitle(p), description: d, url: link, offers: { '@type': 'Offer', price: isRent(p) ? (p.rent || p.price) : p.price, priceCurrency: 'BRL', availability: 'https://schema.org/InStock' }, spatialCoverage: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: p.city, addressRegion: 'SP', addressCountry: 'BR' } } });
     }
 
     function askConfirm(msg, ok = 'Confirmar') {
@@ -5901,7 +5958,7 @@
     function clPresent(id) { if (!(clDraft.presented || []).includes(id)) clDraft.presented = (clDraft.presented || []).concat(id); renderClLinks(); showToast('Marcado como apresentado.'); }
     function clSendWa(id) {
       const p = propertiesList.find((x) => x.id === id), ph = waDigits(pfV('cl_phone')); if (!p) return; clPresent(id);
-      const txt = waTpl('contato', { codigo: p.id, titulo: p.title, link: propUrl(p.id) });
+      const txt = waTpl('contato', { codigo: p.id, titulo: cleanTitle(p), link: propUrl(p.id) });
       window.open(`https://wa.me/${ph}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
     }
     document.getElementById('clForm').addEventListener('input', () => { clearTimeout(window._clT); window._clT = setTimeout(renderClMatches, 200); });

@@ -347,6 +347,14 @@
       .lx-wa-float svg{width:1.55rem;height:1.55rem}
       .lx-footer-wrap{padding-bottom:6rem}
     }
+    .hidden{display:none!important}
+    #crmBottomNav{display:none}
+    body.crm-open .lx-wa-float{display:none!important}
+    #crmBottomNav.crm-nav-on{display:flex;position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:60;gap:.25rem;padding:.45rem;border-radius:1.1rem;background:rgba(7,10,16,.96);border:1px solid rgba(196,139,71,.45);box-shadow:0 16px 36px -10px rgba(0,0,0,.65)}
+    #crmBottomNav button{flex:1;min-height:48px;border-radius:.8rem;font-size:.78rem;font-weight:600;color:#f7f6f2;cursor:pointer}
+    #crmBottomNav button:active{background:rgba(196,139,71,.25)}
+    body.crm-open #internalWorkspace{padding-bottom:7rem}
+    body.crm-open main>section:not(#internalWorkspace),body.crm-open footer,body.crm-open .lx-wa-float{display:none!important}
     #calculadora-bancos,#calculadora-mcmv,#calculadora-trilha-financiamento,#calculadora-trilha-vista,#servicos,#guia-destaques,#guia-comercios{scroll-margin-top:6.5rem}
 
     /* Botoes premium (28/12/2026): sistema unico de altura, raio, peso,
@@ -1714,8 +1722,8 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3"><h3 class="text-base font-bold text-[#f7f6f2]">Clientes e funil de vendas</h3><button type="button" onclick="openClientForm()" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">+ Novo cliente</button></div>
           <div class="grid grid-cols-2 gap-2 max-w-md mb-3"><input id="kbQ" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" oninput="renderKanban()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none"><select id="kbTemp" aria-label="Temperatura" onchange="renderKanban()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none"><option value="">Todas as temperaturas</option><option>Quente</option><option>Morno</option><option>Frio</option></select></div>
           <div id="kbSummary" class="flex flex-wrap gap-2 text-xs text-[#9aa5b6] mb-3"></div>
-          <p class="text-xs text-[#9aa5b6] mb-3">Arraste os cartões entre as etapas. No celular, segure o cartão por um instante e arraste. Se preferir, toque no cartão e mude a etapa.</p>
-          <div id="kbBoard" class="flex gap-3 overflow-x-auto pb-3"></div>
+          <p class="text-xs text-[#9aa5b6] mb-3">Toque num contato para abrir a ficha completa. No funil abaixo, arraste os cartões entre as etapas ou toque no cartão e mude a etapa.</p>
+          <div id="kbContacts" class="space-y-2 mb-5"></div><div id="kbBoard" class="flex gap-3 overflow-x-auto pb-3"></div>
         </div>
         <div id="opsProposalsPanel" class="panel-slate rounded-2xl p-5 sm:p-6 mb-8">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3"><h3 class="text-base font-bold text-[#f7f6f2]">Propostas comerciais</h3><div class="flex gap-2"><select id="prStatusFilter" aria-label="Situação" onchange="renderProposals()" class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none"><option value="">Todas as situações</option><option>Apresentada</option><option>Em análise</option><option>Contraproposta</option><option>Aceita</option><option>Recusada</option><option>Expirada</option></select><button type="button" onclick="openProposalForm()" class="px-4 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer whitespace-nowrap">+ Nova proposta</button></div></div>
@@ -1864,7 +1872,7 @@
     <div class="max-w-2xl mx-auto my-4 sm:my-8 rounded-3xl border border-white/10 bg-[#0d1117] text-[#f7f6f2]">
       <div class="flex items-center justify-between p-5 border-b border-white/10"><h3 id="clientModalTitle" class="font-editorial text-2xl font-semibold">Novo cliente</h3><button type="button" onclick="closeBox('clientModal')" aria-label="Fechar" class="w-9 h-9 rounded-full border border-white/20 cursor-pointer">&#10005;</button></div>
       <form id="clForm" class="p-5 sm:p-6" onsubmit="event.preventDefault();saveClient()">
-        <div id="clientModalFields"></div>
+        <div id="clContactBar" class="mb-4"></div><div id="clientModalFields"></div>
         <div class="sticky bottom-0 -mx-5 sm:-mx-6 mt-6 px-5 sm:px-6 py-3 flex items-center justify-end gap-2 border-t border-white/10 bg-[#0d1117] rounded-b-3xl"><button type="button" id="clDeleteBtn" onclick="deleteClient(clEditing)" class="hidden px-4 py-2 rounded-full text-xs border border-red-400/40 text-red-300 cursor-pointer mr-auto">Excluir cliente</button><button type="button" onclick="closeBox('clientModal')" class="px-4 py-2 rounded-full text-xs border border-white/20 cursor-pointer">Cancelar</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold btn-amber-pill cursor-pointer">Salvar</button></div>
       </form>
     </div>
@@ -5384,7 +5392,8 @@
     }
     function opsOpen(k) {
       opsView = k || ''; opsApply();
-      const w = document.getElementById('internalWorkspace'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = opsView ? document.getElementById(OPS_PANELS[opsView][0]) : document.getElementById('internalWorkspace');
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => window.scrollBy(0, -84), 350); }
     }
 
     // ===== AGENDA E ROTEIRO DE VISITAS =====
@@ -5428,7 +5437,7 @@
       return `<div class="rounded-2xl border border-white/10 bg-black/30 p-4 ${vsLive(v) ? '' : 'opacity-60'}">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(v.time || '--:--')} &bull; ${esc(v.purpose || '')}</div>
-            <div class="text-sm font-semibold text-[#f7f6f2]">${esc(v.clientName)}</div>
+            <button type="button" onclick="openVisitForm('${v.id}')" class="text-left cursor-pointer" style="min-height:44px"><span class="block text-sm font-semibold text-[#f7f6f2] underline decoration-[#c48b47]/60 underline-offset-4">${esc(v.clientName)}</span><span class="block text-[11px] text-[#e3b074]">Toque para abrir a visita</span></button>
             <div class="text-xs text-[#9aa5b6]">${esc(vsPropName(v))}${addr ? ' &bull; ' + esc(addr) : ' &bull; sem endereço'}</div>
             ${v.clientConfirmed ? '<div class="text-[11px] text-emerald-300 mt-0.5">Cliente confirmou</div>' : ''}</div>
           <select onchange="setVisitStatus('${v.id}',this.value)" aria-label="Situação da visita" class="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/15 text-xs text-[#f7f6f2] focus:outline-none">${VS_STATUS.map((x) => `<option ${v.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
@@ -5847,7 +5856,7 @@
       const tc = c.temp === 'Quente' ? 'bg-red-500/20 text-red-200' : c.temp === 'Frio' ? 'bg-sky-500/20 text-sky-200' : 'bg-amber-500/20 text-amber-200';
       return `<div class="kb-card rounded-xl border border-white/10 bg-[#0e131c] p-3 cursor-pointer select-none" data-id="${esc(c.id)}" ${FINE ? 'draggable="true"' : ''} onclick="openClientForm('${jsId(c.id)}')">
         <div class="flex items-start justify-between gap-2"><b class="text-sm text-[#f7f6f2] leading-snug">${esc(c.name)}</b><span class="px-2 py-0.5 rounded-full text-[11px] ${tc}">${c.temp}</span></div>
-        ${c.potential ? `<div class="text-xs text-[#e3b074] mt-1">${formatCurrency(c.potential)}</div>` : ''}
+        ${c.phone ? `<div class="text-xs text-[#c8d0dc] mt-1">${esc(c.phone)}</div>` : ''}${c.origin ? `<div class="text-[11px] text-[#9aa5b6]">Origem: ${esc(c.origin)}</div>` : ''}${c.potential ? `<div class="text-xs text-[#e3b074] mt-1">${formatCurrency(c.potential)}</div>` : ''}
         ${c.nextAction ? `<div class="text-xs text-[#9aa5b6] mt-1">${esc(c.nextAction)}</div>` : ''}
         ${c.returnDate ? `<div class="text-[11px] mt-1 ${overdue(c) ? 'text-red-300 font-semibold' : 'text-[#9aa5b6]'}">Retorno: ${brDay(c.returnDate)}${overdue(c) ? ' (atrasado)' : ''}</div>` : ''}
         <div class="mt-2 flex items-center gap-3 text-[11px]">${c.prio === 'Alta' ? '<span class="text-red-300">Prioridade alta</span>' : ''}${waDigits(c.phone) ? `<a href="https://wa.me/${waDigits(c.phone)}?text=${encodeURIComponent(waTpl(c.stageId === 12 ? 'posvenda' : 'retorno', { nome: (c.name || '').split(' ')[0] }))}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[#e3b074] underline">WhatsApp</a>` : ''}</div></div>`;
@@ -5861,6 +5870,8 @@
         const col = list.filter((c) => c.stageId === i + 1), sum = col.reduce((a, c) => a + (c.potential || 0), 0);
         return `<div class="kb-col shrink-0 w-[270px] rounded-2xl border border-white/10 bg-black/30 flex flex-col" data-stage="${i + 1}"><div class="p-3 border-b border-white/10"><b class="text-xs text-[#f7f6f2]">${i + 1}. ${n}</b><div class="text-[11px] text-[#9aa5b6] mt-0.5">${col.length} ${col.length === 1 ? 'cliente' : 'clientes'}${sum ? ' &bull; ' + formatCurrency(sum) : ''}</div></div><div class="p-2 space-y-2 min-h-[90px] flex-1">${col.map(kbCard).join('') || '<div class="text-[11px] text-[#9aa5b6] px-1 py-2">Nenhum cliente</div>'}</div></div>`;
       }).join('');
+      const kc = document.getElementById('kbContacts');
+      if (kc) kc.innerHTML = '<div class="text-xs font-bold uppercase tracking-[0.18em] text-[#e3b074]">Contatos (' + list.length + ')</div>' + (list.map((c) => { const ph = waDigits(c.phone); return `<div class="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 p-3"><button type="button" onclick="openClientForm('${jsId(c.id)}')" class="flex-1 min-w-0 text-left cursor-pointer" style="min-height:48px"><b class="block text-sm text-[#f7f6f2] truncate">${esc(c.name)}</b><span class="block text-xs text-[#9aa5b6] truncate">${esc(c.phone || 'sem telefone')} &bull; ${esc(c.origin || 'origem não informada')} &bull; ${esc(c.stage)}</span></button>${ph ? `<a href="tel:+${ph}" aria-label="Ligar para ${esc(c.name)}" class="px-3 py-2.5 rounded-full border border-white/20 text-xs font-semibold shrink-0">Ligar</a><a href="https://wa.me/${ph}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(c.name)}" class="px-3 py-2.5 rounded-full text-xs font-semibold shrink-0" style="background:#22c55e;color:#04150a">WhatsApp</a>` : ''}</div>`; }).join('') || '<div class="text-xs text-[#9aa5b6]">Nenhum contato ainda. Quem preencher o formulário do site aparece aqui.</div>');
       const act = list.filter((c) => c.stageId < 11), late = act.filter(overdue).length;
       document.getElementById('kbSummary').innerHTML = [`Ativos: <b class="text-[#f7f6f2]">${act.length}</b>`, `Valor potencial: <b class="text-[#f7f6f2]">${formatCurrency(act.reduce((a, c) => a + (c.potential || 0), 0))}</b>`, `Retornos atrasados: <b class="${late ? 'text-red-300' : 'text-[#f7f6f2]'}">${late}</b>`].map((x) => `<span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10">${x}</span>`).join('');
     }
@@ -5931,6 +5942,8 @@
         set('cl_goal', I.goal); set('cl_time', I.time); set('cl_hoods', (I.hoods || []).join(', ')); set('cl_pmin', I.min); set('cl_pmax', I.max); set('cl_dorm', I.dorms); set('cl_suit', I.suites); set('cl_park', I.vagas); set('cl_amin', I.amin); set('cl_amax', I.amax); set('cl_fin', I.fin); set('cl_constr', I.constr);
         PF_TYPES.forEach((o, i) => set('cl_t' + i, (I.types || []).includes(o))); ['Jundiaí', 'Itupeva'].forEach((o, i) => set('cl_c' + i, (I.cities || []).includes(o))); PF_VISTA.forEach((o, i) => set('cl_v' + i, (I.view || []).includes(o))); PF_SOL.forEach((o, i) => set('cl_s' + i, (I.sun || []).includes(o))); }
       document.getElementById('clientModalTitle').textContent = c ? `Editar ${c.name}` : 'Novo cliente';
+      const cph = c ? waDigits(c.phone) : '';
+      document.getElementById('clContactBar').innerHTML = c ? `<div class="flex flex-wrap items-center gap-2 rounded-2xl border border-[#c48b47]/40 bg-[#c48b47]/10 p-3 text-xs text-[#f7f6f2]"><span class="font-semibold">${esc(c.phone || 'sem telefone')}</span><span class="text-[#9aa5b6]">${esc(c.origin || '')} &bull; ${esc(c.stage || '')}</span>${cph ? `<a href="tel:+${cph}" class="px-3 py-2.5 rounded-full border border-white/25 font-semibold">Ligar</a><a href="https://wa.me/${cph}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-full font-semibold" style="background:#22c55e;color:#04150a">WhatsApp</a>` : ''}</div>` : '';
       document.getElementById('clDeleteBtn').classList.toggle('hidden', !c);
       renderClLinks(); renderClHist(c); renderClMatches(); openBox('clientModal');
     }

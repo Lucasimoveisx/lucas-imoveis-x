@@ -511,7 +511,7 @@
           </div>
         </div>
       </a>
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#imoveis" onclick="setHeroPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-[14px]"><a href="#boutique" onclick="openCatalogPurpose('Comprar')" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Vender</a><a href="#boutique" onclick="openCatalog()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Catálogo</a><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Região</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Guia</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' })" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button></nav>
       <div class="flex items-center gap-3"><button
         type="button"
         onclick="openContactSheet({ origem: 'Topo • Fale Conosco', assunto: 'Atendimento em Jundiaí e Itupeva' })"
@@ -523,7 +523,7 @@
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-full border border-white/30 text-[#f7f6f2] flex items-center justify-center cursor-pointer" style="background:rgba(13,17,23,.5)">☰</button>
       </div>
     </div>
-    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#imoveis" onclick="setHeroPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Instagram @lucas.imoveisx</a></nav>
+    <nav id="mobileMenu" class="hidden px-5 pb-4 pt-1 flex-col gap-4 text-[15px]" style="background:rgba(7,10,16,.96)"><a href="#boutique" onclick="openCatalogPurpose('Comprar');toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer">Comprar</a><a href="#vender" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Vender</a><a href="#boutique" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="openCatalog();toggleMobileMenu()">Catálogo</a><a href="#sobre" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Sobre</a><button type="button" onclick="openContactSheet({ origem: 'Menu • Contato', assunto: 'Atendimento em Jundiaí e Itupeva' });toggleMobileMenu()" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer text-left">Contato</button><a href="#regiao" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Região: Jundiaí e Itupeva</a><a href="#calculadora" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Financiamento e compra</a><a href="#guia" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Guia</a><a href="https://www.instagram.com/lucas.imoveisx/" target="_blank" rel="noopener" class="text-[#f7f6f2]/90 hover:text-[#e3b074] transition cursor-pointer" onclick="toggleMobileMenu()">Instagram @lucas.imoveisx</a></nav>
   <div id="progress" aria-hidden="true"></div>
   </header>
   <section id="hero" class="home-only relative min-h-screen flex flex-col justify-between overflow-hidden border-b border-white/10">
@@ -585,8 +585,6 @@
                 <option value="Todos" class="bg-[#0d1117] text-[#f7f6f2]">Comprar e alugar</option>
                 <option value="Comprar" class="bg-[#0d1117] text-[#f7f6f2]">Comprar</option>
                 <option value="Alugar" class="bg-[#0d1117] text-[#f7f6f2]">Alugar</option>
-                <option value="Condominios" class="bg-[#0d1117] text-[#f7f6f2]">Condomínios</option>
-                <option value="Lancamentos" class="bg-[#0d1117] text-[#f7f6f2]">Lançamentos</option>
               </select>
             </div>
 
@@ -596,12 +594,12 @@
                 <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" />
                 <circle cx="12" cy="9.5" r="2.2" />
               </svg>
-              <label for="searchLocation" class="sr-only">Bairro ou cidade</label>
+              <label for="searchLocation" class="sr-only">Bairro, condomínio, cidade ou código</label>
               <input
                 id="searchLocation"
                 type="text"
-                placeholder="Bairro ou cidade"
-                class="w-full bg-transparent text-sm font-light text-[#f7f6f2] placeholder:text-[#9aa5b6] focus:outline-none"
+                placeholder="Bairro, condomínio, cidade ou código"
+                class="w-full bg-transparent text-[13px] font-light text-[#f7f6f2] placeholder:text-[#9aa5b6] focus:outline-none"
               />
             </div>
 
@@ -705,6 +703,8 @@
             </div>
 
             <div class="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <label id="filterCondoWrap" class="lx-filter-check" hidden><input id="filterCondo" type="checkbox" onchange="renderCatalog()"> Em condomínio</label>
+              <label id="filterLaunchWrap" class="lx-filter-check" hidden><input id="filterLaunch" type="checkbox" onchange="renderCatalog()"> Lançamentos</label>
               <label id="filterFinancingWrap" class="lx-filter-check" hidden><input id="filterFinancing" type="checkbox" onchange="renderCatalog()"> Aceita financiamento</label>
               <label id="filterPermutaWrap" class="lx-filter-check" hidden><input id="filterPermuta" type="checkbox" onchange="renderCatalog()"> Aceita permuta</label>
             </div>
@@ -758,9 +758,6 @@
             <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#f7f6f2] leading-[1.06]">
               Imóveis em Destaque
             </h2>
-            <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">
-              Minha seleção de imóveis em destaque, preparada por mim, com valor, bairro e custos mensais explicados de forma clara.
-            </p>
           </div>
 
           
@@ -806,7 +803,6 @@
         <div class="max-w-2xl mb-10">
           <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">IMÓVEIS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
           <h2 class="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.06]">Imóveis disponíveis</h2>
-          <p class="mt-3 text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Cada imóvel aparece uma única vez na página inicial, na sua seção. Toque no imóvel para ver a ficha completa ou abra o catálogo para ver todos.</p>
         </div>
         <!-- Categorias -->
         <div id="categorySections" aria-busy="true"><div class="mb-12"><div class="lx-skel" style="height:2.5rem;width:min(22rem,70%);margin-bottom:1.25rem"></div><div style="display:flex;gap:1.25rem;overflow:hidden"><div class="lx-skel" style="height:300px;flex:0 0 calc(100% - 3.25rem)"></div><div class="lx-skel" style="height:300px;flex:0 0 calc(100% - 3.25rem)"></div></div></div><div class="lx-skel" style="height:300px"></div></div>
@@ -818,7 +814,7 @@
       <div class="lx-home-wrap">
         <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">CONDOMÍNIOS</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
         <h2 id="condominiosTitulo" class="font-editorial lx-home-title font-semibold">Condomínios em destaque</h2>
-        <p class="lx-home-lead">Toque em um condomínio para ver só os imóveis dele no catálogo. <span id="condominiosCount"></span></p>
+        <p class="lx-home-lead"><span id="condominiosCount"></span></p>
         <div id="condominiosRow" class="lx-condo-row" role="region" aria-label="Condomínios com imóveis disponíveis"></div>
       </div>
     </section>
@@ -860,7 +856,7 @@
             <span class="lx-service-link">Estudar uma permuta &rarr;</span>
           </a>
         </div>
-        <p class="lx-services-partners">Por trás de cada etapa, Lucas conta com uma <b>equipe de parceiros especialistas em todas as frentes</b> — financiamento, jurídico, cartório e avaliação — para facilitar e agilizar o processo de forma clara e transparente. O atendimento continua direto com Lucas.</p>
+        <p class="lx-services-partners">Por trás de cada etapa, Lucas conta com <b>parceiros especialistas em todas as frentes</b> — financiamento, jurídico, cartório e avaliação — para facilitar e agilizar o processo de forma clara e transparente. O atendimento continua direto com Lucas.</p>
       </div>
     </section>
 
@@ -910,7 +906,6 @@
       <div class="lx-home-wrap">
         <div class="flex items-center gap-3 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">CARTEIRA</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
         <h2 id="maisImoveisTitulo" class="font-editorial lx-home-title font-semibold">Mais imóveis</h2>
-        <p class="lx-home-lead" id="maisImoveisLead">Continue vendo a carteira sem repetir o que já apareceu nesta página.</p>
         <div id="maisImoveisBox" style="margin-top:1.6rem"></div>
       </div>
     </section>
@@ -1378,8 +1373,7 @@
         <a href="#hero" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar ao início</a>
         <div class="flex items-center gap-3 mt-6 mb-3"><span class="text-xs font-medium tracking-[0.26em] uppercase text-[#e3b074]">IMÓVEIS &bull; CATÁLOGO COMPLETO</span><span class="h-[1px] w-20 bg-[#e3b074]/40"></span></div>
         <h2 id="boutiqueHeading" data-page-heading="boutique" class="font-editorial text-5xl sm:text-7xl font-semibold leading-none">Imóveis</h2>
-        <p class="mt-4 text-sm sm:text-base font-light text-[#9aa5b6] max-w-2xl leading-relaxed">Todos os imóveis disponíveis em Jundiaí e Itupeva, em lista. Use os filtros para chegar mais rápido ao que combina com você.</p>
-      </div>
+              </div>
       <div class="max-w-[1100px] mx-auto px-5 sm:px-8">
         <div class="panel-slate rounded-3xl p-4 sm:p-5">
           <button type="button" id="bqFiltersToggle" aria-expanded="false" aria-controls="bqFiltersBody" onclick="toggleBqFilters()" class="bq-filters-btn">Filtros &#9662;</button>
@@ -1398,7 +1392,7 @@
               Limpar
             </button></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="lg:col-span-2"><label for="bq_loc" class="block text-xs text-[#9aa5b6] mb-1">Bairro, condomínio ou cidade</label><input id="bq_loc" type="text" placeholder="Ex.: Medeiros, Ibi Aram, Jundiaí" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
+            <div class="lg:col-span-2"><label for="bq_loc" class="block text-xs text-[#9aa5b6] mb-1">Bairro, condomínio, cidade ou código</label><input id="bq_loc" type="text" placeholder="Ex.: Medeiros, Ibi Aram, Jundiaí" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]" /></div>
             <div><label for="bq_purpose" class="block text-xs text-[#9aa5b6] mb-1">Finalidade</label><select id="bq_purpose" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
             <div><label for="bq_type" class="block text-xs text-[#9aa5b6] mb-1">Tipo de imóvel</label><select id="bq_type" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
             <div><label for="bq_rooms" class="block text-xs text-[#9aa5b6] mb-1">Quartos</label><select id="bq_rooms" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
@@ -1406,6 +1400,8 @@
             <div><label for="bq_minprice" class="block text-xs text-[#9aa5b6] mb-1">Preço mínimo</label><select id="bq_minprice" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
             <div><label for="bq_price" class="block text-xs text-[#9aa5b6] mb-1">Preço máximo</label><select id="bq_price" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/15 text-sm text-[#f7f6f2] focus:outline-none focus:border-[#c48b47]"></select></div>
             <div class="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <label id="bqCondoWrap" class="lx-filter-check" hidden><input id="bq_condo" type="checkbox"> Em condomínio</label>
+              <label id="bqLaunchWrap" class="lx-filter-check" hidden><input id="bq_launch" type="checkbox"> Lançamentos</label>
               <label id="bqFinancingWrap" class="lx-filter-check" hidden><input id="bq_financing" type="checkbox"> Aceita financiamento</label>
               <label id="bqPermutaWrap" class="lx-filter-check" hidden><input id="bq_permuta" type="checkbox"> Aceita permuta</label>
             </div>
@@ -2112,16 +2108,16 @@
     
 
     let dailyCommerceList = [
-      { name: 'Padaria & Café Aurora', segment: 'Padaria & Café', city: 'Jundiaí', perk: '10% OFF no café da manhã', barter: true },
-      { name: 'Pizzaria Forno da Villa', segment: 'Pizzaria', city: 'Jundiaí', perk: 'Borda recheada cortesia', barter: true },
-      { name: 'Studio Movimento Vital', segment: 'Saúde & Movimento', city: 'Jundiaí', perk: 'Aula experimental gratuita', barter: true },
-      { name: 'Hamburgueria Brasa & Co.', segment: 'Hamburgueria', city: 'Itupeva', perk: 'Sobremesa cortesia no combo', barter: true },
-      { name: 'Clínica OdontoPrime', segment: 'Odontologia', city: 'Jundiaí', perk: 'Condição especial em avaliação', barter: true },
-      { name: 'PetSpa Bichinho Feliz', segment: 'Pet Care', city: 'Itupeva', perk: '15% OFF no primeiro banho', barter: true },
-      { name: 'Mercadinho do Bairro', segment: 'Conveniência', city: 'Jundiaí', perk: 'Entrega rápida no entorno', barter: true },
-      { name: 'Doceria Doce Encanto', segment: 'Confeitaria', city: 'Jundiaí', perk: 'Vantagem em encomendas', barter: true },
-      { name: 'LavaRápido Brilho Total', segment: 'Estética Automotiva', city: 'Itupeva', perk: 'Cera protetora cortesia', barter: true },
-      { name: 'Adega & Vinhos da Serra', segment: 'Adega', city: 'Itupeva', perk: '10% OFF em rótulos selecionados', barter: true }
+      { name: 'Padaria & Café Aurora', segment: 'Padaria & Café', city: 'Jundiaí', perk: '10% OFF no café da manhã', barter: true, demo: true },
+      { name: 'Pizzaria Forno da Villa', segment: 'Pizzaria', city: 'Jundiaí', perk: 'Borda recheada cortesia', barter: true, demo: true },
+      { name: 'Studio Movimento Vital', segment: 'Saúde & Movimento', city: 'Jundiaí', perk: 'Aula experimental gratuita', barter: true, demo: true },
+      { name: 'Hamburgueria Brasa & Co.', segment: 'Hamburgueria', city: 'Itupeva', perk: 'Sobremesa cortesia no combo', barter: true, demo: true },
+      { name: 'Clínica OdontoPrime', segment: 'Odontologia', city: 'Jundiaí', perk: 'Condição especial em avaliação', barter: true, demo: true },
+      { name: 'PetSpa Bichinho Feliz', segment: 'Pet Care', city: 'Itupeva', perk: '15% OFF no primeiro banho', barter: true, demo: true },
+      { name: 'Mercadinho do Bairro', segment: 'Conveniência', city: 'Jundiaí', perk: 'Entrega rápida no entorno', barter: true, demo: true },
+      { name: 'Doceria Doce Encanto', segment: 'Confeitaria', city: 'Jundiaí', perk: 'Vantagem em encomendas', barter: true, demo: true },
+      { name: 'LavaRápido Brilho Total', segment: 'Estética Automotiva', city: 'Itupeva', perk: 'Cera protetora cortesia', barter: true, demo: true },
+      { name: 'Adega & Vinhos da Serra', segment: 'Adega', city: 'Itupeva', perk: '10% OFF em rótulos selecionados', barter: true, demo: true }
     ];
 
     const funnelStages = ['Entrada', 'Contato & Triagem', 'Alinhamento', 'Visita', 'Proposta & Doc', 'Fechado'];
@@ -2276,7 +2272,23 @@
 
     function setHeroPurpose(purpose) {
       document.getElementById('searchPurpose').value = purpose;
-      syncPriceOptions(); renderCatalog();
+      onPurposeChange(); renderCatalog();
+    }
+    // Menu Comprar: abre o catalogo ja filtrado so venda (nao cai nos destaques).
+    function openCatalogPurpose(purpose) {
+      resetCatalogFilters();
+      document.getElementById('searchPurpose').value = purpose;
+      onPurposeChange(); renderCatalog();
+      if (location.hash !== '#boutique') location.hash = 'boutique';
+      else { route(); window.scrollTo(0, 0); }
+    }
+    // Trocar finalidade: aluguel nao herda filtro de compra (financiamento/permuta).
+    function onPurposeChange() {
+      const purpose = document.getElementById('searchPurpose').value;
+      if (purpose === 'Alugar') {
+        ['filterFinancing', 'filterPermuta', 'bq_financing', 'bq_permuta'].forEach((id) => { const e = document.getElementById(id); if (e) e.checked = false; });
+      }
+      syncPriceOptions();
     }
     // Teto de preco separado: venda em milhoes, locacao em valor mensal.
     const PRICE_CAPS = {
@@ -2332,6 +2344,8 @@
       const maxPrice = Number(document.getElementById('filterMaxPrice').value);
       const onlyFinancing = !!(document.getElementById('filterFinancing') || {}).checked;
       const onlyPermuta = !!(document.getElementById('filterPermuta') || {}).checked;
+      const onlyCondo = !!(document.getElementById('filterCondo') || {}).checked;
+      const onlyLaunch = !!(document.getElementById('filterLaunch') || {}).checked;
       // Faixa invertida (minimo maior que o maximo) e lida como a faixa entre os dois.
       const loPrice = maxPrice >= 999999999 ? minPrice : Math.min(minPrice, maxPrice);
       const hiPrice = maxPrice >= 999999999 ? maxPrice : Math.max(minPrice, maxPrice);
@@ -2339,14 +2353,17 @@
       return propertiesList.filter(isPublic).filter((item) => {
         const pillCityOk = activeCity === 'ALL' || item.city === activeCity;
         const drawerCityOk = drawerCity === 'ALL' || item.city === drawerCity;
-        // Comprar/Condominios/Lancamentos: so venda. Alugar: so locacao.
-        // Vindo do Explore, a finalidade nao esconde imovel do bairro/condominio clicado.
+        // Finalidade so Comprar/Alugar/Todas. Condominio e lancamento sao
+        // filtros proprios combinaveis. Vindo do Explore, a finalidade nao
+        // esconde imovel do bairro/condominio clicado.
         const purposeOk = (exploreFilter || categoryFilter) ? true :
           purpose === 'Todos' ? true
           : purpose === 'Alugar' ? isRentable(item)
-          : purpose === 'Condominios' ? isSale(item) && (item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || '') || !!item.condoName)
-          : purpose === 'Lancamentos' ? isSale(item) && (item.launch || item.purpose === 'Lancamentos')
           : isSale(item);
+        // Em condominio: campo condoName, tipo/zona ou nome no titulo
+        // (condoDisplayName, ex.: Botaniq com condoName vazio).
+        const condoOk = !onlyCondo || item.purpose === 'Condominios' || /condom/i.test(item.type || '') || /condom/i.test(item.zone || '') || !!condoDisplayName(item);
+        const launchOk = !onlyLaunch || !!(item.launch || item.purpose === 'Lancamentos');
         const exploreOk = !exploreFilter || lxSlug(exploreFilter.kind === 'condominio' ? condoDisplayName(item) : item.neighborhood) === exploreFilter.slug;
         const typeOk = drawerType === 'ALL' || item.type === drawerType;
         const roomsOk = (item.dorms || item.roomsCount || 0) >= minRooms;
@@ -2358,7 +2375,7 @@
         const hay = normTxt([item.city, item.neighborhood, item.condoName, item.zone, item.title, item.type, item.id].join(' '));
         const textOk = !locationText || locationText.split(/\s+/).every((w) => hay.includes(w));
         const categoryOk = !categoryFilter || inCategory(item, categoryFilter);
-        return pillCityOk && drawerCityOk && purposeOk && exploreOk && categoryOk && typeOk && roomsOk && vagasOk && priceOk && financingOk && permutaOk && textOk;
+        return pillCityOk && drawerCityOk && purposeOk && condoOk && launchOk && exploreOk && categoryOk && typeOk && roomsOk && vagasOk && priceOk && financingOk && permutaOk && textOk;
       });
     }
     // Financiamento/permuta so aparecem como filtro quando o campo existe nos publicados.
@@ -2366,8 +2383,13 @@
       const pub = propertiesList.filter((x) => isPublic(x));
       const hasFin = pub.some((p) => p.financing === 'Sim' || p.financing === 'Não');
       const hasPer = pub.some((p) => propPermuta(p) === 'Sim' || propPermuta(p) === 'Não');
-      [['filterFinancingWrap', hasFin, 'filterFinancing'], ['bqFinancingWrap', hasFin, 'bq_financing'],
-       ['filterPermutaWrap', hasPer, 'filterPermuta'], ['bqPermutaWrap', hasPer, 'bq_permuta']].forEach(([wrap, show, input]) => {
+      const hasCondo = pub.some((p) => p.purpose === 'Condominios' || /condom/i.test(p.type || '') || /condom/i.test(p.zone || '') || !!condoDisplayName(p));
+      const hasLaunch = pub.some((p) => p.launch || p.purpose === 'Lancamentos');
+      const renting = document.getElementById('searchPurpose').value === 'Alugar';
+      [['filterCondoWrap', hasCondo, 'filterCondo'], ['bqCondoWrap', hasCondo, 'bq_condo'],
+       ['filterLaunchWrap', hasLaunch, 'filterLaunch'], ['bqLaunchWrap', hasLaunch, 'bq_launch'],
+       ['filterFinancingWrap', hasFin && !renting, 'filterFinancing'], ['bqFinancingWrap', hasFin && !renting, 'bq_financing'],
+       ['filterPermutaWrap', hasPer && !renting, 'filterPermuta'], ['bqPermutaWrap', hasPer && !renting, 'bq_permuta']].forEach(([wrap, show, input]) => {
         const w = document.getElementById(wrap); if (w) w.hidden = !show;
         if (!show) { const i = document.getElementById(input); if (i) i.checked = false; }
       });
@@ -2653,12 +2675,9 @@
       const shown = new Set([...alloc.featured.map((p) => p.id), ...[...alloc.categories.values()].flat().map((p) => p.id)]);
       const vis = propertiesList.filter((p) => isPublic(p) && !p.demo && !isRemovedProperty(p));
       const rest = vis.filter((p) => !shown.has(p.id));
-      const lead = document.getElementById('maisImoveisLead');
       if (rest.length) {
-        if (lead) lead.textContent = rest.length + (rest.length === 1 ? ' imóvel da carteira ainda não apareceu nesta página.' : ' imóveis da carteira ainda não apareceram nesta página.');
         box.innerHTML = `<div class="lx-cat-row" role="region" aria-label="Mais imóveis">${rest.map(cleanCard).join('')}</div><div class="text-center" style="margin-top:1.8rem"><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill">Abrir catálogo completo (${vis.length} imóveis)</a></div>`;
       } else {
-        if (lead) lead.textContent = 'Você já viu os ' + vis.length + ' imóveis da carteira nesta página, cada um uma única vez.';
         box.innerHTML = `<div class="panel-slate rounded-3xl p-6 sm:p-8" style="text-align:center"><p class="text-sm sm:text-base font-light text-[#9aa5b6] leading-relaxed">Quer comparar todos lado a lado, com filtro por bairro, tipo e valor?</p><a href="#boutique" onclick="openCatalog()" class="inline-block px-7 py-3.5 rounded-full text-sm font-semibold btn-amber-pill" style="margin-top:1.2rem">Abrir catálogo completo (${vis.length} imóveis)</a></div>`;
       }
     }
@@ -2837,6 +2856,7 @@
       document.getElementById('filterVagas').value = '0';
       document.getElementById('filterFinancing').checked = false;
       document.getElementById('filterPermuta').checked = false;
+      ['filterCondo', 'filterLaunch', 'bq_condo', 'bq_launch'].forEach((id) => { const e = document.getElementById(id); if (e) e.checked = false; });
       syncPriceOptions(); document.getElementById('filterMaxPrice').value = '999999999'; document.getElementById('filterMinPrice').value = '0';
 
       document.querySelectorAll('.city-pill').forEach((btn, idx) => {
@@ -3333,7 +3353,7 @@
       showToast('Busca aplicada aos imóveis.');
     });
 
-    document.getElementById('searchPurpose').addEventListener('change', () => { clearExploreFilter(); syncPriceOptions(); renderCatalog(); });
+    document.getElementById('searchPurpose').addEventListener('change', () => { clearExploreFilter(); onPurposeChange(); renderCatalog(); });
     document.getElementById('searchLocation').addEventListener('input', renderCatalog);
 
     document.querySelectorAll('.city-pill').forEach((btn) => {
@@ -3780,6 +3800,9 @@
       return ensureRealProperties([...byId.values()]);
     }
     const isRent = (p) => p.finalidade === 'Locação' || p.purpose === 'Alugar';
+    // Financiamento em 3 estados: Sim = aceita, Nao = nao aceita, vazio =
+    // a confirmar (nunca lido como recusa). Locacao pura nao mostra.
+    const financingLabel = (p) => (isRent(p) && !isSale(p)) ? '' : p.financing === 'Sim' ? 'Aceita financiamento' : p.financing === 'Não' ? 'Não aceita financiamento' : 'Financiamento a confirmar';
     const displayPrice = (p) => formatCurrency(isRent(p) ? (p.rent || p.price) : p.price) + (isRent(p) ? '/mês' : '');
     const monthlyLabel = (known, value) => known ? formatCurrency(value || 0) + '/mês' : 'A confirmar';
     // Preco do m2 calculado do preco e da area validos do cadastro (nunca inventado).
@@ -3802,7 +3825,10 @@
       normalizeProperty(p);
       const facts = [];
       if (p.builtArea) facts.push(['Área construída', `${p.builtArea.toLocaleString('pt-BR')} m²`]);
-      if (p.lotArea) facts.push(['Terreno', `${p.lotArea.toLocaleString('pt-BR')} m²`]);
+      // Apartamento/cobertura nao tem terreno: lotArea igual a construida e
+      // repeticao de cadastro (ex.: Botaniq 101/101/101), nao exibe.
+      const lotRepetido = p.lotArea && p.builtArea && p.lotArea === p.builtArea && /apartamento|cobertura|flat|studio|sala/i.test(p.type || '');
+      if (p.lotArea && !lotRepetido) facts.push(['Terreno', `${p.lotArea.toLocaleString('pt-BR')} m²`]);
       if (!p.builtArea && !p.lotArea && p.totalArea) facts.push(['Área total', `${p.totalArea.toLocaleString('pt-BR')} m²`]);
       if (detailed && p.totalArea && p.totalArea !== p.builtArea && p.totalArea !== p.lotArea) facts.push(['Área total', `${p.totalArea.toLocaleString('pt-BR')} m²`]);
       if (p.dorms || p.roomsCount) facts.push(['Dormitórios', String(p.dorms || p.roomsCount)]);
@@ -4355,7 +4381,7 @@
     const BQ_MAP = [['loc', 'searchLocation'], ['purpose', 'searchPurpose'], ['type', 'filterType'], ['rooms', 'filterRooms'], ['vagas', 'filterVagas'], ['minprice', 'filterMinPrice'], ['price', 'filterMaxPrice']];
     function bqPull() {
       BQ_MAP.forEach(([a, b]) => { const e = document.getElementById('bq_' + a), h = document.getElementById(b); if (e && h && e.value !== h.value) e.value = h.value; });
-      [['bq_financing', 'filterFinancing'], ['bq_permuta', 'filterPermuta']].forEach(([a, b]) => {
+      [['bq_financing', 'filterFinancing'], ['bq_permuta', 'filterPermuta'], ['bq_condo', 'filterCondo'], ['bq_launch', 'filterLaunch']].forEach(([a, b]) => {
         const e = document.getElementById(a), h = document.getElementById(b);
         if (e && h) e.checked = h.checked;
       });
@@ -4365,7 +4391,9 @@
       BQ_MAP.forEach(([a, b]) => { document.getElementById(b).value = document.getElementById('bq_' + a).value; });
       document.getElementById('filterFinancing').checked = document.getElementById('bq_financing').checked;
       document.getElementById('filterPermuta').checked = document.getElementById('bq_permuta').checked;
-      syncPriceOptions();
+      document.getElementById('filterCondo').checked = document.getElementById('bq_condo').checked;
+      document.getElementById('filterLaunch').checked = document.getElementById('bq_launch').checked;
+      onPurposeChange();
       document.getElementById('bq_price').value = document.getElementById('filterMaxPrice').value;
       document.getElementById('bq_minprice').value = document.getElementById('filterMinPrice').value;
       renderCatalog();
@@ -4375,7 +4403,7 @@
       if (e.tagName === 'SELECT') e.innerHTML = document.getElementById(b).innerHTML;
       e.addEventListener(e.tagName === 'SELECT' ? 'change' : 'input', bqPush);
     });
-    ['bq_financing', 'bq_permuta'].forEach((id) => document.getElementById(id).addEventListener('change', bqPush));
+    ['bq_financing', 'bq_permuta', 'bq_condo', 'bq_launch'].forEach((id) => document.getElementById(id).addEventListener('change', bqPush));
     function activeFilterCount() {
       const v = (id) => (document.getElementById(id) || {}).value;
       let n = 0;
@@ -4392,6 +4420,8 @@
       if (Number(v('filterMaxPrice')) < 999999999) n++;
       if ((document.getElementById('filterFinancing') || {}).checked) n++;
       if ((document.getElementById('filterPermuta') || {}).checked) n++;
+      if ((document.getElementById('filterCondo') || {}).checked) n++;
+      if ((document.getElementById('filterLaunch') || {}).checked) n++;
       if (bqFavOnly) n++;
       return n;
     }
@@ -4527,9 +4557,6 @@
       if (p.ceilingHeight) items.push(`Pé-direito de ${String(p.ceilingHeight).replace('.', ',')} m`);
       (p.view || []).forEach((v) => items.push(v));
       (p.sun || []).forEach((v) => items.push(v));
-      if (p.financing) items.push(p.financing === 'Sim' ? 'Aceita financiamento' : 'Não aceita financiamento');
-      const perm = propPermuta(p);
-      if (perm) items.push(perm === 'Sim' ? 'Aceita permuta' + (p.barter && p.barter.types && p.barter.types.length ? ` (${p.barter.types.join(', ').toLowerCase()})` : '') : 'Não aceita permuta');
       return items;
     }
     function propExtrasHtml(p) {
@@ -4930,14 +4957,18 @@
       c.logo = c.logo || ''; c.address = c.address || ''; c.whatsapp = c.whatsapp || ''; c.phone = c.phone || '';
       c.coupon = c.coupon || null; c.planDay = c.planDay || 0; c.planValue = c.planValue || 0;
       c.planType = c.planType || (c.planValue >= 70 ? 'destaque' : c.planValue > 0 ? 'simples' : ''); c.planStart = c.planStart || ''; c.planEnd = c.planEnd || ''; c.planMonths = c.planMonths || 0;
-      c.featured = c.featured === undefined ? i < 5 : !!c.featured; c.featPhoto = c.featPhoto || ''; c.featText = c.featText || c.perk || '';
+      c.demo = c.demo === true || DEMO_IDS.commerces.includes(c.name);
+      c.featured = c.demo ? false : (c.featured === undefined ? i < 5 : !!c.featured); c.featPhoto = c.featPhoto || ''; c.featText = c.featText || c.perk || '';
       c.photos = (Array.isArray(c.photos) ? c.photos : []).filter(Boolean).slice(0, 2); return c;
     }
     dailyCommerceList.forEach(normCommerce);
     const commerceToday = () => new Date().toISOString().slice(0, 10);
     const commerceExpired = (c) => !!(c.planEnd && c.planEnd < commerceToday());
     const commerceScheduled = (c) => !!(c.planStart && c.planStart > commerceToday());
-    const commerceVisible = (c) => c.active !== false && !commerceExpired(c) && !commerceScheduled(c);
+    // Comercio de demonstracao (ficticio) NUNCA aparece na vitrine publica,
+    // na copia publica, na reserva nem em feed: so no painel, marcado demo.
+    const isDemoCommerce = (c) => !!(c && (c.demo === true || DEMO_IDS.commerces.includes(c.name)));
+    const commerceVisible = (c) => !isDemoCommerce(c) && c.active !== false && !commerceExpired(c) && !commerceScheduled(c);
     const activeCommerces = () => dailyCommerceList.filter(commerceVisible);
     const planLabel = (c) => c.planType === 'gratis' ? 'Grátis' : c.planType === 'destaque' ? 'Destaque R$ 70/mês' : c.planType === 'simples' ? 'Simples R$ 40/mês' : '';
     const fmtDateBR = (d) => d ? d.split('-').reverse().join('/') : '';
@@ -5459,7 +5490,7 @@
     function renderDemoBox() {
       const b = document.getElementById('demoBox'); if (!b) return; const n = demoCounts();
       b.innerHTML = `<div class="text-xs font-bold uppercase tracking-wider text-[#e3b074]">Dados de demonstração</div>
-        <p class="text-xs text-[#9aa5b6] mt-1">Exemplos fictícios de imóveis, comércios e contatos para testar o painel. Eles não aparecem no site publicado, a menos que você carregue. Neste navegador agora: ${n.p} imóveis, ${n.c} comércios e ${n.l} contatos de exemplo.</p>
+        <p class="text-xs text-[#9aa5b6] mt-1">Exemplos fictícios de imóveis, comércios e contatos para testar o painel. Eles só aparecem neste painel, marcados como exemplo: nunca vão para o site, a cópia pública, a reserva ou feed de portal. Neste navegador agora: ${n.p} imóveis, ${n.c} comércios e ${n.l} contatos de exemplo.</p>
         <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="loadDemoData()" class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Carregar exemplos</button><button type="button" onclick="clearDemoData()" class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 cursor-pointer">Limpar exemplos</button></div>`;
     }
     function afterDemoChange(msg) { persist(); refreshPublic(); renderDailyMarquee(); renderWorkspace(); renderDemoBox(); showToast(msg); }
@@ -5632,11 +5663,16 @@
       const ph = p.photos && p.photos.length ? p.photos : [p.photo], link = propUrl(p.id);
       const vars = { codigo: p.id, titulo: p.title, bairro: p.neighborhood, cidade: p.city, preco: displayPrice(p), link };
       const bar = p.barter || {}, cond = [];
-      if (p.financing) cond.push(p.financing === 'Sim' ? 'Aceita financiamento' : 'Não aceita financiamento');
+      if (financingLabel(p)) cond.push(financingLabel(p));
       if (bar.accepts) cond.push(bar.accepts === 'Sim' ? 'Aceita permuta' + (bar.types && bar.types.length ? ` (${bar.types.join(', ').toLowerCase()})` : '') : 'Não aceita permuta');
       const chip = (c) => `<span class="px-3 py-1.5 rounded-full text-xs bg-black/40 border border-white/15 text-[#f7f6f2]/85">${esc(c)}</span>`;
       const tile = (l, v) => `<div class="p-3 rounded-xl bg-black/35 border border-white/10"><span class="text-[#9aa5b6] block text-xs">${l}</span><strong class="text-sm text-[#f7f6f2]">${esc(v)}</strong></div>`;
-      const sim = propertiesList.filter((x) => x.id !== p.id && isPublic(x) && x.city === p.city && (x.type === p.type || Math.abs(x.price - p.price) <= p.price * 0.35)).slice(0, 3);
+      const simPrice = (x) => isRent(x) && !isSale(x) ? (x.rent || x.price || 0) : (x.price || 0);
+      const sim = propertiesList.filter((x) => x.id !== p.id && isPublic(x) && !x.demo && !isRemovedProperty(x)
+        && ((isSale(p) && isSale(x)) || (isRent(p) && isRentable(x)))
+        && simPrice(p) > 0 && simPrice(x) > 0 && Math.abs(simPrice(x) - simPrice(p)) <= simPrice(p) * 0.35)
+        .map((x) => ({ x, score: (x.type === p.type ? 0 : 2) + (x.city === p.city ? 0 : 1) + (x.neighborhood === p.neighborhood ? 0 : 0.5) + Math.abs(simPrice(x) - simPrice(p)) / simPrice(p) }))
+        .sort((a, b) => a.score - b.score).slice(0, 3).map((r) => r.x);
       const btn = 'py-3 px-5 rounded-full text-sm font-semibold text-center cursor-pointer';
       body.innerHTML = `
         <a href="#boutique" class="text-xs text-[#9aa5b6] hover:text-[#e3b074]">&larr; Voltar aos imóveis</a>
@@ -5649,6 +5685,7 @@
         <button type="button" onclick="openLightbox('${jsId(p.id)}',0)" class="mt-3 text-xs text-[#e3b074] underline cursor-pointer">Ver ${ph.length === 1 ? 'a foto' : `as ${ph.length} fotos`} em tela cheia</button>
         <div class="mt-8">${descBlocksHtml(p.description)}</div>
         <div class="fact-grid mt-6">${factsHtml(p, true)}</div>
+        ${cond.length ? `<div class="flex flex-wrap gap-2 mt-4">${cond.map(chip).join('')}</div>` : ''}
         ${isRent(p) ? `<div class="mt-4 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35 text-sm text-[#f7f6f2]/90"><b class="text-[#e3b074]">Custo mensal conhecido:</b> ${formatCurrency((p.rent || p.price || 0) + (p.condoKnown ? p.condo || 0 : 0) + (p.iptuKnown ? p.iptu || 0 : 0))}/mês <span class="text-[#9aa5b6]">(locação${p.condoKnown ? ' + condomínio' : ''}${p.iptuKnown ? ' + IPTU' : ''}${(!p.condoKnown || !p.iptuKnown) ? '; itens a confirmar não entram na soma' : ''})</span></div>` : ''}
         ${propExtrasHtml(p)}
         ${p.realityNote ? `<div class="mt-5 p-4 rounded-2xl bg-[#c48b47]/10 border border-[#c48b47]/35"><div class="text-xs font-semibold uppercase tracking-wider text-[#e3b074]">Leitura honesta do processo</div><p class="text-sm font-light text-[#f7f6f2]/90 mt-1">${esc(p.realityNote)}</p></div>` : ''}
@@ -5660,7 +5697,7 @@
           <button type="button" onclick="shareProperty('${jsId(p.id)}')" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47]">Compartilhar</button>
           <button type="button" data-fav="${esc(p.id)}" onclick="toggleFav('${jsId(p.id)}')" aria-pressed="${isFav(p.id)}" class="${btn} border border-white/25 text-[#f7f6f2] hover:border-[#c48b47] ${isFav(p.id) ? 'fav-on' : ''} flex items-center justify-center gap-2">${HEART.replace('FILL', isFav(p.id) ? 'currentColor' : 'none')}<span class="fav-label">${isFav(p.id) ? 'Favoritado' : 'Favoritar'}</span></button>
         </div>
-        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="lx-sim-body"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(x.title)}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${displayPrice(x)}</div></div></a>`).join('')}</div>` : ''}`;
+        ${sim.length ? `<h3 class="font-editorial text-3xl font-semibold mt-12 mb-4">Imóveis semelhantes</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${sim.map((x) => `<a href="#imovel-${jsId(x.id)}" class="panel-slate rounded-2xl overflow-hidden block hover:border-[#c48b47]"><div class="h-36 bg-black/40"><img src="${esc(safeUrl((x.photos && x.photos[0]) || x.photo))}" alt="${esc(photoAlt(x, 0, 1))}" loading="lazy" decoding="async" class="w-full h-full object-cover"></div><div class="lx-sim-body"><div class="text-[11px] uppercase tracking-[0.16em] text-[#e3b074]">${esc(x.neighborhood)}</div><div class="font-editorial text-xl font-semibold text-[#f7f6f2] leading-snug mt-0.5">${esc(cleanTitle(x))}</div><div class="text-sm font-bold text-[#e3b074] mt-1">${displayPrice(x)}</div></div></a>`).join('')}</div>` : ''}`;
       const d = shortText(`${p.type} em ${p.neighborhood}, ${p.city} por ${displayPrice(p)}. ${p.description || ''}`, 155);
       setSeo(`${p.title} | ${p.neighborhood}, ${p.city} | Lucas Imóveis X`, d, link);
       const ld = document.getElementById('ldListings');
@@ -6078,7 +6115,7 @@
       const data = {
         formato: 'lucas-imoveis-x-backup', versao: 2, exportadoEm: new Date().toISOString(),
         observacao: 'Backup completo e restaurável. Contém dados pessoais (CPF, telefones) e chaves de portais: guarde como documento sigiloso. Fotos em URL/data URL e PDFs gerados vão incluídos; vídeos-arquivo e anexos de matrícula/IPTU vão só com metadados (nome/tamanho).',
-        configuracoes: settings, proprietarios: owners, imoveis: propertiesList.map(storable), comercios: dailyCommerceList,
+        configuracoes: settings, proprietarios: owners, imoveis: propertiesList.map(storable), comercios: dailyCommerceList.filter((c) => !isDemoCommerce(c)),
         visitas: visits, clientes: crmLeads, propostas: proposals, integracoesPortais: ensurePortalIntegrations(), documentosGerados: docs, lixeira: trashItems.map((t) => ({ ...t, data: t.kind === 'doc' ? { ...t.data, pdf: undefined, pdfUrl: undefined } : t.data }))
       };
       saveFile(`backup-lucas-imoveis-x-${new Date().toISOString().slice(0, 10)}.json`, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -6238,13 +6275,13 @@
     }
 
     // ---- dados ----
-    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo && !isRemovedProperty(x)), owners, commerces: dailyCommerceList, visits, clients: crmLeads, proposals, trash: trashItems, portalIntegrations: Array.isArray(portalIntegrations) ? portalIntegrations : [] });
+    const sbCols = () => ({ properties: propertiesList.filter((x) => !x.demo && !isRemovedProperty(x)), owners, commerces: dailyCommerceList.filter((c) => !isDemoCommerce(c)), visits, clients: crmLeads, proposals, trash: trashItems, portalIntegrations: Array.isArray(portalIntegrations) ? portalIntegrations : [] });
     const sbClean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof Blob !== 'undefined' && v instanceof Blob) || (typeof v === 'string' && v.startsWith('blob:')) ? undefined : v));
     async function sbPull() {
       const rows = await sbRest('app_docs?select=collection,id,data&deleted_at=is.null&limit=10000'); SB.synced = {};
       (rows || []).forEach((r) => { SB.synced[`${r.collection}/${r.id}`] = JSON.stringify(r.data); });
       Object.entries(sbCols()).forEach(([name, arr]) => {
-        (rows || []).filter((r) => r.collection === name).forEach((r) => {
+        (rows || []).filter((r) => r.collection === name && !(name === 'commerces' && isDemoCommerce(r.data))).forEach((r) => {
           const d = r.data, i = arr.findIndex((x) => String(x.id) === String(d.id));
           if (i < 0) arr.push(d); else { const l = arr[i]; arr[i] = name === 'properties' ? { ...d, matricula: l.matricula !== undefined ? l.matricula : d.matricula, iptuReg: l.iptuReg !== undefined ? l.iptuReg : d.iptuReg, videos: l.videos !== undefined ? l.videos : d.videos } : d; }
         });
@@ -6346,7 +6383,7 @@
       try {
         const r = await fetch('/assets/catalogo-reserva.json', { cache: 'no-cache' }); if (!r.ok) return false;
         const snap = await r.json();
-        const props = (snap.properties || []).map(sbPublicData), coms = (snap.commerces || []).map(sbPublicCommerce);
+        const props = (snap.properties || []).map(sbPublicData), coms = (snap.commerces || []).filter((c) => !isDemoCommerce(c)).map(sbPublicCommerce);
         // Reserva so cobre o que nao esta no banco: quem ja existe (banco/CRM) manda,
         // sem duplicar e sem sobrescrever preco/foto atualizados.
         if (props.length) propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, props, false));
@@ -6385,7 +6422,7 @@
         if (!r.ok) { await loadReserveCatalog(); return; }
         const rows = await r.json(), of = (c) => rows.filter((x) => x.collection === c).map((x) => x.data);
         if (!rows.length) { await loadReserveCatalog(); return; }
-        const pubProps = of('properties').map(sbPublicData), pubCom = of('commerces').filter((c) => c && c.active !== false).map(sbPublicCommerce);
+        const pubProps = of('properties').map(sbPublicData), pubCom = of('commerces').filter((c) => c && c.active !== false && !isDemoCommerce(c)).map(sbPublicCommerce);
         if (pubProps.length) {
           propertiesList.splice(0, propertiesList.length, ...mergePropertyLists(propertiesList, pubProps));
         } else {

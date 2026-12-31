@@ -1,0 +1,29 @@
+name: Temp menu
+on:
+  push:
+    paths: ['menu-2026-12-31.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP
+        run: |
+          python3 - <<'PY'
+          import zipfile, sys
+          z = zipfile.ZipFile('menu-2026-12-31.zip')
+          names = [n for n in z.namelist() if not n.endswith('/')]
+          print(names)
+          if names != ['index.html']:
+              sys.exit('ZIP deve conter somente index.html: ' + repr(names))
+          z.extractall('.')
+          PY
+          rm menu-2026-12-31.zip .github/workflows/temp-menu.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Menu novo servicos guia local"
+          git push
